@@ -501,7 +501,7 @@ function say(t,lang,cb,character){
   const lv=voices.filter(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(locale));
   const malePattern=/male|man|boy|ravi|prabhat|madhur|aarav|arjun|amit|heera|hemant|rahul|veer/i;
   const male=lv.filter(v=>malePattern.test(v.name||'')&&!/female|woman|girl/i.test(v.name||''));
-  const chosen=male[0]||lv.find(v=>!(/female|woman|girl/i.test(v.name||'')))||lv[0];
+  const chosen=who==='giri'?(male[1]||male[0]||lv.find(v=>!(/female|woman|girl/i.test(v.name||'')))||lv[0]):(male[0]||lv.find(v=>!(/female|woman|girl/i.test(v.name||'')))||lv[0]);
   if(chosen)u.voice=chosen;
   u.onend=()=>setTimeout(fin,120);u.onerror=()=>setTimeout(fin,250);
   setTimeout(()=>{try{SS.speak(u)}catch(e){}},80);if(cb)setTimeout(fin,est+3000);
