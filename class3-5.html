@@ -1229,6 +1229,7 @@ if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListe
  let lastRoute='';
  const speakPage=()=>{const key=location.hash||'#home';if(key===lastRoute)return;lastRoute=key;const text=guides();answer.textContent=text;window._dmbLastGuide=text;if(modal.classList.contains('on')){sayHelp(text,'suri');}else sayHelp(text,Math.random()<.5?'suri':'giri');};
  window.addEventListener('hashchange',()=>setTimeout(speakPage,650));
+ document.getElementById('langBtn')?.addEventListener('click',()=>{lastRoute='';setTimeout(speakPage,350);});
  setTimeout(()=>{modal.classList.add('on');answer.textContent=isTe()?'హాయ్ పిల్లలూ! నేను సూరి, ఇతను గిరి. ఈ రోజు మనం కలిసి నేర్చుకుందాం. ఏ సహాయం కావాలన్నా ఈ Help బటన్‌ను నొక్కండి.':'Hello children! I am Suri, and this is Giri. Let us learn together. Tap the Help button whenever you need us.';sayHelp(answer.textContent,'suri');setTimeout(()=>{if(modal.classList.contains('on'))sayHelp(isTe()?'ముందుగా మీ తరగతిని ఎంచుకోండి. ప్రతి పేజీలో సూచనలు వినిపిస్తాయి.':'First choose your class. We will guide you with spoken instructions on every page.','giri');},2600);setTimeout(()=>{if(modal.classList.contains('on')){modal.classList.remove('on');speakPage();}},6000);},2200);
 })();
 </script>
