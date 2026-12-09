@@ -759,7 +759,7 @@ const tdn=()=>{const d=new Date();return d.getFullYear()*1e4+(d.getMonth()+1)*10
 const today=()=>{const i=DAYS.findIndex(x=>dn(x.date)>=tdn());return i<0?DAYS.length-1:i};
 /* ---- screens ---- */
 function home(){
-  const t=DAYS[today()],lc=Object.keys(S.letters).length,tc=Object.keys(S.tel).length,dc=Object.keys(S.days).length;
+  const t=DAYS[today()],lc=Object.keys(S.letters).length,sl=Object.keys(S.smallLetters||{}).length,nc=Object.keys(S.numbers||{}).length,tc=Object.keys(S.tel).length,dc=Object.keys(S.days).length;
   app.innerHTML=`
   <div class="card school">
     <div class="sch-wrap">
@@ -794,7 +794,7 @@ function home(){
   </section>
   <div class="grid2">
     <a class="card" href="#day/${t.d}"><small>ఈరోజు · ${sdate(t.date)}</small><b>Day ${t.d} ${t.em}</b><span style="font-size:13.5px;color:var(--muted)">${t.en.note}</span></a>
-    <a class="card" href="#garden"><small>Learning Garden</small><b>${lc+tc} అక్షరాలు ✍️</b><span style="font-size:13.5px;color:var(--muted)">English ${lc}/26 · తెలుగు ${tc}/${TL.length}</span></a>
+    <a class="card" href="#garden"><small>Learning Garden</small><b>${lc+sl+tc} అక్షరాలు · ${nc}/100 సంఖ్యలు 🔢</b><span style="font-size:13.5px;color:var(--muted)">Capital ${lc}/26 · Small ${sl}/26 · Telugu ${tc}/${TL.length} · Numbers ${nc}/100</span></a>
     <a class="card" href="#rewards"><small>Progress</small><b>${dc}/75 days</b><span style="font-size:13.5px;color:var(--muted)">🌱 ${S.streak} day streak</span></a>
   </div>`;
   const talk=(el,te,en,who)=>{if(!el)return;const go=()=>{document.querySelectorAll('.char-col').forEach(c=>c.classList.remove('talking'));el.classList.add('talking');const text=APP_LANG==='te'?te:en;say(text,APP_LANG==='te'?'te-IN':'en-IN',()=>el.classList.remove('talking'),who)};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}};
