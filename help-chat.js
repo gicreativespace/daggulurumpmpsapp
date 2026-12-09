@@ -14,8 +14,9 @@
   const css=document.createElement('style');
   css.id='sg-help-card-css';
   css.textContent=[
-    '#sg-help-fab{position:fixed;right:13px;bottom:88px;z-index:80;display:flex;align-items:center;gap:5px;padding:4px 9px 4px 6px;min-height:36px;border:1.7px solid #24834d;border-radius:28px;background:linear-gradient(135deg,#fff 0%,#f0faf3 100%);box-shadow:0 4px 13px #174b3526;color:#17633a;font-family:inherit;font-size:12px;font-weight:800;line-height:1.1;cursor:pointer;transition:transform .18s,box-shadow .18s}',
-    '#sg-help-fab:hover{transform:translateY(-2px);box-shadow:0 7px 18px #174b3533}#sg-help-fab .avatars{display:flex;align-items:center}#sg-help-fab img{width:21px;height:25px;object-fit:contain}#sg-help-fab img+img{margin-left:-4px}#sg-help-fab span:last-child{max-width:72px;text-align:center}',
+    '#sg-help-fab{position:fixed;right:13px;bottom:88px;z-index:80;display:flex;align-items:center;justify-content:center;width:52px;height:52px;min-height:52px;padding:3px;border:1.8px solid #24834d;border-radius:50%;background:linear-gradient(145deg,#fff 0%,#e8f6ed 100%);box-shadow:0 6px 18px #174b3533;cursor:pointer;transition:transform .18s,box-shadow .18s}',
+    '#sg-help-fab:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 9px 22px #174b3540}#sg-help-fab .avatars{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}#sg-help-fab img{width:27px;height:39px;object-fit:contain}#sg-help-fab img+img{margin-left:-8px}',
+    '#sg-help-fab:focus-visible{outline:3px solid #e9b63d;outline-offset:3px}',
     '#sg-help-modal{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:14px;background:#10291d78;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}#sg-help-modal.open{display:flex}',
     '#sg-help-modal .guide-card{width:min(100%,400px);border:2px solid #29945a;border-radius:25px;background:#fff;padding:17px 17px 16px;box-shadow:0 18px 48px #06190f45;text-align:center;animation:sg-pop .2s ease-out}',
     '#sg-help-modal .guide-mascots{height:125px;display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:0 auto 3px}#sg-help-modal .guide-mascots img{height:116px;max-width:43%;object-fit:contain;filter:drop-shadow(0 4px 5px #173e2820)}',
@@ -51,34 +52,26 @@
       quest:{title:L('నైపుణ్యాల ఆటస్థలం 🎯','Skill Arena 🎯'),message:L('కథలు, పఠనం, గణిత ఆటలు, ఇతర అభ్యాసాల్లో ఒకదాన్ని ఎంచుకుని ఆడుతూ నేర్చుకోండి.','Choose a story, reading activity, maths game or another challenge to learn while playing.')},
       gifts:{title:L('ప్రేరణ గుర్తులు 🌟','Inspiration Badges 🌟'),message:L('ఒక గుర్తింపు చిహ్నాన్ని ఎంచుకుని ఆ వ్యక్తి గురించి చదవండి. వారి జీవిత కథ నుంచి కొత్త విషయం తెలుసుకోండి.','Choose a badge and read about that person. Discover something new from their story.')}
     };
-    let found=pages[page]||{title:L('సూరి & గిరి సహాయం 🤝','Suri & Giri Help 🤝'),message:L('ఈ పేజీలో ఉన్న activity‌ను పూర్తి చేయండి. ప్రతి చిన్న ప్రయత్నం ఒక కొత్త నేర్చుకోవడం!','Complete the activity on this page. Every small effort is a new learning step!')};
+    let found=pages[page]||{title:L('సూరి, గిరి సహాయం','Suri & Giri Help'),message:L('ఈ పేజీలోని అభ్యాసాన్ని పూర్తి చేయండి. ప్రతి ప్రయత్నంతో కొత్త విషయం నేర్చుకుంటారు!','Complete the activity on this page. Every effort helps you learn something new!')};
     let msg=found.message;
     if(c>=3&&['garden','tgarden','letters','smallletters','numbers','letter','small','number'].includes(page)){
-      msg=L('3–5 తరగతుల కోసం ఈ పేజీలోని learning activities‌ను పూర్తి చేయండి. మీ పాఠంలోని ప్రశ్నలు, ఆటలు మరియు challenges ప్రయత్నించండి.','For Classes 3–5, complete the learning activities on this page. Try the lesson questions, games and challenges.');
+      msg=L('3–5 తరగతుల విద్యార్థుల కోసం ఈ పేజీలోని అభ్యాసాలను పూర్తి చేయండి. పాఠంలోని ప్రశ్నలు, ఆటలు, సవాళ్లను ప్రయత్నించండి.','For Classes 3–5, complete the learning activities on this page. Try the lesson questions, games and challenges.');
     }
-    if(c)msg+=L(' నువ్వు '+c+'వ తరగతిలో ఉన్నావు. All the best!',' You are in Class '+c+'. All the best!');
+    if(c)msg+=L(' నువ్వు '+c+'వ తరగతిలో చదువుతున్నావు. శుభాకాంక్షలు!',' You are studying in Class '+c+'. All the best!');
     return{title:found.title,message:msg};
   }
   function render(){
     const x=pageContext();
-    fab.innerHTML='<span class="avatars">'+(suri?'<img src="'+safe(suri)+'" alt="Suri">':'')+(giri?'<img src="'+safe(giri)+'" alt="Giri">':'')+'</span><span>'+L('సూరి, గిరి సహాయం','Suri & Giri Help')+'</span>';
+    fab.innerHTML='<span class="avatars" aria-hidden="true">'+(suri?'<img src="'+safe(suri)+'" alt="">':'')+(giri?'<img src="'+safe(giri)+'" alt="">':'')+'</span>';
+    fab.setAttribute('aria-label',L('సూరి, గిరి సహాయం తెరవండి','Open Suri and Giri help'));fab.title=L('సూరి, గిరి సహాయం','Suri & Giri Help');
     modal.innerHTML='<section class="guide-card" role="dialog" aria-modal="true" aria-labelledby="sg-guide-title" aria-describedby="sg-guide-message"><div class="guide-mascots">'+(suri?'<img src="'+safe(suri)+'" alt="Suri">':'')+(giri?'<img src="'+safe(giri)+'" alt="Giri">':'')+'</div><h3 id="sg-guide-title">'+x.title+'</h3><p class="guide-message" id="sg-guide-message">'+x.message+'</p><div class="guide-actions"><button class="listen" type="button" id="sg-guide-listen">'+L('🔊 వినండి','🔊 Listen')+'</button><button class="gotit" type="button" id="sg-guide-close">'+L('సరే ✓','Got it ✓')+'</button></div></section>';
     currentMessage=x.title+'. '+x.message;
     modal.querySelector('#sg-guide-listen').addEventListener('click',speakMessage);
     modal.querySelector('#sg-guide-close').addEventListener('click',close);
   }
   function speakMessage(){
-    if(!('speechSynthesis' in window))return;
-    window.speechSynthesis.cancel();
-    const text=currentMessage;
-    utterance=new SpeechSynthesisUtterance(text);
-    utterance.lang=isTe()?'te-IN':'en-IN';
-    utterance.rate=.88;utterance.pitch=1.02;
-    const voices=window.speechSynthesis.getVoices();
-    const prefix=isTe()?'te':'en';
-    const voice=voices.find(v=>v.lang.toLowerCase().startsWith(prefix));
-    if(voice)utterance.voice=voice;
-    window.speechSynthesis.speak(utterance);
+    if(typeof window.dmbSpeak==='function')window.dmbSpeak(currentMessage,isTe()?'te-IN':'en-IN',null,'giri');
+    else if(typeof window.say==='function')window.say(currentMessage,isTe()?'te-IN':'en-IN',null,'giri');
   }
   function open(){render();modal.classList.add('open');fab.setAttribute('aria-expanded','true');modal.querySelector('#sg-guide-close').focus();}
   function close(){modal.classList.remove('open');fab.setAttribute('aria-expanded','false');if('speechSynthesis'in window)window.speechSynthesis.cancel();fab.focus();}
