@@ -460,7 +460,7 @@ function hpush(o){try{history.pushState(o,'')}catch(e){}}
 const SS=(typeof window.speechSynthesis!=='undefined')?window.speechSynthesis:null;
 let lastSay=null,sayId=0;
 function say(t,lang,cb,character){
- t=String(t||'');const who=character||window.__preferredCharacterVoice||'suri';
+ t=String(t||'');if(window.dmbTranslatePhrase){const translated=window.dmbTranslatePhrase(t);if(translated!==t){t=translated;lang=(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN';}}const who=character||window.__preferredCharacterVoice||'suri';
  lastSay=[t,lang,who];const id=++sayId;let done=false;
  const fin=()=>{if(done||id!==sayId)return;done=true;if(cb)cb();};
  const est=950+t.length*72;
@@ -747,9 +747,9 @@ const save=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S))}catch(e)
 const p2=n=>String(n).padStart(2,'0');
 const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const MON=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const sdate=s=>{const[dd,mm]=s.split('-');return dd+' '+(MON[+mm]||mm)};
+const sdate=s=>{const[dd,mm]=s.split('-');const teMonths=['','జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];return dd+' '+(APP_LANG==='te'?teMonths[+mm]:(MON[+mm]||mm))};
 function touch(){const t=dk();if(S.last===t)return;const y=new Date();y.setDate(y.getDate()-1);S.streak=S.last===dk(y)?S.streak+1:1;S.last=t}
-const hud=()=>{$('#st').textContent='⭐ '+S.stars;$('#coin').textContent='🪙 '+(S.coins||0);$('#mu').textContent=S.mute?'🔇':'🔊';$('#langBtn').textContent=APP_LANG==='te'?'తె / EN':'EN / తె';const title=document.querySelector('header h1');if(title)title.innerHTML='Digital Mana Badi'+(SELECTED_CLASS<=2?'':' <span class="cls-pill">3–5</span>')+'<small>MPMP School, Dagguluru</small>';window.__DMB_LANG=APP_LANG;window.GI_MUTE=S.mute};
+const hud=()=>{document.documentElement.lang=APP_LANG;$('#st').textContent='⭐ '+S.stars;$('#coin').textContent='🪙 '+(S.coins||0);$('#mu').textContent=S.mute?'🔇':'🔊';$('#langBtn').textContent=APP_LANG==='te'?'English':'తెలుగు';const title=document.querySelector('header h1');if(title)title.innerHTML='Digital Mana Badi'+(SELECTED_CLASS<=2?'':' <span class="cls-pill">3–5</span>')+'<small>MPMP School, Dagguluru</small>';window.__DMB_LANG=APP_LANG;window.GI_MUTE=S.mute};
 /* ---- voice ---- */
 $('#mu').onclick=()=>{S.mute=S.mute?0:1;localStorage.setItem('dmb.speakerMuted',S.mute?'1':'0');if(S.mute&&SS)SS.cancel();save()};$('#langBtn').onclick=()=>{APP_LANG=APP_LANG==='te'?'en':'te';localStorage.setItem(APP_LANG_KEY,APP_LANG);window.__DMB_LANG=APP_LANG;hud();route();if(window.dmbApplyUiLanguage)window.dmbApplyUiLanguage();};
 const spk=(el,t,l)=>el&&(el.onclick=()=>say(t,l));
