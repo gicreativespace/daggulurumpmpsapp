@@ -1071,8 +1071,10 @@ function daily(){
   function ask(){
     if(q>=5){
       const fresh=!S.daily[k]; if(fresh){S.daily[k]={sc}; S.stars+=sc; touch(); save();}
-      app.innerHTML=`<div class="card" style="text-align:center"><img src="${IMG.giri}" alt="Giri" style="width:140px;height:auto;margin:auto;display:block;filter:drop-shadow(0 6px 10px rgba(27,107,58,.15))"><div class="q">Score ${sc}/5 ${sc>=4?'🎉':'👍'}</div><p>${fresh?'+'+sc+' ⭐ added':'Practice round, stars already earned today'}</p><a class="btn" href="#home">Home</a></div>`;
-      say('Well done! శభాష్','en-IN'); return;
+      const p=sgRandomPraise(),inspiration=window.dmbPickInspiration?window.dmbPickInspiration():null,wish=inspiration?((window.__DMB_LANG||'te')==='te'?inspiration.wish.te:inspiration.wish.en):'',imgs=document.querySelectorAll('#wel .chars img'),shot=imgs[p.who==='giri'?1:0]?.src||'';
+ app.innerHTML=`<div class="card" style="text-align:center"><div class="big">🏆</div><img src="${shot}" alt="${p.who}" style="width:138px;height:auto;margin:auto;display:block;filter:drop-shadow(0 6px 10px rgba(27,107,58,.15))"><div class="q">Score ${sc}/5 ${sc>=4?'🎉':'👍'}</div><b>${p.line}</b><p>${fresh?'+'+sc+' ⭐ added':'Practice round, stars already earned today'}</p>${inspiration?`<div class="inspiration-note"><b>${inspiration.person.name}</b><p>${wish}</p></div>`:''}<button class="btn" onclick="location.hash='#day/'+DAYS[today()].d">${(window.__DMB_LANG||'te')==='te'?'తర్వాతి అభ్యాసానికి వెళ్దాం':'Continue learning'} ➡</button></div>`;
+ say(p.line,(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN',null,p.who);
+ window._dailyAdvanceTimer=setTimeout(()=>{if(location.hash==='#daily')location.hash='#day/'+DAYS[today()].d},6500);return
     }
     const z=qs[q];
     app.innerHTML=`<div class="top"><b>డైలీ సవాల్ ${q+1}/5</b>${had?'<span class="pill">Done today</span>':''}</div>
