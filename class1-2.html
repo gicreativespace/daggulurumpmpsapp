@@ -824,7 +824,7 @@ function writer(kind,i){
   const title=te?'తెలుగు తోట':small?'English Small Letters':num?'Numbers 1–100':'English Capital Letters';
   const sp=te?L+(w?'. '+w[0]:''):small?L+'. '+L+' for '+w[1]+'.':num?L+'. '+numWords(+L):L+'. '+L+' for '+w[0]+'.';
   app.innerHTML=`<div class="top"><a href="${back}" aria-label="Back">⬅</a><b>${title}</b><button class="sp" id="rp" aria-label="Replay">🔊</button></div>
-  <div class="card" style="text-align:center"><div class="bigl" style="font-size:${num?76:64}px">${te?L:num?L:small?L:L+L.toLowerCase()}</div>${w? `<div style="font-size:20px;font-weight:800">${w[1]} ${te?w[0]:L+' is for '+w[0]}</div>`:num?`<div style="font-size:20px;font-weight:800">${numWords(+L)}</div>`:''}</div>
+  <div class="card" style="text-align:center"><div class="bigl" style="font-size:${num?76:64}px">${te?L:num?L:small?L:L+L.toLowerCase()}</div>${w?'<div style="font-size:20px;font-weight:800">'+w[1]+' '+(te?w[0]:L+' is for '+w[0])+'</div>':num?'<div style="font-size:20px;font-weight:800">'+numWords(+L)+'</div>':''}</div>
   <div class="cv"><canvas id="g" width="${W}" height="${W}"></canvas><canvas id="u" width="${W}" height="${W}"></canvas><canvas id="h" width="${W}" height="${W}"></canvas></div>
   <div class="bar"><i id="pb"></i></div><p id="msg">${te?'అక్షరం మీద వేలితో పూర్తిగా రాయండి ✍️':num?'Trace the number by following the dotted guide.':'Trace the small letter by following the dotted guide.'}</p>
   <div class="row"><button class="btn2" id="cl">Clear</button><button class="btn" id="ck">Check ✓</button></div>`;
