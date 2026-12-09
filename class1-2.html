@@ -463,23 +463,23 @@ function say(t,lang,cb,character){
  t=String(t||'');const who=character||window.__preferredCharacterVoice||'suri';
  lastSay=[t,lang,who];const id=++sayId;let done=false;
  const fin=()=>{if(done||id!==sayId)return;done=true;if(cb)cb();};
- const est=1100+t.length*88;
+ const est=950+t.length*72;
  if(!SS||window.GI_MUTE||typeof SpeechSynthesisUtterance==='undefined'){if(cb)setTimeout(fin,est);return;}
  try{
   SS.cancel();const u=new SpeechSynthesisUtterance(t);
-  const L=lang||((window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN');u.lang=L;
-  u.volume=1;u.rate=who==='giri'?0.86:0.97;u.pitch=who==='giri'?0.78:1.12;
-  const voices=SS.getVoices(),lv=voices.filter(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(L.slice(0,2).toLowerCase()));
-  const malePattern=/male|man|boy|ravi|david|mark|guy|prabhat|madhur|daniel|george|aarav/i;
+  const hasTelugu=/[ఀ-౿]/.test(t);
+  const L=hasTelugu?'te-IN':(lang||((window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN'));
+  u.lang=L;u.volume=1;u.rate=who==='giri'?0.94:0.98;u.pitch=who==='giri'?0.91:0.97;
+  const voices=SS.getVoices(),locale=L.slice(0,2).toLowerCase();
+  const lv=voices.filter(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(locale));
+  const malePattern=/male|man|boy|ravi|prabhat|madhur|aarav|arjun|amit|heera|hemant|rahul|veer/i;
   const male=lv.filter(v=>malePattern.test(v.name||'')&&!/female|woman|girl/i.test(v.name||''));
-  const fallback=lv.find(v=>!(/female|woman|girl/i.test(v.name||'')))||lv[0]||voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en'));
-  const chosen=male.length?(who==='giri'?(male[1]||male[0]):male[0]):fallback;
+  const chosen=male[0]||lv.find(v=>!(/female|woman|girl/i.test(v.name||'')))||lv[0];
   if(chosen)u.voice=chosen;
-  u.onend=()=>setTimeout(fin,220);u.onerror=()=>setTimeout(fin,450);
-  setTimeout(()=>{try{SS.speak(u)}catch(e){}},45);if(cb)setTimeout(fin,est+3500);
+  u.onend=()=>setTimeout(fin,120);u.onerror=()=>setTimeout(fin,250);
+  setTimeout(()=>{try{SS.speak(u)}catch(e){}},80);if(cb)setTimeout(fin,est+3000);
  }catch(e){if(cb)setTimeout(fin,est);}
 }
-
 function sgRandomPraise(lang){
  const who=Math.random()<0.5?'suri':'giri';
  const te=lang?String(lang).toLowerCase().startsWith('te'):(window.__DMB_LANG||'te')==='te';
@@ -1019,24 +1019,53 @@ if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListe
  if(document.getElementById('sg-help-fab'))return;
  const imgs=document.querySelectorAll('#wel .chars img'),suri=imgs[0]?.src||'',giri=imgs[1]?.src||'';
  const fab=document.createElement('button');fab.id='sg-help-fab';fab.type='button';fab.innerHTML=(suri?'<img src="'+suri+'" alt="Suri">':'')+'<span>💬 Suri & Giri Help</span>';
- const modal=document.createElement('div');modal.id='sg-help-modal';modal.innerHTML='<section class="panel" role="dialog" aria-label="Suri and Giri help"><button class="close" type="button" aria-label="Close">✕</button><div class="mascots">'+(suri?'<img src="'+suri+'" alt="Suri">':'')+(giri?'<img src="'+giri+'" alt="Giri">':'')+'</div><div class="bubble" id="sg-help-answer"></div><div class="topics"><button data-topic="class">📚 Choose my class</button><button data-topic="task">🎮 Start an activity</button><button data-topic="write">✍️ Writing practice</button><button data-topic="sound">🔊 Language & sound</button></div></section>';
+ const modal=document.createElement('div');modal.id='sg-help-modal';modal.innerHTML='<section class="panel" role="dialog" aria-label="Suri and Giri help"><button class="close" type="button" aria-label="Close">✕</button><div class="mascots">'+(suri?'<img src="'+suri+'" alt="Suri">':'')+(giri?'<img src="'+giri+'" alt="Giri">':'')+'</div><div class="bubble" id="sg-help-answer"></div><div class="topics"><button data-topic="class">📚 Class / తరగతి</button><button data-topic="task">🎮 Activities / ఆటలు</button><button data-topic="write">✍️ Writing / రాత</button><button data-topic="sound">🔊 Language / భాష</button></div><button type="button" id="sg-help-repeat" style="width:100%;margin-top:9px;border:0;border-radius:12px;padding:10px;background:#e7f4eb;color:#174b35;font-weight:900">🔊 వినండి / Listen again</button></section>';
  document.body.append(fab,modal);
  const answer=modal.querySelector('#sg-help-answer'),close=()=>modal.classList.remove('on');
  const isTe=()=>((window.__DMB_LANG||'te')==='te');
- const sayHelp=(text,who)=>{if(typeof window.say==='function')window.say(text,isTe()?'te-IN':'en-IN',null,who);else if(typeof window.speak==='function')window.speak(text,who||'suri')};
- fab.onclick=()=>{modal.classList.add('on');answer.textContent=isTe()?'హాయ్! నేను సూరి, గిరి. ఏ విషయంలో సహాయం కావాలి?':'Hi! We are Suri and Giri. What would you like help with?';};
+ const locale=()=>isTe()?'te-IN':'en-IN';
+ const sayHelp=(text,who)=>{window._dmbLastGuide=text;if(typeof window.say==='function')window.say(text,locale(),null,who||'suri');};
+ const guides=()=>{
+  const h=(location.hash.slice(1)||'home').split('/'),page=h[0],sub=h[2]||h[1]||'';
+  const te=isTe();
+  const data={
+   home:te?'స్వాగతం! మీ తరగతిని ఎంచుకోండి. తర్వాత మీకు కావలసిన అభ్యాసాన్ని ప్రారంభించండి.':'Welcome! Choose your class, then start the learning activity you need.',
+   garden:te?'ఇది అభ్యాస తోట. తెలుగు లేదా English అక్షరాన్ని ఎంచుకుని వినండి, తర్వాత అభ్యాసం చేయండి.':'This is the Learning Garden. Choose a Telugu or English letter, listen, and practise.',
+   letters:te?'పెద్ద అక్షరాన్ని ఎంచుకోండి. దాని శబ్దాన్ని విని గుర్తుంచుకోండి.':'Choose a capital letter. Listen to its sound and practise.',
+   smallletters:te?'చిన్న అక్షరాన్ని ఎంచుకుని దాని శబ్దం విని అభ్యాసం చేయండి.':'Choose a small letter, listen to its sound, and practise.',
+   numbers:te?'సంఖ్యను ఎంచుకుని దాని పేరును విని రాయడం అభ్యాసం చేయండి.':'Choose a number, listen to its name, and practise writing it.',
+   tgarden:te?'తెలుగు అక్షరాన్ని ఎంచుకుని దాని శబ్దం విని దిద్దండి.':'Choose a Telugu letter, listen to its sound, and trace it.',
+   letter:te?'చుక్కల గీతను అనుసరించి అక్షరాన్ని పూర్తిగా రాయండి.':'Follow the dotted guide and complete the letter.',
+   small:te?'చిన్న అక్షరాన్ని చుక్కల గీతపై రాయండి.':'Trace the small letter along the dotted guide.',
+   number:te?'సంఖ్యను చుక్కల గీతపై రాయండి.':'Trace the number along the dotted guide.',
+   tl:te?'తెలుగు పదాలను విని చదవండి.':'Listen to the Telugu words and read them.',
+   quest:te?'మీ ప్రస్తుత స్థాయి నుంచి ఆటలు, ప్రశ్నలు పూర్తి చేస్తూ ముందుకు సాగండి.':'Continue through the games and questions to progress through your learning levels.',
+   days:te?'రోజును ఎంచుకుని ఆ రోజు విషయాలు, ఆటలు పూర్తి చేయండి.':'Choose a day and complete its topics and activities.',
+   day:te?'ఈ రోజు '+h[1]+' అభ్యాసం. విషయం, సూచనలు చదవండి. ఆటను ఎంచుకుని పూర్తి చేయండి.':'This is Day '+h[1]+'. Read the topic and instructions, then choose and complete an activity.',
+   daily:te?'ఐదు ప్రశ్నలకు సమాధానం ఇవ్వండి. తప్పు అయితే సూచనను చూసి మళ్లీ ప్రయత్నించండి.':'Answer all five questions. If an answer is wrong, use the hint and try again.',
+   rewards:te?'మీరు సంపాదించిన స్టార్లు, బహుమతులు, ప్రేరణ బ్యాడ్జీలను ఇక్కడ చూడండి.':'See your stars, rewards, and inspiration badges here.'
+  };
+  return data[page]|| (te?'ఈ పేజీలోని సూచనలను చదివి కార్యాచరణను ప్రారంభించండి.':'Read the instructions on this page and begin the activity.');
+ };
+ const repeat=()=>sayHelp(window._dmbLastGuide||guides(),'suri');
+ fab.onclick=()=>{modal.classList.add('on');answer.textContent=isTe()?'హాయ్! నేను సూరి, ఇతను గిరి. ఏ విషయంలో సహాయం కావాలి?':'Hi! I am Suri, and this is Giri. What would you like help with?';sayHelp(answer.textContent,'suri');};
  modal.querySelector('.close').onclick=close;
  modal.onclick=e=>{if(e.target===modal)close()};
+ modal.querySelector('#sg-help-repeat').onclick=repeat;
  modal.querySelectorAll('[data-topic]').forEach(btn=>btn.onclick=()=>{
   const te=isTe(),k=btn.dataset.topic;
   const lines={
-   class:te?'మీ తరగతిని ఎంచుకుని Start Learning నొక్కండి. తర్వాత తరగతి మార్చాలంటే Switch Class ఉపయోగించండి.':'Choose your class and tap Start Learning. Use Switch Class whenever you need to change it.',
-   task:te?'మీకు కావలసిన రోజు, విషయం ఎంచుకుని ఆట లేదా కార్యాచరణను తాకండి. పూర్తయ్యాక మేము తర్వాతి పనికి తీసుకెళ్తాం.':'Choose a day and subject, then tap an activity. When you finish, we will guide you to the next one.',
-   write:te?'చుక్కల గీతను చూసి అక్షరం లేదా సంఖ్యను వేలితో రాయండి. పూర్తయ్యాక Check నొక్కండి.':'Follow the dotted guide with your finger. When you finish the letter or number, tap Check.',
-   sound:te?'పై భాగంలోని తెలుగు, English బటన్‌తో భాష మార్చండి. Speaker బటన్‌తో శబ్దాన్ని ఆన్ లేదా ఆఫ్ చేయండి.':'Use the language button in the header to switch Telugu and English. Use the speaker button to turn sound on or off.'
+   class:te?'మీ తరగతిని ఎంచుకుని Start Learning నొక్కండి.':'Choose your class and tap Start Learning.',
+   task:te?'మీకు కావలసిన రోజు, విషయం ఎంచుకుని ఆట లేదా కార్యాచరణను తాకండి.':'Choose a day and subject, then tap an activity.',
+   write:te?'చుక్కల గీతను చూసి అక్షరం లేదా సంఖ్యను వేలితో రాయండి.':'Follow the dotted guide with your finger to write the letter or number.',
+   sound:te?'తెలుగు, English బటన్‌తో భాష మార్చండి. 🔊 బటన్‌తో సూచనలు మళ్లీ వినండి.':'Switch languages with the Telugu and English buttons. Tap the speaker to hear instructions again.'
   };
   answer.textContent=lines[k];sayHelp(lines[k],Math.random()<.5?'suri':'giri');
  });
+ let lastRoute='';
+ const speakPage=()=>{const key=location.hash||'#home';if(key===lastRoute)return;lastRoute=key;const text=guides();answer.textContent=text;window._dmbLastGuide=text;if(modal.classList.contains('on')){sayHelp(text,'suri');}else sayHelp(text,Math.random()<.5?'suri':'giri');};
+ window.addEventListener('hashchange',()=>setTimeout(speakPage,650));
+ setTimeout(()=>{modal.classList.add('on');answer.textContent=isTe()?'హాయ్ పిల్లలూ! నేను సూరి, ఇతను గిరి. ఈ రోజు మనం కలిసి నేర్చుకుందాం. ఏ సహాయం కావాలన్నా ఈ Help బటన్‌ను నొక్కండి.':'Hello children! I am Suri, and this is Giri. Let us learn together. Tap the Help button whenever you need us.';sayHelp(answer.textContent,'suri');setTimeout(()=>{if(modal.classList.contains('on'))sayHelp(isTe()?'ముందుగా మీ తరగతిని ఎంచుకోండి. ప్రతి పేజీలో సూచనలు వినిపిస్తాయి.':'First choose your class. We will guide you with spoken instructions on every page.','giri');},2600);setTimeout(()=>{if(modal.classList.contains('on')){modal.classList.remove('on');speakPage();}},6000);},2200);
 })();
 </script>
 <script src="./completion-experience.js"></script>
