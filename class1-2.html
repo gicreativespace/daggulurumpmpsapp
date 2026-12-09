@@ -518,7 +518,7 @@ function finish(sc,n){
  if(!S.taskRewards[key]){S.taskRewards[key]=1;S.coins=(S.coins||0)+2;save();}
  const p=sgRandomPraise(),inspiration=window.dmbPickInspiration?window.dmbPickInspiration():null;
  const wish=inspiration?((window.__DMB_LANG||'te')==='te'?inspiration.wish.te:inspiration.wish.en):'';
- const imgs=document.querySelectorAll('#wel .chars img'),shot=imgs[p.who==='giri'?1:0]?.src||'';
+ const imgs=[document.getElementById('su'),document.getElementById('gi')],shot=imgs[p.who==='giri'?1:0]?.src||'';
  gb.innerHTML=`<div class="big">🏆</div><img src="${shot}" alt="${p.who}" style="height:118px;max-width:46%;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 6px 10px #b8d9c4)"><div class="done">${p.who==='giri'?'🐘 గిరి':'🌟 సూరి'} · ${p.line}</div><div class="prompt">⭐ ${sc} / ${n} · 🪙 +2 coins</div>
  ${inspiration?`<div class="inspiration-note"><small>🌟 ${(window.__DMB_LANG||'te')==='te'?'ఈరోజు ప్రేరణ':'A little inspiration'}</small><b>${inspiration.person.name} · ${inspiration.person.field}</b><p>${wish}</p></div>`:''}
  <p style="font-weight:800;color:#287348">${(window.__DMB_LANG||'te')==='te'?'తర్వాతి పనికి వెళ్తున్నాం…':'Moving to the next activity…'}</p>
@@ -949,7 +949,7 @@ const w=sh(tw)[0],qs=[
 {p:`ఈ బొమ్మ ఏ అక్షరంతో మొదలవుతుంది?<em>${TE[w]}</em>`,say:w,a:fc(w),o:opt(fc(w),sh(tw).map(fc)),l:'te-IN'}];
 let q=0,sc=0,had=S.daily[k];
 function ask(){if(q>=5){const fresh=!S.daily[k];if(fresh){S.daily[k]={sc};S.stars+=sc;touch();save()}
-const p=sgRandomPraise(),inspiration=window.dmbPickInspiration?window.dmbPickInspiration():null,wish=inspiration?((window.__DMB_LANG||'te')==='te'?inspiration.wish.te:inspiration.wish.en):'',imgs=document.querySelectorAll('#wel .chars img'),shot=imgs[p.who==='giri'?1:0]?.src||'';
+const p=sgRandomPraise(),inspiration=window.dmbPickInspiration?window.dmbPickInspiration():null,wish=inspiration?((window.__DMB_LANG||'te')==='te'?inspiration.wish.te:inspiration.wish.en):'',imgs=[document.getElementById('su'),document.getElementById('gi')],shot=imgs[p.who==='giri'?1:0]?.src||'';
  app.innerHTML=`<div class="card" style="text-align:center"><div class="big">🏆</div><img src="${shot}" alt="${p.who}" style="width:138px;height:auto;margin:auto;display:block;filter:drop-shadow(0 6px 10px rgba(27,107,58,.15))"><div class="q">Score ${sc}/5 ${sc>=4?'🎉':'👍'}</div><b>${p.line}</b><p>${fresh?'+'+sc+' ⭐ added':'Practice round, stars already earned today'}</p>${inspiration?`<div class="inspiration-note"><b>${inspiration.person.name}</b><p>${wish}</p></div>`:''}<button class="btn" onclick="location.hash='#day/'+DAYS[today()].d">${(window.__DMB_LANG||'te')==='te'?'తర్వాతి అభ్యాసానికి వెళ్దాం':'Continue learning'} ➡</button></div>`;
  say(p.line,(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN',null,p.who);
  window._dailyAdvanceTimer=setTimeout(()=>{if(location.hash==='#daily')location.hash='#day/'+DAYS[today()].d},6500);return}
@@ -1017,7 +1017,7 @@ if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListe
 <script>
 (function(){
  if(document.getElementById('sg-help-fab'))return;
- const imgs=document.querySelectorAll('#wel .chars img'),suri=imgs[0]?.src||'',giri=imgs[1]?.src||'';
+ const imgs=[document.getElementById('su'),document.getElementById('gi')],suri=imgs[0]?.src||'',giri=imgs[1]?.src||'';
  const fab=document.createElement('button');fab.id='sg-help-fab';fab.type='button';fab.innerHTML=(suri?'<img src="'+suri+'" alt="Suri">':'')+'<span>💬 Suri & Giri Help</span>';
  const modal=document.createElement('div');modal.id='sg-help-modal';modal.innerHTML='<section class="panel" role="dialog" aria-label="Suri and Giri help"><button class="close" type="button" aria-label="Close">✕</button><div class="mascots">'+(suri?'<img src="'+suri+'" alt="Suri">':'')+(giri?'<img src="'+giri+'" alt="Giri">':'')+'</div><div class="bubble" id="sg-help-answer"></div><div class="topics"><button data-topic="class">📚 Class / తరగతి</button><button data-topic="task">🎮 Activities / ఆటలు</button><button data-topic="write">✍️ Writing / రాత</button><button data-topic="sound">🔊 Language / భాష</button></div><button type="button" id="sg-help-repeat" style="width:100%;margin-top:9px;border:0;border-radius:12px;padding:10px;background:#e7f4eb;color:#174b35;font-weight:900">🔊 వినండి / Listen again</button></section>';
  document.body.append(fab,modal);
