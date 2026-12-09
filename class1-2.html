@@ -374,7 +374,26 @@ nav a.on{background:var(--m);color:var(--gd);box-shadow:inset 0 0 0 1.5px rgba(2
 #ov .vsum{font-family:monospace;font-size:44px;font-weight:800;line-height:1.15;display:inline-block;text-align:right;border-bottom:4px solid #333;padding:0 10px}
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}.gbtn{border:1.5px solid #bfe8d0;border-radius:18px;padding:12px 13px;font:inherit;color:#14552d;background:linear-gradient(145deg,#f5fdf8 0%,#e0f5e9 100%);box-shadow:0 4px 0 #c6ead5,0 6px 14px rgba(27,107,58,.08);text-align:left;font-size:14px;line-height:1.35;cursor:pointer;transition:transform .12s,box-shadow .12s}.gbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #c6ead5}.gbtn .e{font-size:28px;display:block;margin-bottom:4px}.gbtn b{font-size:15px;font-weight:900;color:#124d29;display:block;margin-bottom:2px}.gbtn small{font-size:12px;font-weight:700;color:#3f7a57;display:block}
 
-.class-return{max-width:980px;margin:8px auto 10px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:900;color:var(--gd)}.class-return a{display:inline-flex;align-items:center;text-decoration:none;color:var(--gd);background:#eaf6ee;border:1px solid #cfe8d8;border-radius:999px;padding:8px 13px}.class-return b{background:#fff7df;color:#815600;border:1px solid #f0dda2;border-radius:999px;padding:7px 12px}</style>
+.class-return{max-width:980px;margin:8px auto 10px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:900;color:var(--gd)}.class-return a{display:inline-flex;align-items:center;text-decoration:none;color:var(--gd);background:#eaf6ee;border:1px solid #cfe8d8;border-radius:999px;padding:8px 13px}.class-return b{background:#fff7df;color:#815600;border:1px solid #f0dda2;border-radius:999px;padding:7px 12px}
+#langBtn{border:1.5px solid rgba(27,107,58,.3);background:#ebf7f0;color:#1b6b3a;font:inherit;font-size:11px;font-weight:900;padding:5px 8px;border-radius:13px;cursor:pointer;white-space:nowrap}
+.inspiration-note{margin:12px 0;padding:11px 13px;border:1.5px solid #e5cb78;border-radius:15px;background:linear-gradient(135deg,#fff9e7,#fff);color:#654c08;text-align:left;font-size:13px;font-weight:800;line-height:1.5}
+.inspiration-note small{display:block;color:#846b27;font-size:11px;margin-bottom:3px}
+.inspiration-note p{margin:4px 0 0}
+.inspiration-panel{margin-top:14px}
+.daily-inspiration{border:1.5px solid #e6d18c;background:linear-gradient(135deg,#fff9e7,#fff);border-radius:17px;padding:13px;margin:10px 0 14px;text-align:center}
+.daily-inspiration .person-icon{font-size:32px}
+.daily-inspiration b{display:block;color:#775600;font-size:16px;margin:4px 0}
+.daily-inspiration small{display:block;color:#76643b;font-size:11px;font-weight:800}
+.daily-inspiration p{margin:8px 0 0;color:#4f4a3b;font-size:13px;font-weight:800}
+.inspiration-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
+.inspiration-badge{min-width:0;padding:9px 5px;border:1px solid #d7e8dc;border-radius:12px;background:#fff;text-align:center;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center}
+.inspiration-badge .person-icon{font-size:21px;line-height:1.2}
+.inspiration-badge b{font-size:10.5px;line-height:1.25;color:#234b32;overflow-wrap:anywhere}
+.inspiration-badge small{font-size:9px;line-height:1.2;color:#64776b}
+.inspiration-badge.locked{opacity:.62;filter:grayscale(.75);background:#f6f8f6}
+.inspiration-badge.on{border-color:#d8bd66;background:#fffaf0;box-shadow:0 2px 7px #b88c2518}
+@media(max-width:520px){header{gap:5px!important;padding:7px 7px!important}header h1{font-size:12px!important}header small{font-size:8.5px!important}.header-tools{gap:4px!important}#langBtn{font-size:0;padding:6px 7px}#langBtn::after{content:'తె / EN';font-size:10px}#inst{font-size:0!important;padding:7px 8px!important}#inst::before{content:'↓';font-size:15px}.pill{font-size:10px!important;padding:3px 6px!important}.sp{width:29px!important;height:29px!important;font-size:13px!important}.inspiration-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <header>
@@ -382,9 +401,10 @@ nav a.on{background:var(--m);color:var(--gd);box-shadow:inset 0 0 0 1.5px rgba(2
   <h1>డిజిటల్ మన బడి<small>MPMP School, Dagguluru</small></h1>
   <span id="off">Offline</span>
   <button id="inst" aria-label="Install App">📲 Install</button>
+  <button id="langBtn" aria-label="Switch Language" title="Language">తె / EN</button>
   <button class="sp" id="mu" aria-label="Sound on or off">🔊</button>
   <span class="pill" id="st">⭐ 0</span><span class="pill" id="coin">🪙 0</span>
-</header><div class="class-return"><a href="./index.html#home">← Class Selection</a><b id="selected-class-label">Class 1</b><script>document.getElementById("selected-class-label").textContent="Class "+(new URLSearchParams(location.search).get("class")||"1")</script></div>
+</header><div class="class-return"><a href="./index.html?switch=1">తరగతి మార్చు · Switch Class</a><b id="selected-class-label">Class 1</b><script>document.getElementById("selected-class-label").textContent="Class "+(new URLSearchParams(location.search).get("class")||"1")</script></div>
 <main id="app"></main>
 <div id="ov"><div class="top"><button class="btn back" onclick="closeG()" style="margin:0">⬅</button><img class="mini" src="data:image/webp;base64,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" alt="Digital Mana Badi"><h2 id="gt"></h2><button class="spk" onclick="repeatSay()" aria-label="Repeat">🔊</button></div><div id="gb"></div></div>
 <footer id="ft">
@@ -418,6 +438,7 @@ nav a.on{background:var(--m);color:var(--gd);box-shadow:inset 0 0 0 1.5px rgba(2
   <div class="bubble">మన సూరి - గిరితో కలిసి… ఈ రోజు మనం కలిసి నేర్చుకుందాం, చదువుకుందాం, ఆడుకుందాం!</div>
   <button class="btn xl" id="go">ప్రారంభిద్దాం ▶</button>
 </div>
+<script src="./inspiration.js"></script>
 <script>
 window.IMG={
   logo:"data:image/webp;base64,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",
@@ -439,30 +460,45 @@ function hpush(o){try{history.pushState(o,'')}catch(e){}}
 const SS=(typeof window.speechSynthesis!=='undefined')?window.speechSynthesis:null;
 let lastSay=null,sayId=0;
 function say(t,lang,cb,character){
- t=String(t||'');lastSay=[t,lang,character||window.__preferredCharacterVoice||'suri'];
- const id=++sayId;let done=false;const fin=()=>{if(done||id!==sayId)return;done=true;if(cb)cb();};
- const est=1100+t.length*88,who=character||window.__preferredCharacterVoice||'suri';
+ t=String(t||'');const who=character||window.__preferredCharacterVoice||'suri';
+ lastSay=[t,lang,who];const id=++sayId;let done=false;
+ const fin=()=>{if(done||id!==sayId)return;done=true;if(cb)cb();};
+ const est=1100+t.length*88;
  if(!SS||window.GI_MUTE||typeof SpeechSynthesisUtterance==='undefined'){if(cb)setTimeout(fin,est);return;}
- try{SS.cancel();const u=new SpeechSynthesisUtterance(t),L=lang||(/[ఀ-౿]/.test(t)?'te-IN':'en-IN');u.lang=L;u.rate=who==='giri'?0.86:0.91;u.pitch=who==='giri'?1.18:0.92;
- const voices=SS.getVoices(),lv=voices.filter(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(L.slice(0,2).toLowerCase()));
- const pat=who==='giri'?/female|woman|girl|zira|samantha|susan|aria|jenny|neerja/i:/male|man|boy|ravi|david|mark|guy|prabhat|madhur/i;
- const chosen=lv.find(v=>String(v.gender||'').toLowerCase()===(who==='giri'?'female':'male'))||lv.find(v=>pat.test(v.name||''))||lv[0]||voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en'));if(chosen)u.voice=chosen;
- u.onend=()=>setTimeout(fin,250);u.onerror=()=>setTimeout(fin,450);setTimeout(()=>{try{SS.speak(u)}catch(e){}},50);if(cb)setTimeout(fin,est+3500);
+ try{
+  SS.cancel();const u=new SpeechSynthesisUtterance(t);
+  const L=lang||((window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN');u.lang=L;
+  u.volume=1;u.rate=who==='giri'?0.88:0.95;u.pitch=who==='giri'?0.93:1.06;
+  const voices=SS.getVoices(),lv=voices.filter(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(L.slice(0,2).toLowerCase()));
+  const malePattern=/male|man|boy|ravi|david|mark|guy|prabhat|madhur|daniel|george|aarav/i;
+  const male=lv.filter(v=>malePattern.test(v.name||'')&&!/female|woman|girl/i.test(v.name||''));
+  const fallback=lv.find(v=>!(/female|woman|girl/i.test(v.name||'')))||lv[0]||voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en'));
+  const chosen=who==='giri'?(male[1]||male[0]||fallback):(male[0]||fallback);
+  if(chosen)u.voice=chosen;
+  u.onend=()=>setTimeout(fin,220);u.onerror=()=>setTimeout(fin,450);
+  setTimeout(()=>{try{SS.speak(u)}catch(e){}},45);if(cb)setTimeout(fin,est+3500);
  }catch(e){if(cb)setTimeout(fin,est);}
 }
-function sgRandomPraise(lang){
+
+function sgRandomPraise(){
  const who=Math.random()<0.5?'suri':'giri';
- const te=lang?String(lang).toLowerCase().startsWith('te'):(window.__DMB_LANG==='te'||/[ఀ-౿]/.test(document.body.innerText.slice(0,180)));
- const teLines=who==='suri'?['శభాష్! చాలా బాగా చేశావు!','అద్భుతం! ఇలాగే నేర్చుకుంటూ ముందుకు వెళ్లు!','చాలా చక్కగా పూర్తి చేశావు!']:['వావ్! అద్భుతంగా చేశావు!','భలే చేశావు! గిరి నీకు చప్పట్లు కొడుతోంది!','సూపర్! నీ ప్రయత్నం చాలా బాగుంది!'];
- const enLines=who==='suri'?['Excellent work! Keep learning!','Wonderful! You did it!','Very good! Keep going!']:['Wow! Amazing effort!','Super work! Giri is cheering for you!','Fantastic! You are learning so well!'];
- return {who,line:(te?teLines:enLines)[Math.floor(Math.random()*3)]};
+ const te=(window.__DMB_LANG||'te')==='te';
+ const teLines=who==='suri'
+  ?['శభాష్! చాలా బాగా చేశావు!','అద్భుతం! నీ ప్రయత్నం చాలా బాగుంది!','చాలా చక్కగా పూర్తి చేశావు!','నీ ఆలోచన అద్భుతం! ఇలాగే కొనసాగించు!','ప్రతి ప్రయత్నంతో నువ్వు ఇంకా నేర్చుకుంటున్నావు!']
+  :['వావ్! అద్భుతంగా చేశావు!','భలే చేశావు! నీ కృషి కనిపిస్తోంది!','సూపర్! ఇంకో కొత్త విషయం నేర్చుకుందాం!','నీ పట్టుదల చాలా బాగుంది!','గిరి తరఫున నీకు పెద్ద అభినందనలు!'];
+ const enLines=who==='suri'
+  ?['Excellent work! Keep learning!','Wonderful effort! You did it!','You completed it beautifully!','Your ideas are brilliant. Keep going!','Every try helps you learn more!']
+  :['Wow! Amazing work!','Super effort! I can see you are learning!','Let us discover one more new thing!','Your determination is wonderful!','Giri is cheering for you!'];
+ const lines=te?teLines:enLines;
+ return {who,line:lines[Math.floor(Math.random()*lines.length)]};
 }
+
 function sgDayPraise(){
- const te=window.__DMB_LANG==='te'||/[ఀ-౿]/.test(document.body.innerText.slice(0,180));
+ const te=(window.__DMB_LANG||'te')==='te';
  say(te?'శభాష్! ఈరోజు పనులన్నీ చక్కగా పూర్తి చేశావు!':'Wonderful! You completed today’s work!',te?'te-IN':'en-IN',
  ()=>say(te?'గిరి కూడా నీకు అభినందనలు చెబుతోంది!':'Giri is cheering for you too! Keep it up!',te?'te-IN':'en-IN',null,'giri'),'suri');
 }
-function repeatSay(){if(lastSay)say(lastSay[0],lastSay[1])}
+function repeatSay(){if(lastSay)say(lastSay[0],lastSay[1],null,lastSay[2])}
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=(a,n)=>shuf(a).slice(0,n);
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -477,7 +513,17 @@ function openG(t){const o=document.getElementById('ov');o.style.display='block';
 function closeG(){sayId++;try{SS&&SS.cancel()}catch(e){}document.getElementById('ov').style.display='none'}
 function replay(){curGame&&curGame()}
 function run(fn){curGame=fn;fn()}
-function finish(sc,n){const key=window._activeRewardKey||('game_'+(window._activeDay||1)+'_'+(window._activeSub||'en'));if(!S.taskRewards[key]){S.taskRewards[key]=1;S.coins=(S.coins||0)+2;save()}const p=sgRandomPraise();gb.innerHTML=`<div class="big">🏆</div><div class="done">${p.who==='giri'?'🐘 గిరి':'🌟 సూరి'} · ${p.line}</div><div class="prompt">⭐ ${sc} / ${n} · 🪙 +2 coins</div><button class="btn" style="background:#2fae4f;color:#fff" onclick="replay()">🔁 మళ్ళీ ఆడండి</button> <button class="btn back" onclick="closeG()">⬅ వెనుకకు</button>`;say(p.line,/[ఀ-౿]/.test(p.line)?'te-IN':'en-IN',null,p.who)}
+function finish(sc,n){
+ const key=window._activeRewardKey||('game_'+(window._activeDay||1)+'_'+(window._activeSub||'en'));
+ if(!S.taskRewards[key]){S.taskRewards[key]=1;S.coins=(S.coins||0)+2;save();}
+ const p=sgRandomPraise(),inspiration=window.dmbPickInspiration?window.dmbPickInspiration():null;
+ const wish=inspiration?((window.__DMB_LANG||'te')==='te'?inspiration.wish.te:inspiration.wish.en):'';
+ gb.innerHTML=`<div class="big">🏆</div><div class="done">${p.who==='giri'?'🐘 గిరి':'🌟 సూరి'} · ${p.line}</div><div class="prompt">⭐ ${sc} / ${n} · 🪙 +2 coins</div>
+ ${inspiration?`<div class="inspiration-note"><small>🌟 ${(window.__DMB_LANG||'te')==='te'?'ఈరోజు ప్రేరణ':'A little inspiration'}</small><b>${inspiration.person.name} · ${inspiration.person.field}</b><p>${wish}</p></div>`:''}
+ <button class="btn" style="background:#2fae4f;color:#fff" onclick="replay()">🔁 మళ్ళీ ఆడండి</button> <button class="btn back" onclick="closeG()">⬅ వెనుకకు</button>`;
+ say(p.line,(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN',null,p.who);
+}
+
 function mcq(title,qs,o={}){run(()=>{openG(title);let i=0,sc=0,locked=false;const Q=o.noshuf?qs():shuf(qs());
  function show(){if(i>=Q.length)return finish(sc,Q.length);const q=Q[i];locked=false;
   gb.innerHTML=`<div class="score">⭐ ${sc} / ${Q.length}</div><div class="prog"><div style="width:${i/Q.length*100}%"></div></div><div class="prompt">${q.p}</div>${q.html||''}${q.big?`<div class="big">${q.big}</div>`:''}<div class="opts ${o.floor?'floor':''}" ${q.small?'style="font-size:18px"':''}>${q.o.map((x,k)=>`<button class="opt" data-k="${k}" ${q.small?'style="font-size:20px"':''}>${x}</button>`).join('')}</div>`;
@@ -689,9 +735,10 @@ function esc(s){return String(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 const $=s=>document.querySelector(s),app=$('#app');
 const AL=[['A','Apple','🍎'],['B','Ball','⚽'],['C','Cat','🐱'],['D','Dog','🐶'],['E','Elephant','🐘'],['F','Fish','🐟'],['G','Goat','🐐'],['H','Hat','🎩'],['I','Ice cream','🍦'],['J','Jug','🏺'],['K','Kite','🪁'],['L','Lion','🦁'],['M','Mango','🥭'],['N','Nest','🐦'],['O','Orange','🍊'],['P','Parrot','🦜'],['Q','Queen','👸'],['R','Rabbit','🐰'],['S','Sun','☀️'],['T','Tiger','🐯'],['U','Umbrella','☂️'],['V','Van','🚐'],['W','Watch','⌚'],['X','Xylophone','🎶'],['Y','Yak','🐃'],['Z','Zebra','🦓']];
 /* ---- saved progress ---- */
-const SELECTED_CLASS=Math.min(2,Math.max(1,Number(new URLSearchParams(location.search).get('class'))||1));const STORAGE_KEY='gi.v1.class'+SELECTED_CLASS;
+const SELECTED_CLASS=Math.min(2,Math.max(1,Number(new URLSearchParams(location.search).get('class'))||1));const STORAGE_KEY='gi.v1.class'+SELECTED_CLASS;localStorage.setItem('dmb.selectedClass',String(SELECTED_CLASS));
 let S={};try{S=JSON.parse(localStorage.getItem(STORAGE_KEY))||{}}catch(e){}
 S=Object.assign({stars:0,coins:0,taskRewards:{},dayRewards:{},letters:{},tel:{},days:{},daily:{},streak:0,last:'',mute:0,wel:''},S);
+const APP_LANG_KEY='dmb.language';let APP_LANG=localStorage.getItem(APP_LANG_KEY)||'te';window.__DMB_LANG=APP_LANG;if(localStorage.getItem('dmb.speakerMuted')!==null)S.mute=localStorage.getItem('dmb.speakerMuted')==='1'?1:0;
 const HI='మన సూరి, గిరితో కలిసి… ఈ రోజు మనం కలిసి నేర్చుకుందాం, చదువుకుందాం, ఆడుకుందాం!';
 const save=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S))}catch(e){}hud()};
 const p2=n=>String(n).padStart(2,'0');
@@ -699,9 +746,9 @@ const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate
 const MON=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const sdate=s=>{const[dd,mm]=s.split('-');return dd+' '+(MON[+mm]||mm)};
 function touch(){const t=dk();if(S.last===t)return;const y=new Date();y.setDate(y.getDate()-1);S.streak=S.last===dk(y)?S.streak+1:1;S.last=t}
-const hud=()=>{$('#st').textContent='⭐ '+S.stars;$('#coin').textContent='🪙 '+(S.coins||0);$('#mu').textContent=S.mute?'🔇':'🔊';window.GI_MUTE=S.mute};
+const hud=()=>{$('#st').textContent='⭐ '+S.stars;$('#coin').textContent='🪙 '+(S.coins||0);$('#mu').textContent=S.mute?'🔇':'🔊';$('#langBtn').textContent=APP_LANG==='te'?'తె / EN':'EN / తె';const title=document.querySelector('header h1');if(title)title.innerHTML=(APP_LANG==='te'?'డిజిటల్ మన బడి':'Digital Mana Badi')+'<small>MPMP School, Dagguluru</small>';window.__DMB_LANG=APP_LANG;window.GI_MUTE=S.mute};
 /* ---- voice ---- */
-$('#mu').onclick=()=>{S.mute=S.mute?0:1;if(S.mute&&SS)SS.cancel();save()};
+$('#mu').onclick=()=>{S.mute=S.mute?0:1;localStorage.setItem('dmb.speakerMuted',S.mute?'1':'0');if(S.mute&&SS)SS.cancel();save()};$('#langBtn').onclick=()=>{APP_LANG=APP_LANG==='te'?'en':'te';localStorage.setItem(APP_LANG_KEY,APP_LANG);window.__DMB_LANG=APP_LANG;hud();if((location.hash||'#home')==='#home')home();};
 const spk=(el,t,l)=>el&&(el.onclick=()=>say(t,l));
 /* ---- today's day from the date ---- */
 const dn=s=>{const[a,b,c]=s.split('-');return +c*1e4+ +b*100+ +a};
@@ -719,37 +766,37 @@ function home(){
     <div class="hm">
       <img src="${IMG.headmaster}" alt="శ్రీ వేగేశ్న శ్రీనివాస రాజు">
       <div>
-        <small>Under the guidance of</small>
+        <small>${APP_LANG==='te'?'వారి మార్గదర్శకత్వంలో':'Under the guidance of'}</small>
         <b>శ్రీ వేగేశ్న శ్రీనివాస రాజు</b>
-        <span>ప్రధానోపాధ్యాయులు (Head Master)</span>
+        <span>${APP_LANG==='te'?'ప్రధానోపాధ్యాయులు':'Head Master'}</span>
       </div>
     </div>
   </div>
   <section class="hero">
     <div class="char-stage">
       <div class="char-col" id="su-col" role="button" tabindex="0" aria-label="సూరి">
-        <div class="dlg dlg-suri"><span class="dlg-txt">స్వాగతం పిల్లలు,<br>నా పేరు సూరి</span><span class="dlg-ic" aria-hidden="true">🔊</span></div>
+        <div class="dlg dlg-suri"><span class="dlg-txt">${APP_LANG==='te'?'స్వాగతం పిల్లలూ,<br>నేను సూరిని':'Welcome, children!<br>I am Suri'}</span><span class="dlg-ic" aria-hidden="true">🔊</span></div>
         <div class="char-img-wrap"><img id="su" src="${IMG.suri}" alt="Suri"></div>
       </div>
       <div class="char-col" id="gi-col" role="button" tabindex="0" aria-label="గిరి">
-        <div class="dlg dlg-giri"><span class="dlg-txt">నమస్తే పిల్లలు,<br>నా పేరు గిరి</span><span class="dlg-ic" aria-hidden="true">🔊</span></div>
+        <div class="dlg dlg-giri"><span class="dlg-txt">${APP_LANG==='te'?'నమస్తే పిల్లలూ,<br>నేను గిరిని':'Hello, children!<br>I am Giri'}</span><span class="dlg-ic" aria-hidden="true">🔊</span></div>
         <div class="char-img-wrap"><img id="gi" src="${IMG.giri}" alt="Giri"></div>
       </div>
     </div>
     <div class="tagline-box">
-      <span class="tl-badge">✨ మన సూరి – గిరితో కలిసి ✨</span>
-      <p class="tl-text">ఈ రోజు మనం కలిసి నేర్చుకుందాం, చదువుకుందాం, ఆడుకుందాం…</p>
+      <span class="tl-badge">✨ ${APP_LANG==='te'?'మన సూరి – గిరితో కలిసి':'Learning with Suri & Giri'} ✨</span>
+      <p class="tl-text">${APP_LANG==='te'?'ఈ రోజు మనం కలిసి నేర్చుకుందాం, చదువుకుందాం, ఆడుకుందాం…':'Let us learn, explore and play together today…'}</p>
     </div>
-    <a class="btn xl" href="#day/${t.d}">ప్రారంభిద్దాం · Start Learning ▶</a>
+    <a class="btn xl" href="#day/${t.d}">${APP_LANG==='te'?'ప్రారంభిద్దాం':'Start Learning'} ▶</a>
   </section>
   <div class="grid2">
     <a class="card" href="#day/${t.d}"><small>ఈరోజు · ${sdate(t.date)}</small><b>Day ${t.d} ${t.em}</b><span style="font-size:13.5px;color:var(--muted)">${t.en.note}</span></a>
     <a class="card" href="#garden"><small>Learning Garden</small><b>${lc+tc} అక్షరాలు ✍️</b><span style="font-size:13.5px;color:var(--muted)">English ${lc}/26 · తెలుగు ${tc}/${TL.length}</span></a>
     <a class="card" href="#rewards"><small>Progress</small><b>${dc}/75 days</b><span style="font-size:13.5px;color:var(--muted)">🔥 ${S.streak} day streak</span></a>
   </div>`;
-  const talk=(el,txt)=>{if(!el)return;const go=()=>{document.querySelectorAll('.char-col').forEach(c=>c.classList.remove('talking'));el.classList.add('talking');say(txt,'te-IN',()=>el.classList.remove('talking'))};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}};
-  talk($('#su-col'),'స్వాగతం పిల్లలు, నా పేరు సూరి');
-  talk($('#gi-col'),'నమస్తే పిల్లలు, నా పేరు గిరి');
+  const talk=(el,te,en,who)=>{if(!el)return;const go=()=>{document.querySelectorAll('.char-col').forEach(c=>c.classList.remove('talking'));el.classList.add('talking');const text=APP_LANG==='te'?te:en;say(text,APP_LANG==='te'?'te-IN':'en-IN',()=>el.classList.remove('talking'),who)};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}};
+  talk($('#su-col'),'స్వాగతం పిల్లలు, నా పేరు సూరి. మీతో కలిసి నేర్చుకుందామా?','Welcome, children! I am Suri. Shall we learn together?','suri');
+  talk($('#gi-col'),'నమస్తే పిల్లలు, నేను గిరిని. సూరితో కలిసి కొత్త విషయాలు తెలుసుకుందాం!','Hello, children! I am Giri. Let us discover new things with Suri!','giri');
 }
 const TA=[['అచ్చులు','అ ఆ ఇ ఈ ఉ ఊ ఋ ౠ ఎ ఏ ఐ ఒ ఓ ఔ అం అః'],['హల్లులు','క ఖ గ ఘ ఙ చ ఛ జ ఝ ఞ ట ఠ డ ఢ ణ త థ ద ధ న ప ఫ బ భ మ య ర ల వ శ ష స హ ళ క్ష ఱ']],TL=TA.flatMap(g=>g[1].split(' '));
 let TW={};const twd=L=>{if(!(L in TW)){const w=DAYS.flatMap(x=>x.te.words||[]).find(w=>TE[w]&&[...w][0]===L);TW[L]=w?[w,TE[w]]:null}return TW[L]};
@@ -879,9 +926,31 @@ app.innerHTML=`<div class="card" style="text-align:center"><img src="${IMG.giri}
 const z=qs[q];app.innerHTML=`<div class="top"><b>Daily exercise ${q+1}/5</b>${had?'<span class="pill">Done today</span>':''}</div><div class="card"><div class="q">${z.p}${z.ls?'<br><button class="sp" id="ls" aria-label="Play">🔊</button>':''}</div><div class="opts">${z.o.map(o=>`<button data-l="${o}">${o}</button>`).join('')}</div></div>`;
 if(z.ls)spk($('#ls'),z.say,z.l);say(z.say,z.l);
 document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const ok=b.dataset.l===z.a;b.classList.add(ok?'ok':'no');if(ok)sc++;else document.querySelector(`.opts [data-l="${z.a}"]`).classList.add('ok');say(ok?'Correct!':'Try next one','en-IN');document.querySelectorAll('.opts button').forEach(x=>x.onclick=null);setTimeout(()=>{q++;ask()},1300)})}ask()}
-function rewards(){const lc=Object.keys(S.letters).length,dc=Object.keys(S.days).length,dd=Object.keys(S.daily).length;
-app.innerHTML=`<div class="top"><b>బహుమతులు ⭐</b></div><div style="text-align:center"><img src="${IMG.giri}" alt="Giri" style="height:190px;width:auto;filter:drop-shadow(0 8px 12px rgba(27,107,58,.16))"></div><div class="grid2"><div class="card"><small>Stars</small><b>⭐ ${S.stars}</b></div><div class="card"><small>Reward Coins</small><b>🪙 ${S.coins||0}</b></div><div class="card"><small>Learning streak</small><b>🔥 ${S.streak} days</b></div><div class="card"><small>Letters traced</small><b>${lc}/26</b><div class="bar"><i style="width:${lc/26*100}%"></i></div></div><div class="card"><small>తెలుగు అక్షరాలు</small><b>${Object.keys(S.tel).length}/${TL.length}</b><div class="bar"><i style="width:${Object.keys(S.tel).length/TL.length*100}%"></i></div></div><div class="card"><small>Plan days done</small><b>${dc}/75</b><div class="bar"><i style="width:${dc/75*100}%"></i></div></div><div class="card"><small>Daily exercises done</small><b>${dd}</b></div></div>`}
-/* ---- router ---- */
+function inspirationPanel(){
+ const people=window.DMB_INSPIRATION||[],wishes=window.DMB_INSPIRATION_WISHES||[];
+ if(!people.length||!wishes.length)return '';
+ const date=dk(),seed=Number(date.replace(/-/g,''))||1;
+ const person=people[seed%people.length],wish=wishes[(seed*7+3)%wishes.length];
+ const unlocked=Math.min(people.length,Math.floor((Number(S.coins)||0)/2));
+ const msg=(window.__DMB_LANG||'te')==='te'?wish.te:wish.en;
+ return `<section class="card inspiration-panel">
+  <h4>🇮🇳 ${(window.__DMB_LANG||'te')==='te'?'భారతీయ ప్రేరణ కేంద్రం':'Indian Inspiration Centre'}</h4>
+  <div class="daily-inspiration"><div class="person-icon">${person.icon}</div><b>${person.name}</b><small>${person.field} · ${(window.__DMB_LANG||'te')==='te'?'ఈరోజు ప్రేరణ':'Today’s Inspiration'}</small><p>${msg}</p><small>${(window.__DMB_LANG||'te')==='te'?'ఇది మన యాప్ రూపొందించిన ప్రోత్సాహక సందేశం; ప్రముఖుల quote కాదు.':'An original app encouragement, not a quotation attributed to this person.'}</small></div>
+  <b style="display:block;color:var(--gd);margin:8px 0">${(window.__DMB_LANG||'te')==='te'?'ప్రేరణ బ్యాడ్జీలు':'Inspiration Badges'} · ${unlocked}/100</b>
+  <div class="inspiration-grid">${people.map((p,i)=>`<div class="inspiration-badge ${i<unlocked?'on':'locked'}"><span class="person-icon">${i<unlocked?p.icon:'🔒'}</span><b>${p.name}</b><small>${p.field}</small></div>`).join('')}</div>
+  <small style="display:block;text-align:center;color:var(--muted);margin-top:9px">${(window.__DMB_LANG||'te')==='te'?'ప్రతి పూర్తి చేసిన activity తో ఒక కొత్త badge unlock అవుతుంది.':'Complete activities to unlock the collection one badge at a time.'}</small>
+ </section>`;
+}
+
+function rewards(){
+ const lc=Object.keys(S.letters).length,dc=Object.keys(S.days).length,dd=Object.keys(S.daily).length;
+ app.innerHTML=`<div class="top"><b>${(window.__DMB_LANG||'te')==='te'?'బహుమతులు & ప్రేరణ ⭐':'Gifts & Inspiration ⭐'}</b></div>
+ <div style="text-align:center"><img src="${IMG.giri}" alt="Giri" style="height:170px;width:auto;filter:drop-shadow(0 8px 12px rgba(27,107,58,.16))"></div>
+ <div class="grid2"><div class="card"><small>Stars</small><b>⭐ ${S.stars}</b></div><div class="card"><small>Reward Coins</small><b>🪙 ${S.coins||0}</b></div><div class="card"><small>Learning streak</small><b>🔥 ${S.streak} days</b></div><div class="card"><small>Letters traced</small><b>${lc}/26</b><div class="bar"><i style="width:${lc/26*100}%"></i></div></div><div class="card"><small>తెలుగు అక్షరాలు</small><b>${Object.keys(S.tel).length}/${TL.length}</b><div class="bar"><i style="width:${Object.keys(S.tel).length/TL.length*100}%"></i></div></div><div class="card"><small>Plan days done</small><b>${dc}/75</b><div class="bar"><i style="width:${dc/75*100}%"></i></div></div><div class="card"><small>Daily exercises done</small><b>${dd}</b></div></div>
+ ${inspirationPanel()}`;
+}
+
+/* ---- router ---- *//* ---- router ---- */
 const R={home,garden,letters,tgarden,letter,tl,days,day,daily,rewards};
 function route(){const[h,a,b]=(location.hash.slice(1)||'home').split('/');try{(R[h]||home)(a,b)}catch(e){console.error(e);home()}
 $('#cele').classList.remove('on');const m={letter:'garden',letters:'garden',tgarden:'garden',tl:'garden',day:'days'}[h]||h;document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.k===m));hud();scrollTo(0,0)}
@@ -891,8 +960,7 @@ let lp=0,tt=0;const tip=(k,lg)=>{const t=TIPS[k],e=$('#tip');e.innerHTML=lg?`<b>
 document.querySelectorAll('#nav a').forEach(a=>{let T=0;a.onpointerdown=()=>{lp=0;T=setTimeout(()=>{lp=1;tip(a.dataset.k,1)},450)};a.onpointerup=a.onpointerleave=a.onpointercancel=()=>clearTimeout(T);
 a.onclick=e=>{if(lp){e.preventDefault();lp=0;return}tip(a.dataset.k,0)};a.oncontextmenu=e=>e.preventDefault()});
 $('#sig').onclick=()=>$('#pop').hidden=false;$('#px').onclick=()=>$('#pop').hidden=true;$('#pop').onclick=e=>{if(e.target.id==='pop')e.target.hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')$('#pop').hidden=true});
-(function(){const w=$('#wel');if(S.wel===dk()||(location.hash&&location.hash!=='#home'))return w.classList.add('off');
-$('#go').onclick=()=>{S.wel=dk();save();say(HI);w.classList.add('off');location.hash='day/'+DAYS[today()].d};setTimeout(()=>say(HI),500)})();
+(function(){const w=$('#wel');w.classList.add('off');S.wel=dk();save();})();
 const net=()=>$('#off').style.display=navigator.onLine?'none':'inline-block';addEventListener('online',net);addEventListener('offline',net);net();
 /* ---- PWA install prompt & offline service worker ---- */
 let deferredPrompt=null;
