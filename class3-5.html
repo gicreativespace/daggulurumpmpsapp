@@ -921,14 +921,14 @@ function home(){
     </div>
     <div class="tagline-box">
       <span class="tl-badge">✨ ${APP_LANG==='te'?'తరగతులు 3–5 · 75 రోజుల G-FLN కార్యాచరణ':'Classes 3–5 · 75-Day G-FLN Programme'} ✨</span>
-      <p class="tl-text">${APP_LANG==='te'?'మన సూరి – గిరితో కలిసి చదువుకుందాం, నేర్చుకుందాం, ఆడుకుందాం!':'Learn, explore and play with Suri & Giri!'}</p>
+      <p class="tl-text">${APP_LANG==='te'?'నమస్కారం పిల్లలూ! మన సూరి, గిరితో కలిసి ఈరోజు కొత్త విషయాలు నేర్చుకుందామా? మీ అభ్యాస ప్రయాణాన్ని ప్రారంభిద్దాం!':'Hello, learners! Ready to learn, explore and have fun with Suri & Giri? Let’s begin today’s learning journey!'}</p>
     </div>
     <a class="btn xl" href="#day/${t.d}">${APP_LANG==='te'?'ప్రారంభిద్దాం · రోజు':'Start Day'} ${t.d} ▶</a>
   </section>
   <div class="grid2">
     <a class="card" href="#day/${t.d}"><small>ఈరోజు · ${sdate(t.date)}</small><b>Day ${t.d} ${t.em}</b><span style="font-size:13.5px;color:var(--muted)">${t.en.note}</span></a>
     <a class="card" href="#quest"><small>🏔️ ప్రయాణం &amp; Skill Arena</small><b>${rk.name}</b><span style="font-size:13.5px;color:var(--muted)">60s ORF · Tables · Currency Shop · Stories</span></a>
-    <a class="card" href="#rewards"><small>Progress</small><b>${dc}/75 days · 📝 ${tc}/14</b><span style="font-size:13.5px;color:var(--muted)">🔥 ${S.streak} day streak</span></a>
+    <a class="card" href="#rewards"><small>Progress</small><b>${dc}/75 days · 📝 ${tc}/14</b><span style="font-size:13.5px;color:var(--muted)">🌱 ${S.streak} day streak</span></a>
   </div>`;
   const talk=(el,te,en,who)=>{if(!el)return;const go=()=>{document.querySelectorAll('.char-col').forEach(c=>c.classList.remove('talking'));el.classList.add('talking');const text=APP_LANG==='te'?te:en;say(text,APP_LANG==='te'?'te-IN':'en-IN',()=>el.classList.remove('talking'),who)};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}};
   talk($('#su-col'),'స్వాగతం పిల్లలు, నా పేరు సూరి. మీతో కలిసి నేర్చుకుందామా?','Welcome, children! I am Suri. Shall we learn together?','suri');
@@ -1097,7 +1097,7 @@ function inspirationPanel(){
  const unlocked=Math.min(people.length,Math.floor((Number(S.coins)||0)/2));
  const msg=(window.__DMB_LANG||'te')==='te'?wish.te:wish.en;
  return `<section class="card inspiration-panel">
-  <h4>🇮🇳 ${(window.__DMB_LANG||'te')==='te'?'భారతీయ ప్రేరణ కేంద్రం':'Indian Inspiration Centre'}</h4>
+  <h4>🇮🇳 ${(window.__DMB_LANG||'te')==='te'?'భారత మహనీయులకు మన వందనం':'Tribute to India’s Great Minds'}</h4><p style="text-align:center;color:var(--muted);font-weight:700">${(window.__DMB_LANG||'te')==='te'?'విజ్ఞానం, సేవ, సాహసం, కళలు, క్రీడలతో మన దేశానికి స్ఫూర్తినిచ్చిన మహనీయులకు గౌరవ వందనం.':'Honouring Indians whose work in knowledge, service, courage, arts and sports inspires generations.'}</p>
   <div class="daily-inspiration"><div class="person-icon">${person.icon}</div><b>${person.name}</b><small>${person.field} · ${(window.__DMB_LANG||'te')==='te'?'ఈరోజు ప్రేరణ':'Today’s Inspiration'}</small><p>${msg}</p><small>${(window.__DMB_LANG||'te')==='te'?'ఇది మన యాప్ రూపొందించిన ప్రోత్సాహక సందేశం; ప్రముఖుల quote కాదు.':'An original app encouragement, not a quotation attributed to this person.'}</small></div>
   <b style="display:block;color:var(--gd);margin:8px 0">${(window.__DMB_LANG||'te')==='te'?'ప్రేరణ బ్యాడ్జీలు':'Inspiration Badges'} · ${unlocked}/100</b>
   <div class="inspiration-grid">${people.map((p,i)=>`<div class="inspiration-badge ${i<unlocked?'on':'locked'}"><span class="person-icon">${i<unlocked?p.icon:'🔒'}</span><b>${p.name}</b><small>${p.field}</small></div>`).join('')}</div>
