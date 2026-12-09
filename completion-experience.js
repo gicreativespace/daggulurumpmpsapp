@@ -88,12 +88,12 @@ window.dmbShowDailyMedal=function(key,score){
 };
 
 window.dmbShowSectionCelebration=function(label,next,key){key=key||("section_"+(window._activeDay||1)+"_"+(window._activeSub||"en"));S.sectionRewards=S.sectionRewards||{};let reward=T("నీ అభ్యాసం కొనసాగుతోంది!","Keep up your learning!");if(!S.sectionRewards[key]){S.sectionRewards[key]=1;S.stars=(S.stars||0)+2;S.coins=(S.coins||0)+3;save();reward=T("⭐ +2 స్టార్లు · 🪙 +3 నాణేలు","⭐ +2 stars · 🪙 +3 coins");}
-const s=T("చాలా బాగా పూర్తి చేశావు!","Excellent work! You completed this section!"),g=T("మేమిద్దరం నీకు అభినందనలు చెబుతున్నాం. ఇంకో విషయం నేర్చుకుందాం!","We are both cheering for you. Let us discover something new!");
+const s=T("శభాష్! చాలా బాగా చేశావు!","Well done! Great work!"),g=T("సూపర్! ఇంకో విషయం నేర్చుకుందాం!","Super! Let’s learn one more thing!");
 overlay(T("విభాగం పూర్తి!","Section completed!"),'<div style="text-align:center"><div style="font-size:42px">🏅🎉</div>'+pair()+'<h3>'+esc(label)+'</h3><b>'+esc(s)+'</b><p>'+esc(reward)+'</p><button class="btn" data-dmb-continue>'+esc(T("కొనసాగించు ➜","Continue ➜"))+'</button></div>',s,g,next,10000);};
 window.dmbShowDayCelebration=function(day,next){day=Number(day)||1;const list=people();S.inspirationBadges=S.inspirationBadges||{};S.dayPerson=S.dayPerson||{};let i=Number(S.dayPerson[day]);if(!Number.isInteger(i)||!list[i]){const available=list.map((_,n)=>n).filter(n=>!S.inspirationBadges[n]);i=available.length?available[Math.floor(Math.random()*available.length)]:Math.floor(Math.random()*Math.max(1,list.length));S.dayPerson[day]=i;}const p=list[i]||{name:"Indian Inspiration",field:"Learning",icon:"🌟"},x=profile(p,i);S.inspirationBadges[i]=1;if(!S.days[day])S.days[day]=1;if(!S.dayRewards[day]){S.dayRewards[day]=1;S.stars=(S.stars||0)+3;S.coins=(S.coins||0)+10;}save();
-const s=T("శభాష్! ఈరోజు పనులన్నీ పూర్తి చేశావు!","Wonderful! You completed all of today's work!"),g=T("ఈరోజు నీకు ఒక ప్రేరణ బహుమతి. రేపు మళ్లీ నేర్చుకుందాం!","Here is your inspiration gift for today. Keep learning!");
+const s=T("అభినందనలు! ఈరోజు పనులు పూర్తయ్యాయి!","Congratulations! Today’s work is complete!"),g=T("భలే చేశావు! రేపు మళ్లీ కలుద్దాం!","Great work! See you tomorrow!");
 const html='<div style="text-align:center"><div style="font-size:42px">🎁🏆</div>'+pair()+'<h3>'+esc(T("రోజు పూర్తి!","Day completed!"))+' · '+day+'</h3><b>'+esc(T("ఈరోజు నీ కృషి అద్భుతం!","Your effort today was wonderful!"))+'</b><p>'+esc(T("రోజు బహుమతి:","Day gift:"))+' ⭐ +3 · 🪙 +10</p><div style="padding:13px;border:1px solid #e2cc7c;border-radius:15px;background:#fff9e8"><div style="font-size:32px">'+esc(p.icon||"🏅")+'</div><b>'+esc(p.name)+'</b><small style="display:block">'+esc(p.field)+'</small><p style="text-align:left">'+esc(x.fact)+'</p>'+(x.quote?'<blockquote>“'+esc(x.quote)+'” — '+esc(p.name)+'</blockquote>':'')+'<p><b>'+esc(x.wish)+'</b></p><small>'+esc(T("ఈరోజు నీ Inspiration Badge.","Your Inspiration Badge for today."))+'</small></div><button class="btn" data-dmb-continue>'+esc(T("కొనసాగించు ➜","Continue ➜"))+'</button></div>';
-const badgeVoice=te()?("ఈరోజు నీకు లభించిన బ్యాడ్జ్ "+p.name+". వారి ప్రత్యేకత "+p.field+". "+x.fact):("Your badge for today is "+p.name+". Their speciality is "+p.field+". "+x.fact);overlay(T("ఈరోజు విజయం!","Today's achievement!"),html,s,g,next,16000,badgeVoice);};
+const badgeVoice=te()?"ఈరోజు నీ విజయ పతకం నీదే!":"You earned today’s medal!";overlay(T("ఈరోజు విజయం!","Today's achievement!"),html,s,g,next,16000,badgeVoice);};
 
 /* Profile narration: read the full verified profile and provide a replay control. */
 const originalDmbPersonProfile=window.dmbPersonProfile;
@@ -103,12 +103,11 @@ window.dmbPersonProfile=function(i){
   const x=profile(p,Number(i)),modal=document.getElementById("dmb-person-modal");
   const section=modal&&modal.querySelector("section");if(!section)return;
   const who=Math.random()<.5?"suri":"giri";
-  const narration=[p.name,p.field,x.fact,x.lesson,T("వారి కృషి మనకు నేర్చుకోవడం, పట్టుదల, ఇతరులకు ఉపయోగపడే పనులు చేయడం ఎంత ముఖ్యమో గుర్తు చేస్తుంది.","Their work reminds us that learning, perseverance and helping others matter."),x.wish].filter(Boolean).join(". ");
+  const narration=[p.name,x.fact,x.lesson,x.wish].filter(Boolean).join(". ");
   const listen=document.createElement("button");listen.type="button";listen.textContent=T("🔊 పూర్తి వివరాలు వినండి","🔊 Listen to full profile");
   listen.style.cssText="display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:12px;background:#174b35;color:#fff;font-weight:900;cursor:pointer";
   const speakProfile=()=>{if(window.GI_MUTE)return;if(typeof window.say==="function")window.say(narration,te()?"te-IN":"en-IN",null,who);else if(typeof window.speak==="function")window.speak(narration,who);};
-  listen.addEventListener("click",speakProfile);section.appendChild(listen);
-  speakProfile();
+  listen.addEventListener("click",speakProfile);section.appendChild(listen);if(typeof window.say==="function")window.say(T("ఈ వ్యక్తి నుంచి ఒక మంచి విషయం నేర్చుకుందాం!","Let’s learn one good lesson from this person!"),te()?"te-IN":"en-IN",null,who);
 };
 window.sgDayPraise=function(){window.dmbShowDayCelebration(window._activeDay||1,null);};
 window.advanceTask=function(){window._dmbTaskAdvanced=true;clearTimeout(window._dmbAdvanceTimer);if(!window._activeFlow){if(window.closeG)window.closeG();return;}const games=window._games||[],i=Number(window._activeGameIndex),day=Number(window._activeDay)||1,sub=window._activeSub||"en";if(Number.isInteger(i)&&i>=0&&i+1<games.length){window.closeG();setTimeout(()=>startG(i+1),260);return;}const subs=Object.keys(SUB||{}),si=subs.indexOf(sub);window.closeG();const next=()=>{if(si>=0&&si<subs.length-1){location.hash="#day/"+day+"/"+subs[si+1];return;}window.dmbShowDayCelebration(day,()=>{window._activeFlow=false;if(day<75)location.hash="#day/"+(day+1)+"/"+(subs[0]||"en");else location.hash="#days";});};window.dmbShowSectionCelebration(SUB[sub]?SUB[sub][0]:sub,next,"day_"+day+"_"+sub);};const translations=[
