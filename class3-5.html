@@ -1161,7 +1161,7 @@ let deferredPrompt=null; const instBtn=$('#inst');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;instBtn.style.display='inline-flex'});
 instBtn.onclick=async()=>{if(!deferredPrompt){alert(APP_LANG==='te'?'బ్రౌజర్ మెనూలోని Install app లేదా Add to Home Screen ఎంపికను ఉపయోగించండి.':'Use your browser menu and choose Install app or Add to Home Screen.');return;}instBtn.style.display='inline-flex';deferredPrompt.prompt();const r=await deferredPrompt.userChoice;if(r.outcome==='accepted')instBtn.style.display='none';deferredPrompt=null};
 window.addEventListener('appinstalled',()=>{instBtn.style.display='none'});if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)instBtn.style.display='none';
-if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
 
 </script>
 <style>
