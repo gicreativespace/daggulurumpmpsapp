@@ -437,6 +437,7 @@ function hud(){
   $('#appHeading').innerHTML='Digital Mana Badi'+'<small>MPMP School, Dagguluru</small>';window.__DMB_LANG=lang;window.GI_MUTE=muted;
 }
 function speak(text,who){
+  if(typeof window.dmbSpeak==='function')return window.dmbSpeak(text,lang==='te'?'te-IN':'en-IN',null,who);
   if(muted||!SS||!window.SpeechSynthesisUtterance)return;
   try{
     SS.cancel();
