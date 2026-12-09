@@ -175,31 +175,65 @@ window.advanceTask=function(){clearTimeout(window._dmbAdvanceTimer);if(!window._
 ["copy","నకలు రాయడం","copy"],
 ["tracing","గీతపై రాయడం","tracing"]
 ];
+function buildLanguageMap(){
+ const englishMode=!te(),map=new Map();
+ translations.forEach(pair=>{
+  const from=englishMode?pair[1]:pair[0],to=englishMode?pair[0]:pair[1];
+  if(from&&to)map.set(from,to);
+ });
+ mixedTranslations.forEach(pair=>{
+  if(pair[0])map.set(pair[0],englishMode?pair[2]:pair[1]);
+  const from=englishMode?pair[1]:pair[2],to=englishMode?pair[2]:pair[1];
+  if(from&&to)map.set(from,to);
+ });
+ return [...map.entries()].sort((a,b)=>b[0].length-a[0].length);
+}
+function translateUiValue(value,pairs){
+ const raw=String(value??"");
+ const leading=raw.match(/^\\s*/)?.[0]||"",trailing=raw.match(/\\s*$/)?.[0]||"";
+ const core=raw.slice(leading.length,raw.length-trailing.length);
+ for(const [from,to] of pairs){
+  if(core===from)return leading+to+trailing;
+  // Only explicitly marked prefix entries (ending in a space) may translate dynamic values.
+  if(from.endsWith(" ")&&core.startsWith(from))return leading+to+core.slice(from.length)+trailing;
+ }
+ return raw;
+}
 function applyLanguage(){
  const root=document.body;if(!root)return;
  const englishMode=!te();
  document.documentElement.lang=englishMode?"en":"te";
- const map=new Map();
- translations.forEach(p=>{const from=englishMode?p[1]:p[0],to=englishMode?p[0]:p[1];if(from&&to)map.set(from,to);});
- mixedTranslations.forEach(p=>{if(p[0])map.set(p[0],englishMode?p[2]:p[1]);if(englishMode&&p[1])map.set(p[1],p[2]);if(!englishMode&&p[2])map.set(p[2],p[1]);});
- const pairs=[...map.entries()].sort((a,b)=>b[0].length-a[0].length);
- const replace=value=>{let out=value;for(const [from,to] of pairs){if(out.includes(from))out=out.split(from).join(to);}return out;};
- const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
- while(w.nextNode())nodes.push(w.currentNode);
- nodes.forEach(n=>{const next=replace(n.nodeValue);if(next!==n.nodeValue)n.nodeValue=next;});
+ const pairs=buildLanguageMap();
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+  acceptNode(node){
+   const parent=node.parentElement;
+   if(!parent||parent.closest("script,style,noscript,textarea,code,pre,[data-no-translate]"))return NodeFilter.FILTER_REJECT;
+   return NodeFilter.FILTER_ACCEPT;
+  }
+ });
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(node=>{
+  const next=translateUiValue(node.nodeValue,pairs);
+  if(next!==node.nodeValue)node.nodeValue=next;
+ });
  const attrs=["placeholder","title","aria-label","alt"];
- root.querySelectorAll("*").forEach(el=>attrs.forEach(attr=>{if(el.hasAttribute(attr)){const v=el.getAttribute(attr),next=replace(v);if(next!==v)el.setAttribute(attr,next);}}));
+ root.querySelectorAll("*").forEach(el=>attrs.forEach(attr=>{
+  if(el.hasAttribute(attr)){
+   const oldValue=el.getAttribute(attr),next=translateUiValue(oldValue,pairs);
+   if(next!==oldValue)el.setAttribute(attr,next);
+  }
+ }));
 }
 window.dmbTranslatePhrase=function(value){
- const englishMode=!te(),map=new Map();
- translations.forEach(p=>{const from=englishMode?p[1]:p[0],to=englishMode?p[0]:p[1];if(from&&to)map.set(from,to);});
- mixedTranslations.forEach(p=>{if(p[0])map.set(p[0],englishMode?p[2]:p[1]);if(englishMode&&p[1])map.set(p[1],p[2]);if(!englishMode&&p[2])map.set(p[2],p[1]);});
- const pairs=[...map.entries()].sort((x,y)=>y[0].length-x[0].length);
- let out=String(value??"");for(const [from,to] of pairs){if(from&&out.includes(from))out=out.split(from).join(to);}return out;
+ return translateUiValue(value,buildLanguageMap());
 };
 window.dmbApplyUiLanguage=applyLanguage;
 let languageApplyQueued=false;
-const languageObserver=new MutationObserver(()=>{if(languageApplyQueued)return;languageApplyQueued=true;queueMicrotask(()=>{languageApplyQueued=false;applyLanguage();});});
+const languageObserver=new MutationObserver(()=>{
+ if(languageApplyQueued)return;
+ languageApplyQueued=true;
+ queueMicrotask(()=>{languageApplyQueued=false;applyLanguage();});
+});
 languageObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
 window.addEventListener("hashchange",()=>setTimeout(applyLanguage,0));
 window.addEventListener("storage",e=>{if(e.key==="dmb.language"){window.__DMB_LANG=e.newValue||"te";applyLanguage();}});
