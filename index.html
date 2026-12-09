@@ -492,7 +492,7 @@ function renderHome(){
    el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};
  };
  attach($('#su-col'),T('హాయ్ పిల్లలూ! నేను సూరిని. మీ తరగతి ఎంచుకుని నాతో కలిసి నేర్చుకుందాం!','Hello children! I am Suri. Choose your class and let us learn together!'),'suri');
- attach($('#gi-col'),T('నమస్తే పిల్లలూ! నేను గిరిని. మీతో కలిసి సరదాగా నేర్చుకోవడానికి సిద్ధంగా ఉన్నాను!','Hello friends! I am Giri. I am ready to learn and have fun with you!'),'giri');
+ attach($('#gi-col'),T('నమస్తే పిల్లలూ! నేను గిరిని. మీ తరగతిని ఎంచుకుని Start Learning నొక్కండి. మనం కలిసి సరదాగా నేర్చుకుందాం!','Hello friends! I am Giri. Choose your class and tap Start Learning. Let us learn together!'),'giri');
  document.querySelectorAll('.class-option').forEach(btn=>btn.onclick=()=>{
    selectedClass=Number(btn.dataset.class);
    document.querySelectorAll('.class-option').forEach(x=>{const on=x===btn;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on));});
