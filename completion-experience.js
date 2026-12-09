@@ -43,7 +43,7 @@ const quotes={
 };
 function profile(p,i){const ws=wishes(),w=ws.length?ws[(i*7+3)%ws.length]:null;return{
 fact:facts[p.name]||T("వారి "+p.field+" రంగంలో చేసిన కృషి ఎంతో మందికి స్ఫూర్తినిచ్చింది.","Their contribution to "+p.field+" has inspired many."),
-quote:(te()&&quoteTe[p.name])?quoteTe[p.name]:(quotes[p.name]||""),wish:w?(te()?w.te:w.en):T("ప్రతి రోజూ కొత్త విషయం నేర్చుకో. నీ ప్రయత్నాన్ని కొనసాగించు!","Learn something new every day. Keep making an effort.")
+quote:"",wish:w?(te()?w.te:w.en):T("ప్రతి రోజూ కొత్త విషయం నేర్చుకో. నీ ప్రయత్నాన్ని కొనసాగించు!","Learn something new every day. Keep making an effort.")
 };}
 function pictures(){const s=document.getElementById("su"),g=document.getElementById("gi");return{s:s?s.src:"",g:g?g.src:""};}
 function pair(){const p=pictures();return '<div style="display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:8px auto 12px">'+(p.s?'<img src="'+p.s+'" alt="Suri" style="height:116px;max-width:43%;object-fit:contain">':"")+(p.g?'<img src="'+p.g+'" alt="Giri" style="height:116px;max-width:43%;object-fit:contain">':"")+'</div>';}
