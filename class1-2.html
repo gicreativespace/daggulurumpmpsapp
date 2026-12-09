@@ -910,9 +910,10 @@ function writer(kind,i){
 function days(){const t=today();let m='',x='';DAYS.forEach((d,i)=>{const mo=d.date.slice(3,10);if(mo!==m){if(m)x+='</div>';m=mo;x+=`<h3 class="wk">📅 ${( {'12-2026':'డిసెంబర్ 2026','01-2027':'జనవరి 2027','02-2027':'ఫిబ్రవరి 2027','03-2027':'మార్చి 2027'} )[mo]||mo}</h3><div class="dg">`}x+=`<a href="#day/${d.d}" class="${S.days[d.d]?'ok':''} ${i===t?'now':''}"><span>${d.em}</span>Day ${d.d}<small>${sdate(d.date)}</small></a>`});
 app.innerHTML=`<div class="top"><b>75 రోజుల కార్యాచరణ</b></div><input class="srch" type="number" min="1" max="75" placeholder="Day సంఖ్య టైప్ చేయండి (1–75)" onchange="if(this.value>=1&&this.value<=75)location.hash='day/'+this.value">${x}</div>`}
 const SUB={en:['English','12.55–1.30 & 1.35–1.50 pm (50 min)','🔤'],ma:['Maths','1.50–2.10 & 2.20–2.45 pm (45 min)','🔢'],te:['తెలుగు','2.45–3.30 pm (45 min)','అ']},LV=['🌊 Stream','⛰️ Mountain','☁️ Sky'];
-const startG=i=>{window._activeGameIndex=i;window._activeRewardKey=`${window._activeDay||1}_${window._activeSub||'en'}_${i}`;window._games[i][3]()};
+const startG=i=>{window._activeFlow=true;window._activeGameIndex=i;window._activeRewardKey=`${window._activeDay||1}_${window._activeSub||'en'}_${i}`;window._games[i][3]()};
 function advanceTask(){
  clearTimeout(window._dmbAdvanceTimer);
+ if(!window._activeFlow){closeG();return}
  const games=window._games||[],i=Number(window._activeGameIndex),dayNo=Number(window._activeDay)||1,sub=window._activeSub||'en';
  if(Number.isInteger(i)&&i>=0&&i+1<games.length){closeG();setTimeout(()=>startG(i+1),260);return}
  const subs=Object.keys(SUB||{}),si=subs.indexOf(sub);
@@ -974,7 +975,7 @@ function rewards(){
 
 /* ---- router ---- *//* ---- router ---- */
 const R={home,garden,letters,smallletters:smallLetters,numbers,tgarden,letter,small:smallLetter,number:numberTrace,tl,days,day,daily,rewards};
-function route(){const[h,a,b]=(location.hash.slice(1)||'home').split('/');try{(R[h]||home)(a,b)}catch(e){console.error(e);home()}
+function route(){const[h,a,b]=(location.hash.slice(1)||'home').split('/');if(h!=='day')window._activeFlow=false;try{(R[h]||home)(a,b)}catch(e){console.error(e);home()}
 $('#cele').classList.remove('on');const m={letter:'garden',letters:'garden',tgarden:'garden',tl:'garden',day:'days'}[h]||h;document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.k===m));hud();scrollTo(0,0)}
 addEventListener('hashchange',route);window.onpopstate=()=>{if($('#ov').style.display==='block')closeG()};route();
 const TIPS={home:['🏠 హోమ్','సూరి, గిరి తో స్వాగతం'],garden:['🌳 Learning Garden','తెలుగు తోట, English Garden – అక్షరాలు నేర్చుకుందాం'],days:['📅 75 రోజులు','ప్రతి రోజు ఆటలు, కృత్యాలు'],daily:['✏️ Daily','రోజుకు 5 ప్రశ్నలు'],rewards:['⭐ బహుమతులు','స్టార్లు, streak, ప్రోగ్రెస్']};
