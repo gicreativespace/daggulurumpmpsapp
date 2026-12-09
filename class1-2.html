@@ -460,6 +460,7 @@ function hpush(o){try{history.pushState(o,'')}catch(e){}}
 const SS=(typeof window.speechSynthesis!=='undefined')?window.speechSynthesis:null;
 let lastSay=null,sayId=0;
 function say(t,lang,cb,character){
+ if(typeof window.dmbSpeak==='function')return window.dmbSpeak(t,lang,cb,character);
  t=String(t||'');if(window.dmbTranslatePhrase){const translated=window.dmbTranslatePhrase(t);if(translated!==t){t=translated;lang=(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN';}}const who=character||window.__preferredCharacterVoice||'suri';
  lastSay=[t,lang,who];const id=++sayId;let done=false;
  const fin=()=>{if(done||id!==sayId)return;done=true;if(cb)cb();};
@@ -510,7 +511,7 @@ const good=t=>isTe(t)?'. శభాష్!':'. Very good!';
 
 let gb,curGame=null;
 function openG(t){const o=document.getElementById('ov');o.style.display='block';document.getElementById('gt').textContent=t;gb=document.getElementById('gb');gb.innerHTML='';o.scrollTop=0;hpush({g:1})}
-function closeG(){clearTimeout(window._dmbAdvanceTimer);sayId++;try{SS&&SS.cancel()}catch(e){}document.getElementById('ov').style.display='none'}
+function closeG(){window._dmbTaskAdvanced=true;clearTimeout(window._dmbAdvanceTimer);sayId++;try{SS&&SS.cancel()}catch(e){}document.getElementById('ov').style.display='none'}
 function replay(){clearTimeout(window._dmbAdvanceTimer);curGame&&curGame()}
 function run(fn){curGame=fn;fn()}
 function finish(sc,n){
