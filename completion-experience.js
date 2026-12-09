@@ -183,7 +183,7 @@ window.advanceTask=function(){clearTimeout(window._dmbAdvanceTimer);if(!window._
 ["గుణింతాల చార్ట్","గుణింతాల పట్టిక","Guninthalu Chart"],
 ["📚 కథల పెట్టె (Story Quizzes)","📚 కథల పెట్టె","📚 Story Quizzes"],
 ["👆 ఏ అక్షరం తాకినా వినిపిస్తుంది!","👆 ఏ అక్షరాన్ని తాకినా దాని ఉచ్చారణ వినిపిస్తుంది!","👆 Tap any letter to hear its pronunciation!"],
-["Sky: క్క / చ్చ / జ్జ","ఆకాశం: క్క / చ్చ / జ్జ","Sky: క్క / chch / jj"],
+["Sky: క్క / చ్చ / జ్జ","ఆకాశం: క్క / చ్చ / జ్జ","Sky: క్క / చ్చ / జ్జ"],
 ["Practice Paper Set-","అభ్యాస ప్రశ్నాపత్రం -","Practice Paper Set -"]
 ];
 function buildLanguageMap(){
