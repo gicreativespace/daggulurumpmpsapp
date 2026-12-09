@@ -524,7 +524,7 @@ const wel=$('#wel');
 const finishSplash=()=>{wel.classList.add('off');const saved=Number(localStorage.getItem(CLASS_KEY))||0;if(!switchMode&&saved>=1&&saved<=5){openClass(saved);return;}renderHome();};
 setTimeout(finishSplash,2000);
 if(switchMode){} 
-if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
 hud();
 </script>
 <style>
