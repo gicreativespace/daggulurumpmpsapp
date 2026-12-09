@@ -431,7 +431,7 @@ const SS=window.speechSynthesis;
 function hud(){
   $('#langBtn').textContent=lang==='te'?'తెలుగు ⇄ EN':'EN ⇄ తెలుగు';
   $('#mu').textContent=muted?'🔇':'🔊';
-  $('#appHeading').innerHTML='Digital Mana Badi'+'<small>MPMP School, Dagguluru</small>';
+  $('#appHeading').innerHTML='Digital Mana Badi'+'<small>MPMP School, Dagguluru</small>';window.__DMB_LANG=lang;window.GI_MUTE=muted;
 }
 function speak(text,who){
   if(muted||!SS||!window.SpeechSynthesisUtterance)return;
