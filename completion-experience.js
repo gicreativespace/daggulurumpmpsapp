@@ -62,6 +62,10 @@ function overlay(title,html,s,g,next,delay,extra){
  const go=()=>{if(done)return;done=true;clearTimeout(window._dmbAdvanceTimer);if(window.closeG)window.closeG();if(next)next();};
  const b=box.querySelector("[data-dmb-continue]");if(b)b.addEventListener("click",go);
  const locale=te()?"te-IN":"en-IN";
+ if(typeof window.dmbPickMascotDialogue==="function"){
+   s=window.dmbPickMascotDialogue("completion",locale,"suri");
+   g=window.dmbPickMascotDialogue("completion",locale,"giri");
+ }
  const afterG=()=>{window._dmbAdvanceTimer=setTimeout(go,750);};
  const speakG=()=>{if(typeof window.say==="function")window.say(g,locale,afterG,"giri");else afterG();};
  if(typeof window.say==="function")window.say(s,locale,()=>{if(extra)window.say(extra,locale,speakG,"suri");else speakG();},"suri");
@@ -84,7 +88,7 @@ window.dmbShowDailyMedal=function(key,score){
  const t=T("అభినందనలు!","Congratulations!"),subtitle=T("ఈరోజు నీ విజయ పతకం నీదే!","Your medal for today is yours!");
  m.innerHTML='<section style="width:min(430px,100%);max-height:88vh;overflow:auto;background:#fff;border:2px solid #d8bd66;border-radius:24px;padding:17px;color:#234b32;text-align:center"><button type="button" data-close style="float:right;border:0;border-radius:50%;width:32px;height:32px;background:#e8f6ed;color:#174b35;font-weight:900">✕</button><div style="font-size:38px;margin:8px auto 3px">🏅</div><div style="font-size:24px;font-weight:1000;color:#176b3a">100%</div><h2>'+esc(t)+'</h2><b>'+esc(subtitle)+'</b>'+portrait+'<h3>'+esc(p.name)+'</h3><small>'+esc(p.field)+'</small><p style="text-align:left;line-height:1.55">'+esc(x.fact)+'</p><div style="background:#eef8f1;border-radius:12px;padding:12px;text-align:left"><b>'+esc(T("వారి నుంచి నేర్చుకోవాల్సింది","What we can learn"))+'</b><p>'+esc(x.lesson)+'</p><b>'+esc(T("ఈరోజు నీ ప్రేరణ","Your thought for today"))+'</b><p>'+esc(x.wish)+'</p><small>'+esc(p.imageCredit||"")+'</small></div><button type="button" data-close style="margin-top:13px;width:100%;padding:12px;border:0;border-radius:12px;background:#176b3a;color:#fff;font-weight:900">'+esc(T("సరే","Continue"))+'</button></section>';
  m.style.display="flex";m.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>m.style.display="none");m.onclick=e=>{if(e.target===m)m.style.display="none";};const status=document.getElementById("daily-medal-status");if(status)status.textContent=T("ఈరోజు విజయ పతకం పొందారు!","Today’s medal earned!");
- const voice=te()?"అభినందనలు! ఈరోజు నీ విజయ పతకం నీదే!":"Congratulations! You earned today's medal!";if(typeof window.say==="function")window.say(voice,te()?"te-IN":"en-IN",null,"suri");return true;
+ const voice=typeof window.dmbPickMascotDialogue==="function"?window.dmbPickMascotDialogue("medal",te()?"te-IN":"en-IN","suri"):(te()?"అభినందనలు! ఈరోజు నీ విజయ పతకం నీదే!":"Congratulations! You earned today's medal!");if(typeof window.say==="function")window.say(voice,te()?"te-IN":"en-IN",null,"suri");return true;
 };
 
 window.dmbShowSectionCelebration=function(label,next,key){key=key||("section_"+(window._activeDay||1)+"_"+(window._activeSub||"en"));S.sectionRewards=S.sectionRewards||{};let reward=T("నీ అభ్యాసం కొనసాగుతోంది!","Keep up your learning!");if(!S.sectionRewards[key]){S.sectionRewards[key]=1;S.stars=(S.stars||0)+2;S.coins=(S.coins||0)+3;save();reward=T("⭐ +2 స్టార్లు · 🪙 +3 నాణేలు","⭐ +2 stars · 🪙 +3 coins");}
