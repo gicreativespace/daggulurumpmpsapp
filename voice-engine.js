@@ -37,9 +37,13 @@
     const exact=local.filter(v=>v.lang.replace('_','-').toLowerCase()===locale.toLowerCase());
     const pool=exact.length?exact:local;
     const mascot=character==='suri'||character==='giri';
-    const hints=mascot?maleHints:femaleHints;
-    const negative=mascot?negativeFemale:negativeMale;
-    return pool.find(v=>hints.test(v.name||'')&&!negative.test(v.name||''))||pool.find(v=>!negative.test(v.name||''))||pool[0];
+    if(mascot){
+      // Suri and Giri deliberately share the exact same male voice selection.
+      return pool.find(v=>maleHints.test(v.name||'')&&!negativeFemale.test(v.name||''))||
+        pool.find(v=>!negativeFemale.test(v.name||''))||pool[0];
+    }
+    return pool.find(v=>femaleHints.test(v.name||'')&&!negativeMale.test(v.name||''))||
+      pool.find(v=>!negativeMale.test(v.name||''))||pool[0];
   }
   function speak(value,requested,callback,character){
     const who=(character==='suri'||character==='giri')?character:'other';
@@ -64,7 +68,8 @@
     utterance.lang=locale;
     utterance.volume=1;
     utterance.rate=who==='other'?1.0:0.94;
-    utterance.pitch=who==='other'?1.04:(who==='giri'?0.95:0.91);
+    // Keep Suri and Giri on the same male voice profile and pitch.
+    utterance.pitch=who==='other'?1.04:0.92;
     const timeout=Math.min(60000,Math.max(6000,text.length*300));
     let started=false;
     const finishTimer=setTimeout(done,timeout);
