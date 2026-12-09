@@ -74,7 +74,7 @@
     else if(typeof window.say==='function')window.say(currentMessage,isTe()?'te-IN':'en-IN',null,'giri');
   }
   function open(){render();modal.classList.add('open');fab.setAttribute('aria-expanded','true');modal.querySelector('#sg-guide-close').focus();}
-  function close(){modal.classList.remove('open');fab.setAttribute('aria-expanded','false');if('speechSynthesis'in window)window.speechSynthesis.cancel();fab.focus();}
+  function close(){modal.classList.remove('open');fab.setAttribute('aria-expanded','false');if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();else if('speechSynthesis'in window)window.speechSynthesis.cancel();fab.focus();}
   fab.addEventListener('click',open);
   modal.addEventListener('click',e=>{if(e.target===modal)close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close();});
