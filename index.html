@@ -492,7 +492,7 @@ function renderHome(){
    el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};
  };
  attach($('#su-col'),T('హాయ్ పిల్లలూ! నేను సూరిని. మీ తరగతి ఎంచుకుని నాతో కలిసి నేర్చుకుందాం!','Hello children! I am Suri. Choose your class and let us learn together!'),'suri');
- attach($('#gi-col'),T('నమస్తే పిల్లలూ! నేను గిరిని. మీ తరగతిని ఎంచుకుని Start Learning నొక్కండి. మనం కలిసి సరదాగా నేర్చుకుందాం!','Hello friends! I am Giri. Choose your class and tap Start Learning. Let us learn together!'),'giri');
+ attach($('#gi-col'),T('నమస్తే పిల్లలూ! నేను గిరిని. మీ తరగతిని ఎంచుకుని “నేర్చుకోవడం ప్రారంభించండి” నొక్కండి. మనం కలిసి సరదాగా నేర్చుకుందాం!','Hello friends! I am Giri. Choose your class and tap Start Learning. Let us learn together!'),'giri');
  document.querySelectorAll('.class-option').forEach(btn=>btn.onclick=()=>{
    selectedClass=Number(btn.dataset.class);
    document.querySelectorAll('.class-option').forEach(x=>{const on=x===btn;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on));});
@@ -516,7 +516,7 @@ $('#mu').onclick=()=>{muted=!muted;localStorage.setItem(MUTE_KEY,muted?'1':'0');
 let deferredPrompt=null;
 const installBtn=$('#inst');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.style.display='inline-flex';installBtn.classList.add('ready');});
-installBtn.onclick=async()=>{if(!deferredPrompt){alert(lang==='te'?'బ్రౌజర్ మెనూలోని Install app లేదా Add to Home Screen ఎంపికను ఉపయోగించండి.':'Use your browser menu and choose Install app or Add to Home Screen.');return;}deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;if(choice.outcome==='accepted')installBtn.style.display='none';deferredPrompt=null;};
+installBtn.onclick=async()=>{if(!deferredPrompt){alert(lang==='te'?'మీ బ్రౌజర్ మెనూలోని “యాప్‌ను ఇన్‌స్టాల్ చేయండి” లేదా “హోమ్ తెరపై చేర్చండి” ఎంపికను ఎంచుకోండి.':'Use your browser menu and choose Install app or Add to Home Screen.');return;}deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;if(choice.outcome==='accepted')installBtn.style.display='none';deferredPrompt=null;};
 window.addEventListener('appinstalled',()=>{installBtn.style.display='none';installBtn.classList.remove('ready')});if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)installBtn.style.display='none';
 const net=()=>$('#off').style.display=navigator.onLine?'none':'inline-block';
 addEventListener('online',net);addEventListener('offline',net);net();
