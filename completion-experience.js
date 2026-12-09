@@ -120,7 +120,33 @@ window.advanceTask=function(){clearTimeout(window._dmbAdvanceTimer);if(!window._
 ["Learning Garden","అభ్యాస తోట","Learning Garden"],
 ["Capital","పెద్ద అక్షరాలు","Capital Letters"],
 ["Small","చిన్న అక్షరాలు","Small Letters"],
-["English ORF","ఆంగ్ల ధారాళ పఠనం","English Oral Reading Fluency"]
+["English ORF","ఆంగ్ల ధారాళ పఠనం","English Oral Reading Fluency"],
+["లెక్కించి సరైన spelling ఎంచుకోండి","లెక్కించి సరైన అక్షరక్రమాన్ని ఎంచుకోండి","Count and choose the correct spelling."],
+["🔊 విని సరైన spelling ఎంచుకోండి","🔊 విని సరైన అక్షరక్రమాన్ని ఎంచుకోండి","🔊 Listen and choose the correct spelling."],
+["అక్షరాలతో number spelling కట్టండి","అక్షరాలతో సంఖ్య పేరును కట్టండి","Build the number name using letters."],
+["ఏది పెద్ద సంఖ్య? Which is greater?","ఏ సంఖ్య పెద్దది?","Which number is greater?"],
+["సంఖ్యా రేఖ (Number line","సంఖ్యా రేఖ (","Number line ("],
+["సెలయేరు Stream (0–49 ⭐)","వాగు (0–49 ⭐)","Stream (0–49 ⭐)"],
+["పర్వతం Mountain (50+ ⭐)","పర్వతం (50+ ⭐)","Mountain (50+ ⭐)"],
+["ఆకాశం Sky (150+ ⭐)","ఆకాశం (150+ ⭐)","Sky (150+ ⭐)"],
+["60s తెలుగు పఠనం","60 సెకన్ల తెలుగు పఠనం","60-Second Telugu Reading"],
+["ORF","ధారాళ పఠనం","Oral Reading Fluency"],
+["WCPM","నిమిషానికి చదివే పదాలు","Words Correct Per Minute"],
+["Tables 2–10 Blitz","2–10 ఎక్కాల వేగపు ఆట","Tables 2–10 Speed Game"],
+["Business Game","వ్యాపార ఆట","Business Game"],
+["Currency Shop","కరెన్సీ దుకాణం","Currency Shop"],
+["Time up! శభాష్","సమయం పూర్తైంది! చాలా బాగా చేశారు!","Time is up! Well done!"],
+["శభాష్! చాలా బాగా చదివావు","చాలా బాగా చదివావు!","You read very well!"],
+["శభాష్!","చాలా బాగా చేశారు!","Well done!"],
+["Correct!","సరైన సమాధానం!","Correct!"],
+["Take away","తీసివేత","Take Away"],
+["Flash add","వేగంగా కూడిక చేయండి","Flash Addition"],
+["Picture Addition","బొమ్మలతో కూడిక","Picture Addition"],
+["Subtraction","తీసివేత","Subtraction"],
+["Vertical sums","నిలువు కూడికలు","Vertical Addition"],
+["Place value blocks","స్థాన విలువ బ్లాకులు","Place Value Blocks"],
+["Find & Move","కనుగొని కదలండి","Find & Move"],
+["ORF","ధారాళ పఠనం","Oral Reading Fluency"]
 ];
 function applyLanguage(){
  const root=document.body;if(!root)return;
@@ -138,10 +164,11 @@ function applyLanguage(){
  root.querySelectorAll("*").forEach(el=>attrs.forEach(attr=>{if(el.hasAttribute(attr)){const v=el.getAttribute(attr),next=replace(v);if(next!==v)el.setAttribute(attr,next);}}));
 }
 window.dmbTranslatePhrase=function(value){
- const text=String(value??"").trim();
- for(const pair of mixedTranslations){if(text===pair[0])return te()?pair[1]:pair[2];if(te()&&text===pair[2])return pair[1];if(!te()&&text===pair[1])return pair[2];}
- for(const pair of translations){const from=te()?pair[0]:pair[1],to=te()?pair[1]:pair[0];if(text===from)return to;}
- return value;
+ const englishMode=!te(),map=new Map();
+ translations.forEach(p=>{const from=englishMode?p[1]:p[0],to=englishMode?p[0]:p[1];if(from&&to)map.set(from,to);});
+ mixedTranslations.forEach(p=>{if(p[0])map.set(p[0],englishMode?p[2]:p[1]);if(englishMode&&p[1])map.set(p[1],p[2]);if(!englishMode&&p[2])map.set(p[2],p[1]);});
+ const pairs=[...map.entries()].sort((x,y)=>y[0].length-x[0].length);
+ let out=String(value??"");for(const [from,to] of pairs){if(from&&out.includes(from))out=out.split(from).join(to);}return out;
 };
 window.dmbApplyUiLanguage=applyLanguage;
 let languageApplyQueued=false;
