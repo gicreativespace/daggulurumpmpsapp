@@ -487,6 +487,7 @@ function hpush(o){try{history.pushState(o,'')}catch(e){}}
 const SS=(typeof window.speechSynthesis!=='undefined')?window.speechSynthesis:null;
 let lastSay=null, sayId=0;
 function say(t,lang,cb,character){
+ if(typeof window.dmbSpeak==='function')return window.dmbSpeak(t,lang,cb,character);
  t=String(t||'');if(window.dmbTranslatePhrase){const translated=window.dmbTranslatePhrase(t);if(translated!==t){t=translated;lang=(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN';}}const who=character||window.__preferredCharacterVoice||'suri';
  lastSay=[t,lang,who];const id=++sayId;let done=false;
  const fin=()=>{if(done||id!==sayId)return;done=true;if(cb)cb();};
@@ -561,7 +562,7 @@ function openG(t){
   gb=$('#gb'); gb.innerHTML=''; o.scrollTop=0; hpush({g:1});
 }
 function closeG(){
-  clearInterval(timerInt);clearTimeout(window._dmbAdvanceTimer);sayId++; try{SS&&SS.cancel()}catch(e){}
+  window._dmbTaskAdvanced=true;clearInterval(timerInt);clearTimeout(window._dmbAdvanceTimer);sayId++; try{SS&&SS.cancel()}catch(e){}
   $('#ov').style.display='none';
 }
 function replay(){clearTimeout(window._dmbAdvanceTimer);curGame&&curGame()}
