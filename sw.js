@@ -1,4 +1,4 @@
-const CACHE_NAME = 'digital-mana-badi-learning-v21';
+const CACHE_NAME = 'digital-mana-badi-learning-v22';
 const ASSETS = [
   './', './index.html', './class1-2.html', './class3-5.html',
   './manifest.json', './icon-192.png', './icon-512.png',
@@ -26,7 +26,25 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin) {
+    if (request.destination === 'image' && (url.hostname === 'commons.wikimedia.org' || url.hostname === 'upload.wikimedia.org')) {
+      event.respondWith((async () => {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        try {
+          const response = await fetch(request);
+          if (response && response.status === 200 && response.type !== 'opaque') {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(request, response.clone());
+          }
+          return response;
+        } catch (error) {
+          return Response.error();
+        }
+      })());
+    }
+    return;
+  }
 
   const path = url.pathname;
   const isNavigation = request.mode === 'navigate';
