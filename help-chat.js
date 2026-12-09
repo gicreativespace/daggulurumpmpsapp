@@ -36,21 +36,21 @@
     const subjects={te:L('తెలుగు','Telugu'),en:L('ఇంగ్లీష్','English'),ma:L('గణితం','Maths'),math:L('గణితం','Maths'),evs:L('పరిసరాల విజ్ఞానం','EVS')};
     const sectionName=subjects[section]||section;
     const pages={
-      home:{title:L('సూరి & గిరి సహాయం 🤝','Suri & Giri Help 🤝'),message:L('స్వాగతం! మీ తరగతిని (1–5) ఎంచుకుని, ఈరోజు పాఠాన్ని ప్రారంభించండి.','Welcome Home! Choose your Class (1–5), then pick any subject to play today.')},
-      days:{title:L('ఈరోజు నేర్చుకుందాం! 🌟','Let’s Learn Today! 🌟'),message:L('మీకు కావలసిన రోజును ఎంచుకుని, ఆ రోజుకు సంబంధించిన అభ్యాసాలను ఒక్కొక్కటిగా పూర్తి చేయండి.','Choose a learning day and complete its activities one by one.')},
-      day:{title:L('ఈరోజు పాఠం 📚','Today’s Lesson 📚'),message:L('ఇది '+(parts[1]||'')+'వ రోజు. '+(sectionName||'పాఠం')+'లోని ప్రశ్నలను చదివి, అభ్యాసాన్ని పూర్తి చేయండి. అవసరమైతే సూచనను చూడండి.','You are on Day '+(parts[1]||'')+' '+(sectionName||'lesson')+'. Read the questions and complete the activity. Use Hint if needed.')},
-      daily:{title:L('రోజువారీ ప్రశ్నలు ⭐','Daily Questions ⭐'),message:L('ప్రశ్నను జాగ్రత్తగా చదివి సరైన సమాధానాన్ని ఎంచుకోండి. సమాధానం తెలియకపోతే సూచనను చూసి మరోసారి ప్రయత్నించండి.','Read each question carefully and choose the answer. If you get stuck, use the hint and try again.')},
-      rewards:{title:L('నీ విజయాలు! 🏆','Your Achievements! 🏆'),message:L('చాలా బాగుంది! ఇక్కడ నీవు సంపాదించిన నక్షత్రాలు, నాణేలు, వరుస అభ్యాస దినాలు, బహుమతులను చూడవచ్చు. మరిన్ని గుర్తింపు చిహ్నాలు పొందడానికి అభ్యాసాలను పూర్తి చేయి.','Well done! Here you can see your Stars, Coins, Learning Streak and Rewards. Complete activities to earn more badges.')},
-      garden:{title:L('అభ్యాస వనం 🌱','Learning Garden 🌱'),message:L('అక్షరాలు, చిన్న అక్షరాలు, సంఖ్యలను ఎంచుకుని వాటి ఉచ్చారణ వింటూ ఆనందంగా నేర్చుకోండి.','Choose letters, small letters and numbers. Listen to their sounds and enjoy learning.')},
-      tgarden:{title:L('తెలుగు తోట 🌼','Telugu Garden 🌼'),message:L('ఒక తెలుగు అక్షరాన్ని ఎంచుకోండి. దాని ఉచ్చారణ విని, తెరపై చూపిన అభ్యాసాన్ని పూర్తి చేయండి.','Choose a Telugu letter, listen to its pronunciation and complete the activity.')},
-      letters:{title:L('పెద్ద ఆంగ్ల అక్షరాలు 🔤','Capital Letters 🔤'),message:L('పెద్ద ఆంగ్ల అక్షరాన్ని ఎంచుకుని దాని ఉచ్చారణ, పదం, అభ్యాసాన్ని నేర్చుకోండి.','Choose a capital English letter and learn its sound, word and activity.')},
-      smallletters:{title:L('చిన్న ఆంగ్ల అక్షరాలు 🔡','Small Letters 🔡'),message:L('చిన్న ఆంగ్ల అక్షరాన్ని ఎంచుకుని దాని ఉచ్చారణ, ఉదాహరణ పదాన్ని నేర్చుకోండి.','Choose a small English letter and learn its sound and example word.')},
-      numbers:{title:L('Numbers 1–100 🔢','Numbers 1–100 🔢'),message:L('1 నుంచి 100 వరకు సంఖ్యలను గుర్తించండి. ఒక సంఖ్యను ఎంచుకుని అభ్యాసాన్ని పూర్తి చేయండి.','Recognise numbers from 1 to 100. Choose a number and complete the activity.')},
-      letter:{title:L('అక్షరాల అభ్యాసం ✍️','Letter Practice ✍️'),message:L('చుక్కల గీతను అనుసరించి అక్షరాన్ని రాయండి. పూర్తయ్యాక సరైందో లేదో చూడండి.','Follow the dotted guide to practise the letter. Tap Check when you finish.')},
-      small:{title:L('చిన్న అక్షరాల అభ్యాసం ✍️','Small Letter Practice ✍️'),message:L('చూపించిన గీతను అనుసరించి చిన్న అక్షరాన్ని రాయండి.','Follow the guide shown to practise the small letter.')},
-      number:{title:L('సంఖ్యల అభ్యాసం 🔢','Number Practice 🔢'),message:L('సంఖ్యను గుర్తించి, తెరపై చూపిన విధంగా అభ్యాసాన్ని పూర్తి చేయండి.','Recognise the number and complete the activity as shown.')},
-      quest:{title:L('నైపుణ్యాల ఆటస్థలం 🎯','Skill Arena 🎯'),message:L('కథలు, పఠనం, గణిత ఆటలు, ఇతర అభ్యాసాల్లో ఒకదాన్ని ఎంచుకుని ఆడుతూ నేర్చుకోండి.','Choose a story, reading activity, maths game or another challenge to learn while playing.')},
-      gifts:{title:L('ప్రేరణ గుర్తులు 🌟','Inspiration Badges 🌟'),message:L('ఒక గుర్తింపు చిహ్నాన్ని ఎంచుకుని ఆ వ్యక్తి గురించి చదవండి. వారి జీవిత కథ నుంచి కొత్త విషయం తెలుసుకోండి.','Choose a badge and read about that person. Discover something new from their story.')}
+      home:{title:L('సూరి & గిరి సహాయం 🤝','Suri & Giri Help 🤝'),message:L('తరగతిని ఎంచుకుని నేర్చుకోవడం ప్రారంభించండి.','Choose your class and start learning.')},
+      days:{title:L('ఈరోజు నేర్చుకుందాం! 🌟','Let’s Learn Today! 🌟'),message:L('రోజును ఎంచుకుని అభ్యాసాలు పూర్తి చేయండి.','Choose a day and finish its activities.')},
+      day:{title:L('ఈరోజు పాఠం 📚','Today’s Lesson 📚'),message:L('ప్రశ్నలు చదివి సమాధానాలు ఎంచుకోండి.','Read each question and choose an answer.')},
+      daily:{title:L('రోజువారీ ప్రశ్నలు ⭐','Daily Questions ⭐'),message:L('ప్రశ్న చదివి సరైన సమాధానం ఎంచుకోండి.','Read each question and choose the answer.')},
+      rewards:{title:L('నీ విజయాలు! 🏆','Your Achievements! 🏆'),message:L('నీ విజయాలు, బహుమతులు ఇక్కడ చూడొచ్చు.','See your achievements and rewards here.')},
+      garden:{title:L('అభ్యాస వనం 🌱','Learning Garden 🌱'),message:L('అక్షరాలు, సంఖ్యలు వింటూ నేర్చుకోండి.','Listen and learn letters and numbers.')},
+      tgarden:{title:L('తెలుగు తోట 🌼','Telugu Garden 🌼'),message:L('తెలుగు అక్షరాన్ని ఎంచుకుని సాధన చేయండి.','Choose a Telugu letter and practise.')},
+      letters:{title:L('పెద్ద ఆంగ్ల అక్షరాలు 🔤','Capital Letters 🔤'),message:L('పెద్ద అక్షరాలను విని గుర్తించండి.','Listen to and recognise capital letters.')},
+      smallletters:{title:L('చిన్న ఆంగ్ల అక్షరాలు 🔡','Small Letters 🔡'),message:L('చిన్న అక్షరాలను విని గుర్తించండి.','Listen to and recognise small letters.')},
+      numbers:{title:L('Numbers 1–100 🔢','Numbers 1–100 🔢'),message:L('సంఖ్యను ఎంచుకుని అభ్యాసం చేయండి.','Choose a number and practise.')},
+      letter:{title:L('అక్షరాల అభ్యాసం ✍️','Letter Practice ✍️'),message:L('చుక్కల గీతను అనుసరించి రాయండి.','Follow the dotted guide and write.')},
+      small:{title:L('చిన్న అక్షరాల అభ్యాసం ✍️','Small Letter Practice ✍️'),message:L('చూపిన గీతను అనుసరించి రాయండి.','Follow the guide and write.')},
+      number:{title:L('సంఖ్యల అభ్యాసం 🔢','Number Practice 🔢'),message:L('సంఖ్యను గుర్తించి సాధన చేయండి.','Recognise the number and practise.')},
+      quest:{title:L('నైపుణ్యాల ఆటస్థలం 🎯','Skill Arena 🎯'),message:L('ఒక ఆటను ఎంచుకుని ఆడుతూ నేర్చుకోండి.','Choose a game and learn while playing.')},
+      gifts:{title:L('ప్రేరణ గుర్తులు 🌟','Inspiration Badges 🌟'),message:L('ఒక వ్యక్తిని ఎంచుకుని వారి గురించి తెలుసుకోండి.','Choose a person and learn about them.')}
     };
     let found=pages[page]||{title:L('సూరి, గిరి సహాయం','Suri & Giri Help'),message:L('ఈ పేజీలోని అభ్యాసాన్ని పూర్తి చేయండి. ప్రతి ప్రయత్నంతో కొత్త విషయం నేర్చుకుంటారు!','Complete the activity on this page. Every effort helps you learn something new!')};
     let msg=found.message;

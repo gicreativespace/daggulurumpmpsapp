@@ -35,9 +35,24 @@ const facts={
 "Mary Kom":"A champion boxer known for persistence and international achievements.",
 "Milkha Singh":"A celebrated Indian sprinter remembered for determination."
 };
+const bilingualFacts={
+"Dr. A.P.J. Abdul Kalam":{te:"డాక్టర్ ఏ.పి.జె. అబ్దుల్ కలాం భారత శాస్త్రవేత్తగా, రాష్ట్రపతిగా సేవలందించారు. విద్యార్థులు పెద్ద కలలు కనాలని, విజ్ఞానాన్ని నేర్చుకోవాలని ప్రోత్సహించారు.",en:"Dr. A.P.J. Abdul Kalam served as a scientist and President of India. He encouraged students to dream big and learn science."},
+"C.V. Raman":{te:"సి.వి. రామన్ కాంతి విక్షేపణపై చేసిన పరిశోధనకు నోబెల్ బహుమతి పొందారు. ఆసక్తిగా పరిశీలించడం ఎంత ముఖ్యమో ఆయన చూపించారు.",en:"C.V. Raman received the Nobel Prize in Physics for his work on light scattering. He showed the value of curiosity and careful observation."},
+"Srinivasa Ramanujan":{te:"శ్రీనివాస రామానుజన్ సంఖ్యా సిద్ధాంతంలో గొప్ప కృషి చేసిన భారత గణిత శాస్త్రవేత్త. ఆయన ఆలోచనలు గణిత ప్రపంచానికి స్ఫూర్తినిస్తున్నాయి.",en:"Srinivasa Ramanujan was an Indian mathematician known for his contributions to number theory. His ideas continue to inspire mathematicians."},
+"Savitribai Phule":{te:"సావిత్రిబాయి ఫూలే బాలికల విద్యకు మార్గం చూపిన విద్యావేత్త, సంఘ సంస్కర్త. ప్రతి ఒక్కరికీ చదువు అందాలని కృషి చేశారు.",en:"Savitribai Phule was an educator and social reformer who pioneered girls’ education. She worked to make learning accessible to everyone."},
+"Major Dhyan Chand":{te:"మేజర్ ధ్యాన్ చంద్ భారత హాకీకి గొప్ప క్రీడాకారుడు. నైపుణ్యం, క్రమశిక్షణ, జట్టు భావనతో యువ క్రీడాకారులకు స్ఫూర్తినిచ్చారు.",en:"Major Dhyan Chand was one of India’s great hockey players. His skill, discipline and teamwork inspired generations of young athletes."}
+};
+const lessons={
+"Dr. A.P.J. Abdul Kalam":T("పెద్ద కలలు కను; నేర్చుకుంటూ కృషి చేయి.","Dream big, keep learning and work with dedication."),
+"C.V. Raman":T("ప్రశ్నలు అడుగు; ప్రపంచం ఎలా పనిచేస్తుందో తెలుసుకో.","Ask questions and explore how the world works."),
+"Srinivasa Ramanujan":T("ఆసక్తితో ఆలోచించు; ఓర్పుతో సాధన చేయి.","Think with curiosity and practise patiently."),
+"Savitribai Phule":T("ప్రతి ఒక్కరికీ విద్య అందాలని కృషి చేయాలి.","Work so everyone can have access to education."),
+"Major Dhyan Chand":T("క్రమశిక్షణతో సాధన చేయి; జట్టుతో కలిసి ఆడు.","Practise with discipline and play as a team.")
+};
 function profile(p,i){const ws=wishes(),w=ws.length?ws[(i*7+3)%ws.length]:null;return{
-fact:facts[p.name]||T("వారి "+p.field+" రంగంలో చేసిన కృషి ఎంతో మందికి స్ఫూర్తినిచ్చింది.","Their contribution to "+p.field+" has inspired many."),
-quote:"",wish:w?(te()?w.te:w.en):T("ప్రతి రోజూ కొత్త విషయం నేర్చుకో. నీ ప్రయత్నాన్ని కొనసాగించు!","Learn something new every day. Keep making an effort.")
+ fact:bilingualFacts[p.name]?(te()?bilingualFacts[p.name].te:bilingualFacts[p.name].en):(facts[p.name]||T("వారి "+p.field+" రంగంలో చేసిన కృషి ఎంతో మందికి స్ఫూర్తినిచ్చింది.","Their contribution to "+p.field+" has inspired many.")),
+ lesson:lessons[p.name]||T("ఆసక్తితో నేర్చుకుంటూ నీ ప్రయత్నాన్ని కొనసాగించు.","Keep learning with curiosity and effort."),
+ quote:"",wish:w?(te()?w.te:w.en):T("ప్రతి రోజూ కొత్త విషయం నేర్చుకో. నీ ప్రయత్నాన్ని కొనసాగించు!","Learn something new every day. Keep making an effort.")
 };}
 function pictures(){const s=document.getElementById("su"),g=document.getElementById("gi");return{s:s?s.src:"",g:g?g.src:""};}
 function pair(){const p=pictures();return '<div style="display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:8px auto 12px">'+(p.s?'<img src="'+p.s+'" alt="Suri" style="height:116px;max-width:43%;object-fit:contain">':"")+(p.g?'<img src="'+p.g+'" alt="Giri" style="height:116px;max-width:43%;object-fit:contain">':"")+'</div>';}
@@ -55,8 +70,23 @@ function overlay(title,html,s,g,next,delay,extra){
  if(delay!==0)window._dmbAdvanceTimer=setTimeout(go,60000);
 }
 window.dmbPersonProfile=function(i){const p=people()[Number(i)];if(!p)return;const x=profile(p,Number(i));let m=document.getElementById("dmb-person-modal");if(!m){m=document.createElement("div");m.id="dmb-person-modal";m.style.cssText="position:fixed;inset:0;z-index:1000;background:#143c2dcc;display:none;align-items:center;justify-content:center;padding:16px";document.body.appendChild(m);}
-m.innerHTML='<section style="width:min(430px,100%);max-height:82vh;overflow:auto;background:#fff;border:2px solid #d8bd66;border-radius:22px;padding:18px;color:#234b32;text-align:center"><button type="button" data-close style="float:right;border:0;border-radius:50%;width:32px;height:32px;background:#e8f6ed;color:#174b35;font-weight:900">✕</button><div style="font-size:42px;margin-top:12px">'+esc(p.icon||"🏅")+'</div><h2>'+esc(p.name)+'</h2><b style="color:#8a6a12">'+esc(p.field)+'</b><p style="text-align:left;line-height:1.6">'+esc(x.fact)+'</p>'+(x.quote?'<blockquote style="background:#fff9e8;padding:12px;border-radius:10px">“'+esc(x.quote)+'”<small> — '+esc(p.name)+'</small></blockquote>':'')+'<div style="background:#eef8f1;border-radius:12px;padding:12px;text-align:left"><b>'+esc(T("మనకు లభించే ప్రేరణ","A thought for us"))+'</b><p>'+esc(x.wish)+'</p><small>'+esc(T("ఇది యాప్ రూపొందించిన సందేశం; ప్రముఖుల quote కాదు.","This is an original app message, not a quotation attributed to this person."))+'</small></div></section>';
+const portrait=p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" crossorigin="anonymous" loading="lazy" style="width:112px;height:128px;object-fit:cover;border-radius:15px;margin:10px auto 5px;display:block" onerror="this.style.display=&quot;none&quot;">':'<div style="font-size:42px;margin-top:12px">'+esc(p.icon||"🏅")+'</div>';
+m.innerHTML='<section style="width:min(430px,100%);max-height:82vh;overflow:auto;background:#fff;border:2px solid #d8bd66;border-radius:22px;padding:18px;color:#234b32;text-align:center"><button type="button" data-close style="float:right;border:0;border-radius:50%;width:32px;height:32px;background:#e8f6ed;color:#174b35;font-weight:900">✕</button>'+portrait+'<h2>'+esc(p.name)+'</h2><b style="color:#8a6a12">'+esc(p.field)+'</b><p style="text-align:left;line-height:1.6">'+esc(x.fact)+'</p><div style="background:#eef8f1;border-radius:12px;padding:12px;text-align:left"><b>'+esc(T("వారి నుంచి నేర్చుకోవాల్సింది","What we can learn"))+'</b><p>'+esc(x.lesson)+'</p><b>'+esc(T("మనకు లభించే ప్రేరణ","A thought for us"))+'</b><p>'+esc(x.wish)+'</p><small>'+esc(p.imageCredit||"")+'</small><small style="display:block">'+esc(T("ఇది యాప్ రూపొందించిన ప్రోత్సాహక సందేశం; ప్రముఖుల quote కాదు.","This is an original app message, not a quotation attributed to this person."))+'</small></div></section>';
 m.style.display="flex";m.querySelector("[data-close]").onclick=()=>m.style.display="none";m.onclick=e=>{if(e.target===m)m.style.display="none";};};
+window.dmbShowDailyMedal=function(key,score){
+ key=String(key||"");S.dailyMedals=S.dailyMedals||{};if(!key||S.dailyMedals[key])return false;
+ const list=people(),featured=list.map((p,index)=>({p,index})).filter(x=>x.p.image),seed=Number(key.replace(/\D/g,""))||1;
+ const selected=featured.length?featured[seed%featured.length]:{p:list[seed%Math.max(1,list.length)],index:seed%Math.max(1,list.length)};
+ const p=selected.p||{name:"Learning Champion",field:"Learning",icon:"🏅"},i=selected.index||0,x=profile(p,i);
+ S.dailyMedals[key]={earned:true,personIndex:i,score:Number(score)||0,date:key};S.inspirationBadges=S.inspirationBadges||{};S.inspirationBadges[i]=1;save();
+ let m=document.getElementById("dmb-daily-medal-modal");if(!m){m=document.createElement("div");m.id="dmb-daily-medal-modal";m.style.cssText="position:fixed;inset:0;z-index:1100;background:#143c2ddd;display:none;align-items:center;justify-content:center;padding:14px";document.body.appendChild(m);}
+ const portrait=p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" crossorigin="anonymous" loading="lazy" style="width:104px;height:118px;object-fit:cover;border-radius:15px;margin:8px auto;display:block" onerror="this.style.display=&quot;none&quot;">':'<div style="font-size:44px">'+esc(p.icon||"🏅")+'</div>';
+ const t=T("అభినందనలు!","Congratulations!"),subtitle=T("ఈరోజు నీ విజయ పతకం నీదే!","Your medal for today is yours!");
+ m.innerHTML='<section style="width:min(430px,100%);max-height:88vh;overflow:auto;background:#fff;border:2px solid #d8bd66;border-radius:24px;padding:17px;color:#234b32;text-align:center"><button type="button" data-close style="float:right;border:0;border-radius:50%;width:32px;height:32px;background:#e8f6ed;color:#174b35;font-weight:900">✕</button><div style="font-size:38px;margin:8px auto 3px">🏅</div><div style="font-size:24px;font-weight:1000;color:#176b3a">100%</div><h2>'+esc(t)+'</h2><b>'+esc(subtitle)+'</b>'+portrait+'<h3>'+esc(p.name)+'</h3><small>'+esc(p.field)+'</small><p style="text-align:left;line-height:1.55">'+esc(x.fact)+'</p><div style="background:#eef8f1;border-radius:12px;padding:12px;text-align:left"><b>'+esc(T("వారి నుంచి నేర్చుకోవాల్సింది","What we can learn"))+'</b><p>'+esc(x.lesson)+'</p><b>'+esc(T("ఈరోజు నీ ప్రేరణ","Your thought for today"))+'</b><p>'+esc(x.wish)+'</p><small>'+esc(p.imageCredit||"")+'</small></div><button type="button" data-close style="margin-top:13px;width:100%;padding:12px;border:0;border-radius:12px;background:#176b3a;color:#fff;font-weight:900">'+esc(T("సరే","Continue"))+'</button></section>';
+ m.style.display="flex";m.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>m.style.display="none");m.onclick=e=>{if(e.target===m)m.style.display="none";};const status=document.getElementById("daily-medal-status");if(status)status.textContent=T("ఈరోజు విజయ పతకం పొందారు!","Today’s medal earned!");
+ const voice=te()?"అభినందనలు! ఈరోజు నీ విజయ పతకం నీదే!":"Congratulations! You earned today's medal!";if(typeof window.say==="function")window.say(voice,te()?"te-IN":"en-IN",null,"suri");return true;
+};
+
 window.dmbShowSectionCelebration=function(label,next,key){key=key||("section_"+(window._activeDay||1)+"_"+(window._activeSub||"en"));S.sectionRewards=S.sectionRewards||{};let reward=T("నీ అభ్యాసం కొనసాగుతోంది!","Keep up your learning!");if(!S.sectionRewards[key]){S.sectionRewards[key]=1;S.stars=(S.stars||0)+2;S.coins=(S.coins||0)+3;save();reward=T("⭐ +2 స్టార్లు · 🪙 +3 నాణేలు","⭐ +2 stars · 🪙 +3 coins");}
 const s=T("చాలా బాగా పూర్తి చేశావు!","Excellent work! You completed this section!"),g=T("మేమిద్దరం నీకు అభినందనలు చెబుతున్నాం. ఇంకో విషయం నేర్చుకుందాం!","We are both cheering for you. Let us discover something new!");
 overlay(T("విభాగం పూర్తి!","Section completed!"),'<div style="text-align:center"><div style="font-size:42px">🏅🎉</div>'+pair()+'<h3>'+esc(label)+'</h3><b>'+esc(s)+'</b><p>'+esc(reward)+'</p><button class="btn" data-dmb-continue>'+esc(T("కొనసాగించు ➜","Continue ➜"))+'</button></div>',s,g,next,10000);};
@@ -73,7 +103,7 @@ window.dmbPersonProfile=function(i){
   const x=profile(p,Number(i)),modal=document.getElementById("dmb-person-modal");
   const section=modal&&modal.querySelector("section");if(!section)return;
   const who=Math.random()<.5?"suri":"giri";
-  const narration=[p.name,p.field,x.fact,T("వారి కృషి మనకు నేర్చుకోవడం, పట్టుదల, ఇతరులకు ఉపయోగపడే పనులు చేయడం ఎంత ముఖ్యమో గుర్తు చేస్తుంది.","Their work reminds us that learning, perseverance and helping others matter."),x.wish].filter(Boolean).join(". ");
+  const narration=[p.name,p.field,x.fact,x.lesson,T("వారి కృషి మనకు నేర్చుకోవడం, పట్టుదల, ఇతరులకు ఉపయోగపడే పనులు చేయడం ఎంత ముఖ్యమో గుర్తు చేస్తుంది.","Their work reminds us that learning, perseverance and helping others matter."),x.wish].filter(Boolean).join(". ");
   const listen=document.createElement("button");listen.type="button";listen.textContent=T("🔊 పూర్తి వివరాలు వినండి","🔊 Listen to full profile");
   listen.style.cssText="display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:12px;background:#174b35;color:#fff;font-weight:900;cursor:pointer";
   const speakProfile=()=>{if(window.GI_MUTE)return;if(typeof window.say==="function")window.say(narration,te()?"te-IN":"en-IN",null,who);else if(typeof window.speak==="function")window.speak(narration,who);};
@@ -264,5 +294,6 @@ languageObserver.observe(document.body,{subtree:true,childList:true,characterDat
 window.addEventListener("hashchange",()=>setTimeout(applyLanguage,0));
 window.addEventListener("storage",e=>{if(e.key==="dmb.language"){window.__DMB_LANG=e.newValue||"te";applyLanguage();}});
 setTimeout(applyLanguage,0);
+if(location.hash==="#daily"&&typeof S!=="undefined"&&typeof dk==="function"&&S.daily&&S.daily[dk()]&&!S.dailyMedals[dk()])setTimeout(()=>window.dmbShowDailyMedal(dk(),Number(S.daily[dk()].sc)||0),0);
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-person]");if(b)window.dmbPersonProfile(b.getAttribute("data-person"));});document.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const b=e.target.closest&&e.target.closest("[data-person]");if(b){e.preventDefault();window.dmbPersonProfile(b.getAttribute("data-person"));}}});
 })();

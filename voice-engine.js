@@ -1,4 +1,4 @@
-/* Digital Mana Badi shared voice engine — Suri (male) and Giri (female). */
+/* Digital Mana Badi shared voice engine — Suri & Giri male; general narration female. */
 (function(){
   'use strict';
   const synth=window.speechSynthesis||null;
@@ -34,20 +34,15 @@
     const prefix=locale.slice(0,2).toLowerCase();
     const local=voices.filter(v=>v&&v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(prefix));
     if(!local.length)return null;
-    const who=character==='giri'?'giri':'suri';
     const exact=local.filter(v=>v.lang.replace('_','-').toLowerCase()===locale.toLowerCase());
     const pool=exact.length?exact:local;
-    if(who==='giri'){
-      const named=pool.find(v=>femaleHints.test(v.name||'')&&!negativeMale.test(v.name||''));
-      if(named)return named;
-      return pool.find(v=>!negativeMale.test(v.name||''))||pool[0];
-    }
-    const named=pool.find(v=>maleHints.test(v.name||'')&&!negativeFemale.test(v.name||''));
-    if(named)return named;
-    return pool.find(v=>!negativeFemale.test(v.name||''))||pool[0];
+    const mascot=character==='suri'||character==='giri';
+    const hints=mascot?maleHints:femaleHints;
+    const negative=mascot?negativeFemale:negativeMale;
+    return pool.find(v=>hints.test(v.name||'')&&!negative.test(v.name||''))||pool.find(v=>!negative.test(v.name||''))||pool[0];
   }
   function speak(value,requested,callback,character){
-    const who=character==='giri'?'giri':'suri';
+    const who=(character==='suri'||character==='giri')?character:'other';
     let text=String(value==null?'':value);
     if(typeof window.dmbTranslatePhrase==='function'){
       const translated=window.dmbTranslatePhrase(text);
@@ -68,8 +63,8 @@
     const utterance=new SpeechSynthesisUtterance(text);
     utterance.lang=locale;
     utterance.volume=1;
-    utterance.rate=who==='giri'?0.96:0.94;
-    utterance.pitch=who==='giri'?1.12:0.91;
+    utterance.rate=who==='other'?1.0:0.94;
+    utterance.pitch=who==='other'?1.04:(who==='giri'?0.95:0.91);
     const timeout=Math.min(60000,Math.max(6000,text.length*300));
     let started=false;
     const finishTimer=setTimeout(done,timeout);

@@ -3,17 +3,23 @@ window.DMB_INSPIRATION = [
   {
     "name": "Dr. A.P.J. Abdul Kalam",
     "field": "Science & Aerospace",
-    "icon": "🚀"
+    "icon": "🚀",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dr_A_P_J_ABDUL_KALAM.jpg?width=480",
+    "imageCredit": "AnguApril2021 · CC BY-SA 4.0 · Wikimedia Commons"
   },
   {
     "name": "C.V. Raman",
     "field": "Physics",
-    "icon": "🔬"
+    "icon": "🔬",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/C_V_Raman.jpg?width=480",
+    "imageCredit": "Wikimedia Commons · Public domain in India"
   },
   {
     "name": "Srinivasa Ramanujan",
     "field": "Mathematics",
-    "icon": "➗"
+    "icon": "➗",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Srinivasa_Ramanujan.jpg?width=480",
+    "imageCredit": "Wikimedia Commons · Public domain in India"
   },
   {
     "name": "Homi J. Bhabha",
@@ -133,7 +139,9 @@ window.DMB_INSPIRATION = [
   {
     "name": "Savitribai Phule",
     "field": "Education",
-    "icon": "📚"
+    "icon": "📚",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/First_woman_Teacher_Savitri_Bai_Phule.jpg?width=480",
+    "imageCredit": "Rathod Sravan · CC0 · Wikimedia Commons"
   },
   {
     "name": "Swami Vivekananda",
@@ -393,7 +401,9 @@ window.DMB_INSPIRATION = [
   {
     "name": "Major Dhyan Chand",
     "field": "Hockey",
-    "icon": "🏑"
+    "icon": "🏑",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dhyan_Chand_closeup.jpg?width=480",
+    "imageCredit": "Wikimedia Commons · Public domain in India"
   },
   {
     "name": "Sunil Chhetri",
