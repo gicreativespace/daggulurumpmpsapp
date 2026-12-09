@@ -437,6 +437,7 @@ function hud(){
   $('#appHeading').innerHTML='Digital Mana Badi'+'<small>MPMP School, Dagguluru</small>';window.__DMB_LANG=lang;window.GI_MUTE=muted;
 }
 function speak(text,who){
+  if(typeof window.dmbSpeak==='function')return window.dmbSpeak(text,lang==='te'?'te-IN':'en-IN',null,who);
   if(muted||!SS||!window.SpeechSynthesisUtterance)return;
   try{
     SS.cancel();
@@ -517,9 +518,11 @@ $('#langBtn').onclick=setLanguage;
 $('#mu').onclick=()=>{muted=!muted;localStorage.setItem(MUTE_KEY,muted?'1':'0');hud();if(muted&&SS)SS.cancel();};
 let deferredPrompt=null;
 const installBtn=$('#inst');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.style.display='inline-flex';installBtn.classList.add('ready');});
-installBtn.onclick=async()=>{if(!deferredPrompt){alert(lang==='te'?'మీ బ్రౌజర్ మెనూలోని “యాప్‌ను ఇన్‌స్టాల్ చేయండి” లేదా “హోమ్ తెరపై చేర్చండి” ఎంపికను ఎంచుకోండి.':'Use your browser menu and choose Install app or Add to Home Screen.');return;}deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;if(choice.outcome==='accepted')installBtn.style.display='none';deferredPrompt=null;};
-window.addEventListener('appinstalled',()=>{installBtn.style.display='none';installBtn.classList.remove('ready')});if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)installBtn.style.display='none';
+const hideInstall=()=>{installBtn.classList.remove('install-ready','ready');installBtn.style.display='none';};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)return;deferredPrompt=e;installBtn.classList.add('install-ready');});
+installBtn.onclick=async()=>{if(!deferredPrompt)return;const promptEvent=deferredPrompt;deferredPrompt=null;try{await promptEvent.prompt();await promptEvent.userChoice;}catch(e){}hideInstall();};
+window.addEventListener('appinstalled',hideInstall);
+if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)hideInstall();
 const net=()=>$('#off').style.display=navigator.onLine?'none':'inline-block';
 addEventListener('online',net);addEventListener('offline',net);net();
 const wel=$('#wel');
@@ -546,6 +549,7 @@ hud();
 <script>
 /* Shared context-aware Help Chat is loaded below. */;
 </script>
+<script src="./voice-engine.js"></script>
 <script src="./help-chat.js"></script>
 </body>
 </html>

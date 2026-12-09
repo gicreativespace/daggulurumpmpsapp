@@ -460,6 +460,7 @@ function hpush(o){try{history.pushState(o,'')}catch(e){}}
 const SS=(typeof window.speechSynthesis!=='undefined')?window.speechSynthesis:null;
 let lastSay=null,sayId=0;
 function say(t,lang,cb,character){
+ if(typeof window.dmbSpeak==='function')return window.dmbSpeak(t,lang,cb,character);
  t=String(t||'');if(window.dmbTranslatePhrase){const translated=window.dmbTranslatePhrase(t);if(translated!==t){t=translated;lang=(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN';}}const who=character||window.__preferredCharacterVoice||'suri';
  lastSay=[t,lang,who];const id=++sayId;let done=false;
  const fin=()=>{if(done||id!==sayId)return;done=true;if(cb)cb();};
@@ -484,7 +485,7 @@ function sgRandomPraise(lang){
  const who=Math.random()<0.5?'suri':'giri';
  const te=lang?String(lang).toLowerCase().startsWith('te'):(window.__DMB_LANG||'te')==='te';
  const teLines=who==='suri'
-  ?['శభాష్! చాలా బాగా చేశావు!','అద్భుతం! నీ ప్రయత్నం చాలా బాగుంది!','చాలా చక్కగా పూర్తి చేశావు!','నీ ఆలోచన అద్భుతం! ఇలాగే కొనసాగించు!','ప్రతి ప్రయత్నంతో నువ్వు ఇంకా నేర్చుకుంటున్నావు!']
+  ?['శభాష్! బాగా చేశావు!','అద్భుతం! నీ ప్రయత్నం చాలా బాగుంది!','చాలా చక్కగా పూర్తి చేశావు!','చాలా తెలివిగా ఆలోచించావు!','నీ తెలివి, నీ ప్రయత్నం రెండూ అద్భుతం!','ప్రతి ప్రయత్నంతో నువ్వు ఇంకా నేర్చుకుంటున్నావు!']
   :['వావ్! అద్భుతంగా చేశావు!','భలే చేశావు! నీ కృషి కనిపిస్తోంది!','సూపర్! ఇంకో కొత్త విషయం నేర్చుకుందాం!','నీ పట్టుదల చాలా బాగుంది!','గిరి తరఫున నీకు పెద్ద అభినందనలు!'];
  const enLines=who==='suri'
   ?['Excellent work! Keep learning!','Wonderful effort! You did it!','You completed it beautifully!','Your ideas are brilliant. Keep going!','Every try helps you learn more!']
@@ -510,21 +511,22 @@ const good=t=>isTe(t)?'. శభాష్!':'. Very good!';
 
 let gb,curGame=null;
 function openG(t){const o=document.getElementById('ov');o.style.display='block';document.getElementById('gt').textContent=t;gb=document.getElementById('gb');gb.innerHTML='';o.scrollTop=0;hpush({g:1})}
-function closeG(){clearTimeout(window._dmbAdvanceTimer);sayId++;try{SS&&SS.cancel()}catch(e){}document.getElementById('ov').style.display='none'}
-function replay(){clearTimeout(window._dmbAdvanceTimer);curGame&&curGame()}
+function closeG(){window._dmbTaskAdvanced=true;clearTimeout(window._dmbAdvanceTimer);sayId++;try{SS&&SS.cancel()}catch(e){}document.getElementById('ov').style.display='none'}
+function replay(){window._dmbTaskAdvanced=true;if(window.dmbCancelSpeech)window.dmbCancelSpeech();clearTimeout(window._dmbAdvanceTimer);curGame&&curGame()}
 function run(fn){curGame=fn;fn()}
 function finish(sc,n){
  const key=window._activeRewardKey||('game_'+(window._activeDay||1)+'_'+(window._activeSub||'en'));
  if(!S.taskRewards[key]){S.taskRewards[key]=1;S.coins=(S.coins||0)+2;save();}
  const p=sgRandomPraise(),inspiration=window.dmbPickInspiration?window.dmbPickInspiration():null;
  const wish=inspiration?((window.__DMB_LANG||'te')==='te'?inspiration.wish.te:inspiration.wish.en):'';
- const imgs=[document.getElementById('su'),document.getElementById('gi')],shot=imgs[p.who==='giri'?1:0]?.src||'';
- gb.innerHTML=`<div class="big">🏆</div><img src="${shot}" alt="${p.who}" style="height:118px;max-width:46%;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 6px 10px #b8d9c4)"><div class="done">${p.who==='giri'?'🐘 గిరి':'🌟 సూరి'} · ${p.line}</div><div class="prompt">⭐ ${sc} / ${n} · 🪙 +2 coins</div>
+ const imgs=[document.getElementById('su'),document.getElementById('gi')],suri=imgs[0]?.src||'',giri=imgs[1]?.src||'';
+ window._dmbTaskAdvanced=false;clearTimeout(window._dmbAdvanceTimer);
+ const mascotMarkup='<div class="dmb-task-mascots">'+(suri?'<img src="'+suri+'" alt="Suri">':'')+(giri?'<img src="'+giri+'" alt="Giri">':'')+'</div>';
+ gb.innerHTML=`<div class="big">🏆</div>${mascotMarkup}<div class="done">${p.who==='giri'?'🐘 గిరి':'🌟 సూరి'} · ${p.line}</div><div class="prompt">⭐ ${sc} / ${n} · 🪙 +2 coins</div>
  ${inspiration?`<div class="inspiration-note"><small>🌟 ${(window.__DMB_LANG||'te')==='te'?'ఈరోజు ప్రేరణ':'A little inspiration'}</small><b>${inspiration.person.name} · ${inspiration.person.field}</b><p>${wish}</p></div>`:''}
- <p style="font-weight:800;color:#287348">${(window.__DMB_LANG||'te')==='te'?'తర్వాతి పనికి వెళ్తున్నాం…':'Moving to the next activity…'}</p>
+ <p style="font-weight:800;color:#287348">${(window.__DMB_LANG||'te')==='te'?'ప్రశంస విన్న తర్వాత తదుపరి పనికి వెళ్తాం.':'We will move to the next activity after the praise.'}</p>
  <button class="btn" style="background:#2fae4f;color:#fff" onclick="advanceTask()">➡ ${(window.__DMB_LANG||'te')==='te'?'తర్వాతి పని':'Next activity'}</button> <button class="btn back" onclick="replay()">🔁 ${(window.__DMB_LANG||'te')==='te'?'మళ్లీ ఆడు':'Play again'}</button>`;
- say(p.line,(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN',null,p.who);
- window._dmbAdvanceTimer=setTimeout(advanceTask,6500);
+ say(p.line,(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN',()=>{if(!window._dmbTaskAdvanced)window._dmbAdvanceTimer=setTimeout(advanceTask,900);},p.who);
 }
 
 function mcq(title,qs,o={}){run(()=>{openG(title);let i=0,sc=0,locked=false;const Q=o.noshuf?qs():shuf(qs());
@@ -993,11 +995,11 @@ $('#sig').onclick=()=>$('#pop').hidden=false;$('#px').onclick=()=>$('#pop').hidd
 (function(){const w=$('#wel'),skip=sessionStorage.getItem('dmb.skipSplashOnce')==='1';sessionStorage.removeItem('dmb.skipSplashOnce');if(skip)w.classList.add('off');else{w.classList.remove('off');setTimeout(()=>w.classList.add('off'),1900)}S.wel=dk();save();})();
 const net=()=>$('#off').style.display=navigator.onLine?'none':'inline-block';addEventListener('online',net);addEventListener('offline',net);net();
 /* ---- PWA install prompt & offline service worker ---- */
-let deferredPrompt=null;
-const instBtn=$('#inst');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;instBtn.style.display='inline-flex'});
-instBtn.onclick=async()=>{if(!deferredPrompt){alert(APP_LANG==='te'?'బ్రౌజర్ మెనూలోని Install app లేదా Add to Home Screen ఎంపికను ఉపయోగించండి.':'Use your browser menu and choose Install app or Add to Home Screen.');return;}instBtn.style.display='inline-flex';deferredPrompt.prompt();const r=await deferredPrompt.userChoice;if(r.outcome==='accepted')instBtn.style.display='none';deferredPrompt=null};
-window.addEventListener('appinstalled',()=>{instBtn.style.display='none'});if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)instBtn.style.display='none';
+let deferredPrompt=null; const instBtn=$('#inst');
+const hideInstall=()=>{instBtn.classList.remove('install-ready');instBtn.style.display='none';};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)return;deferredPrompt=e;instBtn.classList.add('install-ready');});
+instBtn.onclick=async()=>{if(!deferredPrompt)return;const promptEvent=deferredPrompt;deferredPrompt=null;try{await promptEvent.prompt();await promptEvent.userChoice;}catch(e){}hideInstall();};
+window.addEventListener('appinstalled',hideInstall);if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)hideInstall();
 if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
 </script>
 <style>
@@ -1014,6 +1016,7 @@ if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListe
 #sg-help-modal .close{float:right;border:0;border-radius:50%;width:30px;height:30px;background:#e5f3e9;color:#174b35;font-weight:900}
 @media(max-width:430px){#sg-help-fab{bottom:88px;padding:6px 9px 6px 6px}#sg-help-fab img{height:30px;width:30px}#sg-help-modal{padding-bottom:90px}}
 </style>
+<script src="./voice-engine.js"></script>
 <script src="./help-chat.js"></script>
 <script src="./completion-experience.js"></script>
 </body>
