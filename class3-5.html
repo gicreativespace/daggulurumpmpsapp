@@ -567,6 +567,7 @@ function closeG(){
 function replay(){clearTimeout(window._dmbAdvanceTimer);curGame&&curGame()}
 function advanceTask(){
  clearTimeout(window._dmbAdvanceTimer);
+ if(!window._activeFlow){closeG();return}
  const games=window._games||[],i=Number(window._activeGameIndex),dayNo=Number(window._activeDay)||1,sub=window._activeSub||'en';
  if(Number.isInteger(i)&&i>=0&&i+1<games.length){closeG();setTimeout(()=>startG(i+1),260);return}
  const subs=Object.keys(SUB||{}),si=subs.indexOf(sub);
@@ -1003,7 +1004,7 @@ const SUB={
   te:['తెలుగు','2:50 – 3:30 PM (40 min)','అ']
 };
 const LV=['🌊 Stream (Group-1)','⛰️ Mountain (Group-2)','☁️ Sky (Group-3)'];
-const startG=i=>{window._activeGameIndex=i;window._activeRewardKey=`${window._activeDay||1}_${window._activeSub||'en'}_${i}`;window._games[i][3]()};
+const startG=i=>{window._activeFlow=true;window._activeGameIndex=i;window._activeRewardKey=`${window._activeDay||1}_${window._activeSub||'en'}_${i}`;window._games[i][3]()};
 
 function day(n,sub){
   n=Math.min(75,Math.max(1,+n||1));
@@ -1132,6 +1133,7 @@ function rewards(){
 const R={home,quest,days,day,daily,rewards};
 function route(){
   const[h,a,b]=(location.hash.slice(1)||'home').split('/');
+  if(h!=='day')window._activeFlow=false;
   try{(R[h]||home)(a,b)}catch(e){console.error(e);home()}
   $('#cele').classList.remove('on');
   const m={day:'days'}[h]||h;
