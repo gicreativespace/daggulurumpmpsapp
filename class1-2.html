@@ -470,12 +470,12 @@ function say(t,lang,cb,character){
   SS.cancel();const u=new SpeechSynthesisUtterance(t);
   const hasTelugu=/[ఀ-౿]/.test(t);
   const L=hasTelugu?'te-IN':(lang||((window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN'));
-  u.lang=L;u.volume=1;const mascot=who==='suri'||who==='giri';u.rate=mascot?0.95:1.0;u.pitch=mascot?(who==='giri'?0.95:0.91):1.05;
+  u.lang=L;u.volume=1;const mascot=who==='suri'||who==='giri';u.rate=mascot?0.95:1.0;u.pitch=mascot?0.92:1.05;
   const voices=SS.getVoices(),locale=L.slice(0,2).toLowerCase();
   const lv=voices.filter(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(locale));
   const malePattern=/male|man|boy|ravi|prabhat|madhur|aarav|arjun|amit|heera|hemant|rahul|veer/i;
   const male=lv.filter(v=>malePattern.test(v.name||'')&&!/female|woman|girl/i.test(v.name||''));
-  const female=lv.find(v=>/female|woman|girl|samantha|zira|susan|karen|ava|aria/i.test(v.name||'')&&!malePattern.test(v.name||''));const chosen=mascot?(who==='giri'?(male[1]||male[0]||lv[0]):(male[0]||lv[0])):(female||lv.find(v=>!malePattern.test(v.name||''))||lv[0]);
+  const female=lv.find(v=>/female|woman|girl|samantha|zira|susan|karen|ava|aria/i.test(v.name||'')&&!malePattern.test(v.name||''));const notFemale=/female|woman|girl/i;const chosen=mascot?(male[0]||lv.find(v=>!notFemale.test(v.name||''))||lv[0]):(female||lv.find(v=>!malePattern.test(v.name||''))||lv[0]);
   if(chosen)u.voice=chosen;
   u.onend=()=>setTimeout(fin,120);u.onerror=()=>setTimeout(fin,250);
   setTimeout(()=>{try{SS.speak(u)}catch(e){}},80);if(cb)setTimeout(fin,est+3000);
