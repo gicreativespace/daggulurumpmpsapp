@@ -128,7 +128,7 @@ function applyLanguage(){
  document.documentElement.lang=englishMode?"en":"te";
  const map=new Map();
  translations.forEach(p=>{const from=englishMode?p[1]:p[0],to=englishMode?p[0]:p[1];if(from&&to)map.set(from,to);});
- mixedTranslations.forEach(p=>{const from=p[0],to=englishMode?p[2]:p[1];if(from&&to)map.set(from,to);});
+ mixedTranslations.forEach(p=>{if(p[0])map.set(p[0],englishMode?p[2]:p[1]);if(englishMode&&p[1])map.set(p[1],p[2]);if(!englishMode&&p[2])map.set(p[2],p[1]);});
  const pairs=[...map.entries()].sort((a,b)=>b[0].length-a[0].length);
  const replace=value=>{let out=value;for(const [from,to] of pairs){if(out.includes(from))out=out.split(from).join(to);}return out;};
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
@@ -139,7 +139,7 @@ function applyLanguage(){
 }
 window.dmbTranslatePhrase=function(value){
  const text=String(value??"").trim();
- for(const pair of mixedTranslations){if(text===pair[0])return te()?pair[1]:pair[2];}
+ for(const pair of mixedTranslations){if(text===pair[0])return te()?pair[1]:pair[2];if(te()&&text===pair[2])return pair[1];if(!te()&&text===pair[1])return pair[2];}
  for(const pair of translations){const from=te()?pair[0]:pair[1],to=te()?pair[1]:pair[0];if(text===from)return to;}
  return value;
 };
