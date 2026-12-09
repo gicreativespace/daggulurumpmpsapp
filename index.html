@@ -410,7 +410,7 @@ header .header-tools{display:flex;align-items:center;gap:7px;margin-left:auto;fl
   <h1 id="appHeading">డిజిటల్ మన బడి<small>MPMP School, Dagguluru</small></h1>
   <div class="header-tools">
     <span id="off">Offline</span>
-    <button id="inst" aria-label="Install App" style="display:none">📲 Install App</button>
+    <button id="inst" aria-label="Install App">📲 Install App</button>
     <button id="langBtn" aria-label="Switch Language">తెలుగు ⇄ EN</button>
     <button class="sp" id="mu" aria-label="Sound on or off">🔊</button>
   </div>
@@ -516,7 +516,7 @@ $('#mu').onclick=()=>{muted=!muted;localStorage.setItem(MUTE_KEY,muted?'1':'0');
 let deferredPrompt=null;
 const installBtn=$('#inst');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.style.display='inline-flex';installBtn.classList.add('ready');});
-installBtn.onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;if(choice.outcome==='accepted')installBtn.style.display='none';deferredPrompt=null;};
+installBtn.onclick=async()=>{if(!deferredPrompt){alert(lang==='te'?'బ్రౌజర్ మెనూలోని Install app లేదా Add to Home Screen ఎంపికను ఉపయోగించండి.':'Use your browser menu and choose Install app or Add to Home Screen.');return;}deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;if(choice.outcome==='accepted')installBtn.style.display='none';deferredPrompt=null;};
 window.addEventListener('appinstalled',()=>{installBtn.style.display='none';installBtn.classList.remove('ready')});if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)installBtn.style.display='none';
 const net=()=>$('#off').style.display=navigator.onLine?'none':'inline-block';
 addEventListener('online',net);addEventListener('offline',net);net();
