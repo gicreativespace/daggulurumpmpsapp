@@ -751,7 +751,7 @@ const sdate=s=>{const[dd,mm]=s.split('-');return dd+' '+(MON[+mm]||mm)};
 function touch(){const t=dk();if(S.last===t)return;const y=new Date();y.setDate(y.getDate()-1);S.streak=S.last===dk(y)?S.streak+1:1;S.last=t}
 const hud=()=>{$('#st').textContent='⭐ '+S.stars;$('#coin').textContent='🪙 '+(S.coins||0);$('#mu').textContent=S.mute?'🔇':'🔊';$('#langBtn').textContent=APP_LANG==='te'?'తె / EN':'EN / తె';const title=document.querySelector('header h1');if(title)title.innerHTML='Digital Mana Badi'+(SELECTED_CLASS<=2?'':' <span class="cls-pill">3–5</span>')+'<small>MPMP School, Dagguluru</small>';window.__DMB_LANG=APP_LANG;window.GI_MUTE=S.mute};
 /* ---- voice ---- */
-$('#mu').onclick=()=>{S.mute=S.mute?0:1;localStorage.setItem('dmb.speakerMuted',S.mute?'1':'0');if(S.mute&&SS)SS.cancel();save()};$('#langBtn').onclick=()=>{APP_LANG=APP_LANG==='te'?'en':'te';localStorage.setItem(APP_LANG_KEY,APP_LANG);window.__DMB_LANG=APP_LANG;hud();route();};
+$('#mu').onclick=()=>{S.mute=S.mute?0:1;localStorage.setItem('dmb.speakerMuted',S.mute?'1':'0');if(S.mute&&SS)SS.cancel();save()};$('#langBtn').onclick=()=>{APP_LANG=APP_LANG==='te'?'en':'te';localStorage.setItem(APP_LANG_KEY,APP_LANG);window.__DMB_LANG=APP_LANG;hud();route();if(window.dmbApplyUiLanguage)window.dmbApplyUiLanguage();};
 const spk=(el,t,l)=>el&&(el.onclick=()=>say(t,l));
 /* ---- today's day from the date ---- */
 const dn=s=>{const[a,b,c]=s.split('-');return +c*1e4+ +b*100+ +a};
@@ -875,12 +875,16 @@ function writer(kind,i){
       $('#cele').classList.add('on');
       const curHash=te?'#tl/'+i:small?'#small/'+L:num?'#number/'+L:'#letter/'+L;
       const nextHash=i<arr.length-1?(te?'tl/'+(i+1):small?'small/'+arr[i+1]:num?'number/'+arr[i+1]:'letter/'+arr[i+1][0]):(te?'tgarden':small?'smallletters':num?'numbers':'letters');
-      say(praise.line,lang,()=>{
-        setTimeout(()=>{
-          $('#cele').classList.remove('on');
-          if(location.hash===curHash)location.hash=nextHash;
-        },450);
-      },praise.who);
+      if(i===arr.length-1&&window.dmbShowSectionCelebration){
+        window.dmbShowSectionCelebration(title,()=>{ $('#cele').classList.remove('on'); if(location.hash===curHash)location.hash=nextHash; },'letter-'+kind);
+      }else{
+        say(praise.line,lang,()=>{
+          setTimeout(()=>{
+            $('#cele').classList.remove('on');
+            if(location.hash===curHash)location.hash=nextHash;
+          },450);
+        },praise.who);
+      }
     }
     function guide(){
       if(fin)return;
@@ -963,7 +967,7 @@ function inspirationPanel(){
   <h4>🇮🇳 ${(window.__DMB_LANG||'te')==='te'?'భారత మహనీయులకు మన వందనం':'Tribute to India’s Great Minds'}</h4><p style="text-align:center;color:var(--muted);font-weight:700">${(window.__DMB_LANG||'te')==='te'?'విజ్ఞానం, సేవ, సాహసం, కళలు, క్రీడలతో మన దేశానికి స్ఫూర్తినిచ్చిన మహనీయులకు గౌరవ వందనం.':'Honouring Indians whose work in knowledge, service, courage, arts and sports inspires generations.'}</p>
   <div class="daily-inspiration"><div class="person-icon">${person.icon}</div><b>${person.name}</b><small>${person.field} · ${(window.__DMB_LANG||'te')==='te'?'ఈరోజు ప్రేరణ':'Today’s Inspiration'}</small><p>${msg}</p><small>${(window.__DMB_LANG||'te')==='te'?'ఇది మన యాప్ రూపొందించిన ప్రోత్సాహక సందేశం; ప్రముఖుల quote కాదు.':'An original app encouragement, not a quotation attributed to this person.'}</small></div>
   <b style="display:block;color:var(--gd);margin:8px 0">${(window.__DMB_LANG||'te')==='te'?'ప్రేరణ బ్యాడ్జీలు':'Inspiration Badges'} · ${unlocked}/100</b>
-  <div class="inspiration-grid">${people.map((p,i)=>`<div class="inspiration-badge ${i<unlocked?'on':'locked'}" data-person="${i}" role="button" tabindex="0" style="cursor:pointer"><span class="person-icon">${i<unlocked?p.icon:'🔒'}</span><b>${p.name}</b><small>${p.field}</small></div>`).join('')}</div>
+  <div class="inspiration-grid">${people.map((p,i)=>`<div class="inspiration-badge ${S.inspirationBadges&&S.inspirationBadges[i]?'on':'locked'}" data-person="${i}" role="button" tabindex="0" style="cursor:pointer"><span class="person-icon">${S.inspirationBadges&&S.inspirationBadges[i]?p.icon:'🔒'}</span><b>${p.name}</b><small>${p.field}</small></div>`).join('')}</div>
   <small style="display:block;text-align:center;color:var(--muted);margin-top:9px">${(window.__DMB_LANG||'te')==='te'?'ప్రతి పూర్తి చేసిన activity తో ఒక కొత్త badge unlock అవుతుంది.':'Complete activities to unlock the collection one badge at a time.'}</small>
  </section>`;
 }
