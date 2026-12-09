@@ -44,7 +44,8 @@
       quest:L('ప్రశ్నను చదివి సరైన సమాధానాన్ని ఎంచుకోండి. అవసరమైతే Hint ఉపయోగించండి.','Read the question and choose the correct answer. Use a hint if needed.'),
       gifts:L('ప్రేరణ బ్యాడ్జీని ఎంచుకుంటే ఆ వ్యక్తి గురించి పూర్తి వివరాలు తెలుసుకోవచ్చు.','Select an inspiration badge to learn more about that person.')
     };
-    let text=routes[page]||L('ఈ పేజీలోని సూచనలను చదివి కార్యాచరణను ప్రారంభించండి.','Read the instructions on this page and begin the activity.');\n    if(page==='home'&&/class1-2|class3-5/.test(location.pathname))text=L('తిరిగి స్వాగతం! మీ తరగతి '+(c||'')+'. అభ్యాస తోట లేదా ఈరోజు కార్యాచరణను ఎంచుకోండి.','Welcome back to Class '+(c||'')+'. Choose the Learning Garden or today’s activity.');
+    let text=routes[page]||L('ఈ పేజీలోని సూచనలను చదివి కార్యాచరణను ప్రారంభించండి.','Read the instructions on this page and begin the activity.');
+    if(page==='home'&&/class1-2|class3-5/.test(location.pathname))text=L('తిరిగి స్వాగతం! మీ తరగతి '+(c||'')+'. అభ్యాస తోట లేదా ఈరోజు కార్యాచరణను ఎంచుకోండి.','Welcome back to Class '+(c||'')+'. Choose the Learning Garden or today’s activity.');
     if(page==='day'&&b)text+=L(' ప్రస్తుతం '+b+' విభాగం తెరిచి ఉంది.',' The '+b+' section is currently open.');
     if(c)text+=L(' మీరు '+c+'వ తరగతిలో ఉన్నారు.',' You are in Class '+c+'.');
     if(c>=3&&/garden|letter|small|number/.test(page))text=L('ఈ తరగతిలో రాత అభ్యాసం లేదు. మీ పాఠ్యాంశంలోని ప్రశ్నలు, ఆటలు పూర్తి చేయండి.','Writing-pad practice is not part of Classes 3–5. Complete the questions and games in your lesson.');
