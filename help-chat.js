@@ -3,16 +3,54 @@
   if(document.getElementById('sg-help-fab'))return;
   const te=()=>((window.__DMB_LANG||localStorage.getItem('dmb.language')||'te')==='te');
   const cls=()=>Number(new URLSearchParams(location.search).get('class')||localStorage.getItem('dmb.selectedClass')||0);
-  const images=()=>({s:document.querySelector('#su,#wel-suri')?.src||'',g:document.querySelector('#gi,#wel-giri')?.src||''});
-  const im=images();
-  const fab=document.createElement('button');fab.id='sg-help-fab';fab.type='button';
+  // IMG is declared by each page before this shared script. Read it directly:
+  // the welcome/class mascots are rendered dynamically, so querying their DOM
+  // nodes once during startup can return empty image URLs.
+  const mascotAssets=()=>{
+    let assets={};
+    try{if(typeof IMG!=='undefined')assets=IMG||{};}catch(e){}
+    const domS=document.querySelector('#su,#wel-suri')?.getAttribute('src')||'';
+    const domG=document.querySelector('#gi,#wel-giri')?.getAttribute('src')||'';
+    return {s:assets.suri||domS,g:assets.giri||domG};
+  };
+  const im=mascotAssets();
+  const style=document.createElement('style');
+  style.id='sg-help-styles';
+  style.textContent=`
+    #sg-help-fab{position:fixed;right:14px;bottom:92px;z-index:80;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border:2px solid #1b6b3a;border-radius:32px;background:linear-gradient(135deg,#fff 0%,#e8f6ed 100%);box-shadow:0 7px 22px rgba(23,75,53,.22),inset 0 1px 0 #fff;color:#174b35;font-family:inherit;font-size:13px;font-weight:800;line-height:1.15;cursor:pointer;transition:transform .18s,box-shadow .18s}
+    #sg-help-fab:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(23,75,53,.28)}
+    #sg-help-fab:focus-visible,#sg-help-modal button:focus-visible{outline:3px solid #e8ad32;outline-offset:3px}
+    #sg-help-fab .sg-fab-avatars{display:flex;align-items:center;padding-left:2px}
+    #sg-help-fab .sg-fab-avatars img{width:35px;height:39px;object-fit:contain;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}
+    #sg-help-fab .sg-fab-avatars img+img{margin-left:-7px}
+    #sg-help-fab .sg-fab-label{display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+    #sg-help-fab .sg-fab-label small{font-size:10px;letter-spacing:.25px;color:#548269;font-weight:800}
+    #sg-help-modal{position:fixed;inset:0;z-index:120;background:rgba(13,39,26,.56);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px 14px calc(18px + env(safe-area-inset-bottom))}
+    #sg-help-modal.on{display:flex}
+    #sg-help-modal .panel{position:relative;width:min(100%,410px);max-height:min(82vh,690px);overflow:auto;background:linear-gradient(180deg,#f7fff9 0%,#fff 42%);border:1px solid rgba(27,107,58,.2);border-radius:27px;padding:22px 20px 18px;text-align:center;box-shadow:0 22px 65px rgba(0,0,0,.28);animation:sgHelpIn .22s ease-out}
+    @keyframes sgHelpIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    #sg-help-modal .close{position:absolute;right:12px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:#eaf5ed;color:#245d3b;font-size:18px;font-weight:900;cursor:pointer}
+    #sg-help-modal .mascots{display:flex;align-items:flex-end;justify-content:center;gap:15px;min-height:126px;padding:8px 34px 5px}
+    #sg-help-modal .mascots img{height:118px;max-width:43%;width:auto;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(25,83,48,.14))}
+    #sg-help-modal .mascots img:nth-child(2){height:112px}
+    #sg-help-modal .help-heading{margin:3px 0 12px;color:#174b35;font-size:19px;font-weight:900}
+    #sg-help-modal .bubble{background:#f0f8f2;border:1px solid #d7eadc;border-radius:17px;padding:14px 15px;margin:0 0 14px;color:#244b34;font-size:14px;line-height:1.65;font-weight:700;text-align:center;min-height:56px}
+    #sg-help-modal .topics{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    #sg-help-modal .topics button,#sg-help-modal #sg-help-repeat{min-height:43px;border:1px solid #d6e9dc;border-radius:13px;padding:10px 9px;background:#fff;color:#205b39;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 7px rgba(24,79,46,.06)}
+    #sg-help-modal .topics button:active,#sg-help-modal #sg-help-repeat:active{transform:scale(.98)}
+    #sg-help-modal #sg-help-repeat{width:100%;margin-top:10px;background:linear-gradient(135deg,#e6f4e9,#f6fbf7);border-color:#c6e1ce}
+    @media(max-width:430px){#sg-help-fab{right:10px;bottom:88px;padding:6px 10px 6px 6px;gap:6px}#sg-help-fab .sg-fab-avatars img{width:30px;height:34px}#sg-help-fab .sg-fab-label{font-size:12px}#sg-help-modal{padding-bottom:calc(86px + env(safe-area-inset-bottom))}#sg-help-modal .panel{padding:18px 15px 15px;border-radius:23px}#sg-help-modal .mascots{min-height:112px;gap:10px}#sg-help-modal .mascots img{height:104px}#sg-help-modal .mascots img:nth-child(2){height:99px}}
+    @media(prefers-reduced-motion:reduce){#sg-help-modal .panel{animation:none}#sg-help-fab{transition:none}}
+  `;
+  document.head.appendChild(style);
+  const fab=document.createElement('button');fab.id='sg-help-fab';fab.type='button';fab.setAttribute('aria-label','Ask Suri and Giri for help');fab.setAttribute('aria-haspopup','dialog');
   const modal=document.createElement('div');modal.id='sg-help-modal';
   const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const labels=()=>te()?['💬 సూరి & గిరి సహాయం','తరగతి','కార్యకలాపాలు','అభ్యాసం','భాష','మళ్లీ వినండి']:['💬 Suri & Giri Help','My class','Activities','Practice','Language','Listen again'];
+  const labels=()=>te()?['సూరి & గిరి సహాయం','తరగతి','కార్యకలాపాలు','అభ్యాసం','భాష','మళ్లీ వినండి']:['Suri & Giri Help','My class','Activities','Practice','Language','Listen again'];
   function build(){
     const l=labels();
-    fab.innerHTML=(im.s?'<img src="'+esc(im.s)+'" alt="Suri">':'')+'<span>'+l[0]+'</span>';
-    modal.innerHTML='<section class="panel" role="dialog" aria-modal="true" aria-label="Suri and Giri help"><button class="close" type="button" aria-label="Close">✕</button><div class="mascots">'+(im.s?'<img src="'+esc(im.s)+'" alt="Suri">':'')+(im.g?'<img src="'+esc(im.g)+'" alt="Giri">':'')+'</div><div class="bubble" id="sg-help-answer" aria-live="polite"></div><div class="topics"><button data-topic="class">📚 '+l[1]+'</button><button data-topic="task">🎮 '+l[2]+'</button><button data-topic="practice">✍️ '+l[3]+'</button><button data-topic="language">🔊 '+l[4]+'</button></div><button type="button" id="sg-help-repeat" style="width:100%;margin-top:9px;border:0;border-radius:12px;padding:10px;background:#e7f4eb;color:#174b35;font-weight:900">🔊 '+l[5]+'</button></section>';
+    fab.innerHTML='<span class="sg-fab-avatars">'+(im.s?'<img src="'+esc(im.s)+'" alt="Suri">':'')+(im.g?'<img src="'+esc(im.g)+'" alt="Giri">':'')+'</span><span class="sg-fab-label"><span>'+l[0]+'</span><small>HELP • సహాయం</small></span>';
+    modal.innerHTML='<section class="panel" role="dialog" aria-modal="true" aria-label="Suri and Giri help"><button class="close" type="button" aria-label="Close">✕</button><div class="mascots">'+(im.s?'<img src="'+esc(im.s)+'" alt="Suri">':'')+(im.g?'<img src="'+esc(im.g)+'" alt="Giri">':'')+'</div><h3 class="help-heading">'+(te()?'సూరి & గిరి మీకు సహాయం చేస్తారు':'Suri & Giri are here to help')+'</h3><div class="bubble" id="sg-help-answer" aria-live="polite"></div><div class="topics"><button data-topic="class">📚 '+l[1]+'</button><button data-topic="task">🎮 '+l[2]+'</button><button data-topic="practice">✍️ '+l[3]+'</button><button data-topic="language">🌐 '+l[4]+'</button></div><button type="button" id="sg-help-repeat">🔊 '+l[5]+'</button></section>';
   }
   build();document.body.append(fab,modal);
   const answer=modal.querySelector('#sg-help-answer');
@@ -57,9 +95,12 @@
     const text=guide();answer.textContent=text;lastText=text;
     if(speakNow)say(text,Math.random()<.5?'suri':'giri');
   }
-  fab.addEventListener('click',()=>{modal.classList.add('on');refresh(true);});
-  modal.querySelector('.close').addEventListener('click',()=>modal.classList.remove('on'));
-  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('on');});
+  function openHelp(){modal.classList.add('on');fab.setAttribute('aria-expanded','true');refresh(true);modal.querySelector('.close').focus();}
+  function closeHelp(){modal.classList.remove('on');fab.setAttribute('aria-expanded','false');fab.focus();}
+  fab.addEventListener('click',openHelp);
+  modal.querySelector('.close').addEventListener('click',closeHelp);
+  modal.addEventListener('click',e=>{if(e.target===modal)closeHelp();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))closeHelp();});
   modal.querySelector('#sg-help-repeat').addEventListener('click',()=>say(lastText||guide(),lastSpeaker));
   modal.querySelectorAll('[data-topic]').forEach(btn=>btn.addEventListener('click',()=>{
     const k=btn.dataset.topic,c=cls(),junior=c===1||c===2,L=(t,e)=>te()?t:e;
@@ -73,10 +114,11 @@
   }));
   window.addEventListener('hashchange',()=>{refresh(modal.classList.contains('on'));});
   document.getElementById('langBtn')?.addEventListener('click',()=>setTimeout(()=>{
-    const l=labels(),topicLabels=[l[1],l[2],l[3],l[4]],icons=['📚 ','🎮 ','✍️ ','🔊 '];
-    const span=fab.querySelector('span');if(span)span.textContent=l[0];
+    const l=labels(),topicLabels=[l[1],l[2],l[3],l[4]],icons=['📚 ','🎮 ','✍️ ','🌐 '];
+    const span=fab.querySelector('.sg-fab-label span');if(span)span.textContent=l[0];
     modal.querySelectorAll('[data-topic]').forEach((b,i)=>b.textContent=icons[i]+topicLabels[i]);
     const repeat=modal.querySelector('#sg-help-repeat');if(repeat)repeat.textContent='🔊 '+l[5];
+    const heading=modal.querySelector('.help-heading');if(heading)heading.textContent=te()?'సూరి & గిరి మీకు సహాయం చేస్తారు':'Suri & Giri are here to help';
     refresh(modal.classList.contains('on'));
   },180));
   refresh(false);
@@ -89,7 +131,7 @@
         const b=te()?'నేను గిరిని. ముందుగా మీ తరగతిని ఎంచుకోండి. ఏ పేజీలోనైనా Help నొక్కితే మేము సహాయం చేస్తాం.':'I am Giri. First choose your class. Tap Help on any page whenever you need us.';
         answer.textContent=a+' '+b;say(a,'suri');
         setTimeout(()=>{if(modal.classList.contains('on'))say(b,'giri');},2600);
-        setTimeout(()=>{modal.classList.remove('on');refresh(false);},6500);
+        setTimeout(()=>{modal.classList.remove('on');fab.setAttribute('aria-expanded','false');refresh(false);},6500);
       },1400);
     }
   }catch(e){}
