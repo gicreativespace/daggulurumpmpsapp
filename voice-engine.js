@@ -10,7 +10,8 @@
   function cleanSpeechText(value){
     let text=String(value==null?'':value).normalize('NFC');
     text=text.replace(/https?:\/\/\S+/gi,' ');
-    try{text=text.replace(/[\p{Extended_Pictographic}\p{Emoji_Presentation}]/gu,' ');}
+    text=text.replace(/(?:[#*0-9]\uFE0F?\u20E3)/g,' ');
+    try{text=text.replace(/[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Regional_Indicator}\p{Emoji_Modifier}]/gu,' ');}
     catch(e){text=text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,' ');}
     text=text.replace(/[\uFE0E\uFE0F\u200D\u20E3]/g,' ');
     text=text.replace(/[⭐🌟🏆🪙🎉🎁🔊🔇➡⬅▶◀✓✔✕❓❗💡📚🎯🌱🌼🍎📝]/g,' ');
