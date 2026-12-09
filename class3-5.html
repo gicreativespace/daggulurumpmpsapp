@@ -507,9 +507,9 @@ function say(t,lang,cb,character){
  }catch(e){if(cb)setTimeout(fin,est);}
 }
 
-function sgRandomPraise(){
+function sgRandomPraise(lang){
  const who=Math.random()<0.5?'suri':'giri';
- const te=(window.__DMB_LANG||'te')==='te';
+ const te=lang?String(lang).toLowerCase().startsWith('te'):(window.__DMB_LANG||'te')==='te';
  const teLines=who==='suri'
   ?['శభాష్! చాలా బాగా చేశావు!','అద్భుతం! నీ ప్రయత్నం చాలా బాగుంది!','చాలా చక్కగా పూర్తి చేశావు!','నీ ఆలోచన అద్భుతం! ఇలాగే కొనసాగించు!','ప్రతి ప్రయత్నంతో నువ్వు ఇంకా నేర్చుకుంటున్నావు!']
   :['వావ్! అద్భుతంగా చేశావు!','భలే చేశావు! నీ కృషి కనిపిస్తోంది!','సూపర్! ఇంకో కొత్త విషయం నేర్చుకుందాం!','నీ పట్టుదల చాలా బాగుంది!','గిరి తరఫున నీకు పెద్ద అభినందనలు!'];
