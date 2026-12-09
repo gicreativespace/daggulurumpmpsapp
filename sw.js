@@ -1,8 +1,8 @@
-const CACHE_NAME = 'digital-mana-badi-learning-v22';
+const CACHE_NAME = 'digital-mana-badi-learning-v23';
 const ASSETS = [
   './', './index.html', './class1-2.html', './class3-5.html',
   './manifest.json', './icon-192.png', './icon-512.png',
-  './inspiration.js', './completion-experience.js', './help-chat.js', './voice-engine.js'
+  './inspiration.js', './completion-experience.js', './help-chat.js', './voice-engine.js', './suri-giri-dialogues.js'
 ];
 
 self.addEventListener('install', event => {
