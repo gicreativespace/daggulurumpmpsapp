@@ -69,31 +69,140 @@ window.dmbPersonProfile=function(i){
   speakProfile();
 };
 window.sgDayPraise=function(){window.dmbShowDayCelebration(window._activeDay||1,null);};
-window.advanceTask=function(){clearTimeout(window._dmbAdvanceTimer);if(!window._activeFlow){if(window.closeG)window.closeG();return;}const games=window._games||[],i=Number(window._activeGameIndex),day=Number(window._activeDay)||1,sub=window._activeSub||"en";if(Number.isInteger(i)&&i>=0&&i+1<games.length){window.closeG();setTimeout(()=>startG(i+1),260);return;}const subs=Object.keys(SUB||{}),si=subs.indexOf(sub);window.closeG();const next=()=>{if(si>=0&&si<subs.length-1){location.hash="#day/"+day+"/"+subs[si+1];return;}window.dmbShowDayCelebration(day,()=>{window._activeFlow=false;if(day<75)location.hash="#day/"+(day+1)+"/"+(subs[0]||"en");else location.hash="#days";});};window.dmbShowSectionCelebration(SUB[sub]?SUB[sub][0]:sub,next,"day_"+day+"_"+sub);};const translations=[["Learning Garden 🌳","అభ్యాస తోట 🌳"],["Home","హోమ్"],["Days","రోజులు"],["Daily","రోజువారీ"],["Choose my class","నా తరగతి ఎంచుకోండి"],["Start an activity","కార్యాచరణ ప్రారంభించండి"],["Writing practice","రాత అభ్యాసం"],["Language & sound","భాష & శబ్దం"],["Suri & Giri Help","సూరి & గిరి సహాయం"],["Mark day complete (+3 ⭐)","రోజు పూర్తి చేయండి (+3 ⭐)"],["Day completed","రోజు పూర్తయింది"],["Start Learning","నేర్చుకోవడం ప్రారంభించండి"],["Progress","ప్రగతి"],["Stars & Level","స్టార్లు & స్థాయి"],["Reward Coins","బహుమతి నాణేలు"],["Learning Streak","అభ్యాస పరంపర"],["తెలుగు తోట","Telugu Garden"],["English Capital Letters · A–Z","ఇంగ్లీష్ పెద్ద అక్షరాలు · A–Z"],["English Small Letters · a–z","ఇంగ్లీష్ చిన్న అక్షరాలు · a–z"],["Numbers · 1–100","సంఖ్యలు · 1–100"],["75 రోజుల కార్యాచరణ","75-Day Activities"],["ఆటలు & కృత్యాలు","Games & Activities"],["నేటి అంశాలు","Today's Topics"],["బహుమతులు","Rewards"],["ప్రేరణ బ్యాడ్జీలు","Inspiration Badges"],["భారత మహనీయులకు మన వందనం","Tribute to India's Great Minds"],["అచ్చులు","Vowels"],["హల్లులు","Consonants"],["అక్షరాలు దిద్దుదాం","Let's Trace Letters"],["వర్ణమాల చార్ట్","Alphabet Chart"],["గుణింతాల చార్ట్","Guninthalu Chart"]];
-translations.push(
-["Choose your class","మీ తరగతిని ఎంచుకోండి"],["Select Your Class","మీ తరగతిని ఎంచుకోండి"],["Class","తరగతి"],
-["Start Learning","నేర్చుకోవడం ప్రారంభించండి"],["Start Learning ▶","నేర్చుకోవడం ప్రారంభించండి ▶"],["Switch Class","తరగతి మార్చండి"],
-["Listen again","మళ్లీ వినండి"],["Listen Again","మళ్లీ వినండి"],["Check","సరిచూడండి"],["Hint","సూచన"],
-["Next","తర్వాతి"],["Continue","కొనసాగించు"],["Continue ➜","కొనసాగించు ➜"],["Back","వెనక్కి"],["Close","మూసివేయి"],
-["Correct!","సరైన సమాధానం!"],["Try again","మళ్లీ ప్రయత్నించండి"],["Well done!","శభాష్!"],
-["Today's Topics","నేటి అంశాలు"],["Games & Activities","ఆటలు & కార్యాచరణలు"],["Practice Tests","అభ్యాస పరీక్షలు"],
-["English Garden","ఇంగ్లీష్ తోట"],["Small Letters","చిన్న అక్షరాలు"],["Capital Letters","పెద్ద అక్షరాలు"],
-["Numbers","సంఖ్యలు"],["Maths","గణితం"],["EVS","పరిసరాల విజ్ఞానం"],["Daily Quiz","రోజువారీ క్విజ్"],
-["My Progress","నా ప్రగతి"],["My Rewards","నా బహుమతులు"],["Inspiration Badges","ప్రేరణ బ్యాడ్జీలు"],
-["Listen to full profile","పూర్తి వివరాలు వినండి"],["A thought for us","మనకు లభించే ప్రేరణ"]
-);
+window.advanceTask=function(){clearTimeout(window._dmbAdvanceTimer);if(!window._activeFlow){if(window.closeG)window.closeG();return;}const games=window._games||[],i=Number(window._activeGameIndex),day=Number(window._activeDay)||1,sub=window._activeSub||"en";if(Number.isInteger(i)&&i>=0&&i+1<games.length){window.closeG();setTimeout(()=>startG(i+1),260);return;}const subs=Object.keys(SUB||{}),si=subs.indexOf(sub);window.closeG();const next=()=>{if(si>=0&&si<subs.length-1){location.hash="#day/"+day+"/"+subs[si+1];return;}window.dmbShowDayCelebration(day,()=>{window._activeFlow=false;if(day<75)location.hash="#day/"+(day+1)+"/"+(subs[0]||"en");else location.hash="#days";});};window.dmbShowSectionCelebration(SUB[sub]?SUB[sub][0]:sub,next,"day_"+day+"_"+sub);};const translations=[
+["Learning Garden 🌳","అభ్యాస తోట 🌳"],["Home","ప్రధాన పేజీ"],["Days","రోజులు"],["Daily","రోజువారీ"],["Choose my class","నా తరగతిని ఎంచుకోండి"],["Start an activity","అభ్యాసాన్ని ప్రారంభించండి"],["Writing practice","రాత అభ్యాసం"],["Language & sound","భాష మరియు ఉచ్చారణ"],["Suri & Giri Help","సూరి, గిరి సహాయం"],["Mark day complete (+3 ⭐)","రోజును పూర్తి చేయండి (+3 ⭐)"],["Day completed","రోజు పూర్తయింది"],["Start Learning","నేర్చుకోవడం ప్రారంభించండి"],["Progress","ప్రగతి"],["Stars & Level","నక్షత్రాలు, స్థాయి"],["Reward Coins","బహుమతి నాణేలు"],["Learning Streak","వరుస అభ్యాస దినాలు"],["Telugu Garden","తెలుగు తోట"],["English Capital Letters · A–Z","ఆంగ్ల పెద్ద అక్షరాలు · A–Z"],["English Small Letters · a–z","ఆంగ్ల చిన్న అక్షరాలు · a–z"],["Numbers · 1–100","సంఖ్యలు · 1–100"],["75-Day Activities","75 రోజుల అభ్యాసాలు"],["Games & Activities","ఆటలు, అభ్యాసాలు"],["Today's Topics","నేటి అంశాలు"],["Rewards","బహుమతులు"],["Inspiration Badges","ప్రేరణ గుర్తులు"],["Tribute to India's Great Minds","భారత మహనీయులకు వందనం"],["Vowels","అచ్చులు"],["Consonants","హల్లులు"],["Let's Trace Letters","అక్షరాలు దిద్దుదాం"],["Alphabet Chart","వర్ణమాల పట్టిక"],["Guninthalu Chart","గుణింతాల పట్టిక"],
+["Choose your class","మీ తరగతిని ఎంచుకోండి"],["Select Your Class","మీ తరగతిని ఎంచుకోండి"],["Class","తరగతి"],["Start Learning ▶","నేర్చుకోవడం ప్రారంభించండి ▶"],["Switch Class","తరగతి మార్చండి"],["Listen again","మళ్లీ వినండి"],["Listen Again","మళ్లీ వినండి"],["Check","సరిచూడండి"],["Hint","సూచన"],["Next","తర్వాతి"],["Continue","కొనసాగించండి"],["Continue ➜","కొనసాగించండి ➜"],["Back","వెనక్కి"],["Close","మూసివేయండి"],["Correct!","సరైన సమాధానం!"],["Try again","మళ్లీ ప్రయత్నించండి"],["Well done!","చాలా బాగా చేశారు!"],["Practice Tests","అభ్యాస పరీక్షలు"],["English Garden","ఆంగ్ల తోట"],["Small Letters","చిన్న అక్షరాలు"],["Capital Letters","పెద్ద అక్షరాలు"],["Numbers","సంఖ్యలు"],["Maths","గణితం"],["EVS","పరిసరాల విజ్ఞానం"],["Daily Quiz","రోజువారీ ప్రశ్నలు"],["My Progress","నా ప్రగతి"],["My Rewards","నా బహుమతులు"],["Listen to full profile","పూర్తి వివరాలు వినండి"],["A thought for us","మనకు ఒక మంచి ఆలోచన"],
+["Today's achievement!","ఈరోజు సాధన!"],["A little inspiration","చిన్న ప్రేరణ"],["Moving to the next activity…","తర్వాతి అభ్యాసానికి వెళ్తున్నాం…"],["Next activity","తర్వాతి అభ్యాసం"],["Play again","మళ్లీ ఆడండి"],["Read and say the word.","పదాన్ని చదివి పలకండి."],["Read this Telugu word: ","ఈ తెలుగు పదాన్ని చదవండి: "],["Telugu Word of the Day","నేటి తెలుగు పదం"],["English Word of the Day","నేటి ఆంగ్ల పదం"],["Language & Number Skills","భాషా, సంఖ్యా నైపుణ్యాలు"],["Planet Earth","భూమి గ్రహం"],["Hygiene & Health","పరిశుభ్రత, ఆరోగ్యం"],["Wash hands with soap before eating and brush teeth twice daily.","భోజనానికి ముందు సబ్బుతో చేతులు కడుక్కోండి. రోజుకు రెండుసార్లు పళ్లు తోముకోండి."],
+["Start 60s Timer","60 సెకన్ల సమయాన్ని ప్రారంభించండి"],["Time Up!","సమయం పూర్తైంది!"],["I have finished","నేను పూర్తి చేశాను"],["Reset","మళ్లీ ప్రారంభించండి"],["Submit","సమర్పించండి"],["Try once more","మరోసారి ప్రయత్నించండి"],["Add more money","మరింత డబ్బు జోడించండి"],["Too much! Try again","ఎక్కువైంది! మళ్లీ ప్రయత్నించండి"],["Correct! ₹","సరైంది! ₹"],["Make rupees ","రూపాయలు తయారు చేయండి: "],["Story","కథ"],["Play Questions ▶","ప్రశ్నలను ప్రారంభించండి ▶"],["Listen to the story","కథ వినండి"],["Read the question carefully.","ప్రశ్నను జాగ్రత్తగా చదవండి."],["Choose the correct answer.","సరైన సమాధానాన్ని ఎంచుకోండి."],["Your answer","మీ సమాధానం"],["Score","స్కోరు"],["Level","స్థాయి"],["Day","రోజు"],["Month","నెల"],["Today","ఈరోజు"],["Yesterday","నిన్న"],["Tomorrow","రేపు"],["Completed","పూర్తయింది"],["Pending","ఇంకా పూర్తి కాలేదు"],["Locked","తాళం వేయబడింది"],["Unlocked","అందుబాటులోకి వచ్చింది"],["No activities available","ప్రస్తుతం అభ్యాసాలు అందుబాటులో లేవు"],["Select a subject","ఒక విషయాన్ని ఎంచుకోండి"],["Telugu","తెలుగు"],["English","ఆంగ్లం"],["Science","విజ్ఞాన శాస్త్రం"],["Mathematics","గణిత శాస్త్రం"],["Environmental Studies","పరిసరాల అధ్యయనం"],["Reading","చదవడం"],["Writing","రాయడం"],["Listening","వినడం"],["Speaking","మాట్లాడడం"],["Picture Reading","చిత్ర పఠనం"],["Number Practice","సంఖ్యల అభ్యాసం"],["Letter Practice","అక్షరాల అభ్యాసం"],["Daily Questions","రోజువారీ ప్రశ్నలు"],["Today's Fact","నేటి విశేషం"],["Daily Mission","నేటి లక్ష్యం"],["Weekly Mission","ఈ వారం లక్ష్యం"],["Knowledge Card","జ్ఞాన కార్డు"],["Reward","బహుమతి"],["Badge","గుర్తింపు చిహ్నం"],["Streak","వరుస అభ్యాస దినాలు"],["Coins","నాణేలు"],["Stars","నక్షత్రాలు"],["Congratulations!","అభినందనలు!"],["Keep trying!","ప్రయత్నం కొనసాగించండి!"],["Great effort!","చక్కని ప్రయత్నం!"],["You can do it!","నీవు చేయగలవు!"],["Let's learn together!","కలిసి నేర్చుకుందాం!"],["Welcome, children!","స్వాగతం పిల్లలూ!"],["Choose a class to continue.","కొనసాగించడానికి ఒక తరగతిని ఎంచుకోండి."],["Your selected class is saved on this device.","మీరు ఎంచుకున్న తరగతి ఈ పరికరంలో భద్రపరచబడుతుంది."],["You can switch it later.","తర్వాత అవసరమైతే తరగతిని మార్చుకోవచ్చు."],["Read the instructions and complete the activity.","సూచనలను చదివి అభ్యాసాన్ని పూర్తి చేయండి."],["Use the hint if you need help.","సహాయం అవసరమైతే సూచనను చూడండి."],["Tap to continue","కొనసాగించడానికి తాకండి"],["Tap to listen","వినడానికి తాకండి"],["Listen","వినండి"],["Got it","అర్థమైంది"],["Home page","ప్రధాన పేజీ"],["Learning activities","అభ్యాసాలు"],["Skill Arena","నైపుణ్యాల ఆటస్థలం"],["Inspiration","ప్రేరణ"],["Profile","వ్యక్తి పరిచయం"],["Read more","మరింత చదవండి"],["View all","అన్నీ చూడండి"],["Show more","మరిన్ని చూపించండి"],["No data found","సమాచారం లభించలేదు"],["Please try again","దయచేసి మళ్లీ ప్రయత్నించండి"]
+];const mixedTranslations=[
+["తె / EN","తెలుగు","English"],
+["ఆట (Gamification)","ఆటల ద్వారా అభ్యాసం","Learning through play"],
+["Number Comparison – Jar Poster పరిచయం (0–5)","సంఖ్యలను పోల్చడం – జార్ల ఆట పరిచయం (0–5)","Number Comparison – Jar Game Introduction (0–5)"],
+["అక్షరం/పదాన్ని చూసి పలకాలి; tracing లేదా copy చేయాలి.","అక్షరం లేదా పదాన్ని చూసి పలకాలి; గీతపై రాయాలి లేదా నకలు చేయాలి.","Say the letter or word; trace or copy it."],
+["అక్షరం/ఒక పదం tracing లేదా copy.","అక్షరం లేదా పదాన్ని గీతపై రాయడం లేదా నకలు చేయడం.","Trace or copy a letter or word."],
+["జతలను కనుగొనండి – Find the pairs","జతలను కనుగొనండి","Find the pairs"],
+["Moves:","కదలికలు:","Moves:"],
+["అక్షర కార్డులతో పదం కట్టండి – Build the word","అక్షర కార్డులతో పదాన్ని కట్టండి","Build the word using letter cards"],
+["ఈ బొమ్మ ఏ అక్షరంతో మొదలవుతుంది? Which letter?","ఈ బొమ్మ ఏ అక్షరంతో మొదలవుతుంది?","Which letter does this picture begin with?"],
+["ఏ సంఖ్య పెద్దది? Which is greater?","ఏ సంఖ్య పెద్దది?","Which number is greater?"],
+["ఏ సంఖ్య చిన్నది? Which is smaller?","ఏ సంఖ్య చిన్నది?","Which number is smaller?"],
+["తరువాత (After)","తర్వాత","After"],
+["ముందు (Before)","ముందు","Before"],
+["పదులు ఎన్ని? How many tens?","పదులు ఎన్ని?","How many tens?"],
+["ఒకట్లు ఎన్ని? How many ones?","ఒకట్లు ఎన్ని?","How many ones?"],
+["నా సంఖ్యను కట్టు (T/O)","నా సంఖ్యను నిర్మించు (పదులు/ఒకట్లు)","Build my number (Tens/Ones)"],
+["10 చేయి (Make 10)","పదిని తయారు చేయి","Make 10"],
+["Number line","సంఖ్యా రేఖ","Number line"],
+["Which has more ones?","ఏ సంఖ్యలో ఒకట్లు ఎక్కువ?","Which number has more ones?"],
+["Jar Poster – ఎక్కువ→తక్కువ ☁️","జార్ల ఆట – ఎక్కువ నుంచి తక్కువకు ☁️","Jar Game – Highest to Lowest ☁️"],
+["Jar Poster – ఏ జార్‌లో ఎక్కువ? ⛰️","జార్ల ఆట – ఏ జార్‌లో ఎక్కువ? ⛰️","Jar Game – Which jar has more? ⛰️"],
+["Stream (0–49 ⭐)","వాగు (0–49 ⭐)","Stream (0–49 ⭐)"],
+["Mountain (50+ ⭐)","పర్వతం (50+ ⭐)","Mountain (50+ ⭐)"],
+["Sky (150+ ⭐)","ఆకాశం (150+ ⭐)","Sky (150+ ⭐)"],
+["మీ ప్రస్తుత స్థాయి (Current Level)","మీ ప్రస్తుత స్థాయి","Your Current Level"],
+["Skill Arena – ఎప్పుడైనా ఆడండి","నైపుణ్యాల ఆటస్థలం – ఎప్పుడైనా ఆడండి","Skill Arena – Play Anytime"],
+["60s English ORF","60 సెకన్ల ఆంగ్ల ధారాళ పఠనం","60-Second English Oral Reading Fluency"],
+["వేగంగా చదవడం (WCPM)","నిమిషానికి చదివే పదాలు","Words Correct Per Minute"],
+["Tables 2–10 Blitz","2–10 ఎక్కాల వేగపు ఆట","Tables 2–10 Speed Game"],
+["కరెన్సీ నోట్ల లెక్కలు","కరెన్సీ నోట్ల లెక్కలు","Counting Currency Notes"],
+["8 పద్ధతుల రీడింగ్","చదవడానికి 8 పద్ధతులు","8 Reading Modes"],
+["Story Quizzes","కథ ఆధారిత ప్రశ్నలు","Story Quizzes"],
+["75-Day G-FLN Programme","75 రోజుల జి-ఎఫ్‌ఎల్‌ఎన్ కార్యక్రమం","75-Day G-FLN Programme"],
+["Start Day","రోజును ప్రారంభించండి","Start Day"],
+["Day","రోజు","Day"],
+["Today's achievement!","ఈరోజు సాధన!","Today's Achievement!"],
+["A little inspiration","చిన్న ప్రేరణ","A Little Inspiration"],
+["Next activity","తర్వాతి అభ్యాసం","Next Activity"],
+["Play again","మళ్లీ ఆడండి","Play Again"],
+["added","జోడించబడింది","Added"],
+["coins","నాణేలు","Coins"],
+["day streak","వరుస అభ్యాస దినాలు","Day Streak"],
+["Learning Garden","అభ్యాస తోట","Learning Garden"],
+["Capital","పెద్ద అక్షరాలు","Capital Letters"],
+["Small","చిన్న అక్షరాలు","Small Letters"],
+["English ORF","ఆంగ్ల ధారాళ పఠనం","English Oral Reading Fluency"],
+["లెక్కించి సరైన spelling ఎంచుకోండి","లెక్కించి సరైన అక్షరక్రమాన్ని ఎంచుకోండి","Count and choose the correct spelling."],
+["🔊 విని సరైన spelling ఎంచుకోండి","🔊 విని సరైన అక్షరక్రమాన్ని ఎంచుకోండి","🔊 Listen and choose the correct spelling."],
+["అక్షరాలతో number spelling కట్టండి","అక్షరాలతో సంఖ్య పేరును కట్టండి","Build the number name using letters."],
+["ఏది పెద్ద సంఖ్య? Which is greater?","ఏ సంఖ్య పెద్దది?","Which number is greater?"],
+["సంఖ్యా రేఖ (Number line","సంఖ్యా రేఖ (","Number line ("],
+["సెలయేరు Stream (0–49 ⭐)","వాగు (0–49 ⭐)","Stream (0–49 ⭐)"],
+["పర్వతం Mountain (50+ ⭐)","పర్వతం (50+ ⭐)","Mountain (50+ ⭐)"],
+["ఆకాశం Sky (150+ ⭐)","ఆకాశం (150+ ⭐)","Sky (150+ ⭐)"],
+["60s తెలుగు పఠనం","60 సెకన్ల తెలుగు పఠనం","60-Second Telugu Reading"],
+["ORF","ధారాళ పఠనం","Oral Reading Fluency"],
+["WCPM","నిమిషానికి చదివే పదాలు","Words Correct Per Minute"],
+["Tables 2–10 Blitz","2–10 ఎక్కాల వేగపు ఆట","Tables 2–10 Speed Game"],
+["Business Game","వ్యాపార ఆట","Business Game"],
+["Currency Shop","కరెన్సీ దుకాణం","Currency Shop"],
+["Time up! శభాష్","సమయం పూర్తైంది! చాలా బాగా చేశారు!","Time is up! Well done!"],
+["శభాష్! చాలా బాగా చదివావు","చాలా బాగా చదివావు!","You read very well!"],
+["శభాష్!","చాలా బాగా చేశారు!","Well done!"],
+["Correct!","సరైన సమాధానం!","Correct!"],
+["Take away","తీసివేత","Take Away"],
+["Flash add","వేగంగా కూడిక చేయండి","Flash Addition"],
+["Picture Addition","బొమ్మలతో కూడిక","Picture Addition"],
+["Subtraction","తీసివేత","Subtraction"],
+["Vertical sums","నిలువు కూడికలు","Vertical Addition"],
+["Place value blocks","స్థాన విలువ బ్లాకులు","Place Value Blocks"],
+["Find & Move","కనుగొని కదలండి","Find & Move"],
+["ORF","ధారాళ పఠనం","Oral Reading Fluency"]
+,
+["వర్ణమాల X/Z పద్ధతులు, అక్షరాన్ని పట్టుకోండి","వర్ణమాల అభ్యాస పద్ధతులు – అక్షరాన్ని పట్టుకోండి","Alphabet Practice Modes – Catch the Letter"],
+["గుణింతాలు X/Z పద్ధతులు, పదాలతో వాక్యాలు","గుణింతాల అభ్యాస పద్ధతులు – పదాలతో వాక్యాలు","Guninthalu Practice Modes – Words and Sentences"],
+["X/Z చార్ట్ రీడింగ్, నా అక్షరాల జోడి","పట్టిక చదవడం – నా అక్షరాల జోడీ","Chart Reading – Match My Letters"],
+["X/Z గుణింతాలు, నేను చూశాను","గుణింతాల అభ్యాసం – నేను చూశాను","Guninthalu Practice – I Spotted It"],
+["ప్రయాణం & Skill Arena","ప్రయాణం, నైపుణ్యాల ఆటస్థలం","Journey & Skill Arena"],
+["🏔️ ప్రయాణం & Skill Arena","🏔️ ప్రయాణం, నైపుణ్యాల ఆటస్థలం","🏔️ Journey & Skill Arena"],
+["Practice Paper Set-","అభ్యాస ప్రశ్నాపత్రం -","Practice Paper Set -"],
+["అన్ని ఆటలు పూర్తి చేసి +5 ⭐ పొందండి!","అన్ని ఆటలను పూర్తి చేసి +5 ⭐ పొందండి!","Complete all games and earn +5 ⭐!"],
+["తాకితే వినిపిస్తుంది","తాకితే శబ్దం వినిపిస్తుంది","Tap to hear"],
+["ఏ అక్షరం తాకినా వినిపిస్తుంది!","ఏ అక్షరాన్ని తాకినా దాని ఉచ్చారణ వినిపిస్తుంది!","Tap any letter to hear its pronunciation!"],
+["ఎడమ–కుడి","ఎడమ నుంచి కుడికి","Left to Right"],
+["కుడి–ఎడమ","కుడి నుంచి ఎడమకు","Right to Left"],
+["విడిచి విడిచి","విరామాలతో","In Gaps"],
+["అక్కడక్కడ","వేర్వేరు స్థానాల్లో","Random Positions"],
+["T/O","పదులు, ఒకట్లు","Tens and Ones"],
+["Gamification","ఆటల ద్వారా అభ్యాసం","Gamification"],
+["WCPM","నిమిషానికి చదివిన పదాలు","Words Correct Per Minute"],
+["FLN","ప్రాథమిక అక్షరాస్యత, సంఖ్యా పరిజ్ఞానం","Foundational Literacy and Numeracy"],
+["G-FLN","గోదావరి ప్రాథమిక అక్షరాస్యత, సంఖ్యా పరిజ్ఞానం","Godavari Foundational Literacy and Numeracy"],
+["Suri & Giri","సూరి, గిరి","Suri & Giri"],
+["English word","ఆంగ్ల పదం","English word"],
+["English letters","ఆంగ్ల అక్షరాలు","English letters"],
+["number spelling","సంఖ్య పేరు","number name"],
+["spelling","అక్షరక్రమం","spelling"],
+["copy","నకలు రాయడం","copy"],
+["tracing","గీతపై రాయడం","tracing"]
+];
 function applyLanguage(){
  const root=document.body;if(!root)return;
- const map=new Map();translations.forEach(p=>{map.set(te()?p[0]:p[1],te()?p[1]:p[0]);});
+ const englishMode=!te();
+ document.documentElement.lang=englishMode?"en":"te";
+ const map=new Map();
+ translations.forEach(p=>{const from=englishMode?p[1]:p[0],to=englishMode?p[0]:p[1];if(from&&to)map.set(from,to);});
+ mixedTranslations.forEach(p=>{if(p[0])map.set(p[0],englishMode?p[2]:p[1]);if(englishMode&&p[1])map.set(p[1],p[2]);if(!englishMode&&p[2])map.set(p[2],p[1]);});
+ const pairs=[...map.entries()].sort((a,b)=>b[0].length-a[0].length);
+ const replace=value=>{let out=value;for(const [from,to] of pairs){if(out.includes(from))out=out.split(from).join(to);}return out;};
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
  while(w.nextNode())nodes.push(w.currentNode);
- const pairs=[...map.entries()].sort((a,b)=>b[0].length-a[0].length);
- nodes.forEach(n=>{
-  let value=n.nodeValue;
-  pairs.forEach(([from,to])=>{if(from&&value.includes(from))value=value.split(from).join(to);});
-  if(value!==n.nodeValue)n.nodeValue=value;
- });
+ nodes.forEach(n=>{const next=replace(n.nodeValue);if(next!==n.nodeValue)n.nodeValue=next;});
+ const attrs=["placeholder","title","aria-label","alt"];
+ root.querySelectorAll("*").forEach(el=>attrs.forEach(attr=>{if(el.hasAttribute(attr)){const v=el.getAttribute(attr),next=replace(v);if(next!==v)el.setAttribute(attr,next);}}));
 }
-window.dmbApplyUiLanguage=applyLanguage;window.addEventListener("hashchange",()=>setTimeout(applyLanguage,0));setTimeout(applyLanguage,0);
+window.dmbTranslatePhrase=function(value){
+ const englishMode=!te(),map=new Map();
+ translations.forEach(p=>{const from=englishMode?p[1]:p[0],to=englishMode?p[0]:p[1];if(from&&to)map.set(from,to);});
+ mixedTranslations.forEach(p=>{if(p[0])map.set(p[0],englishMode?p[2]:p[1]);if(englishMode&&p[1])map.set(p[1],p[2]);if(!englishMode&&p[2])map.set(p[2],p[1]);});
+ const pairs=[...map.entries()].sort((x,y)=>y[0].length-x[0].length);
+ let out=String(value??"");for(const [from,to] of pairs){if(from&&out.includes(from))out=out.split(from).join(to);}return out;
+};
+window.dmbApplyUiLanguage=applyLanguage;
+let languageApplyQueued=false;
+const languageObserver=new MutationObserver(()=>{if(languageApplyQueued)return;languageApplyQueued=true;queueMicrotask(()=>{languageApplyQueued=false;applyLanguage();});});
+languageObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+window.addEventListener("hashchange",()=>setTimeout(applyLanguage,0));
+window.addEventListener("storage",e=>{if(e.key==="dmb.language"){window.__DMB_LANG=e.newValue||"te";applyLanguage();}});
+setTimeout(applyLanguage,0);
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-person]");if(b)window.dmbPersonProfile(b.getAttribute("data-person"));});document.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const b=e.target.closest&&e.target.closest("[data-person]");if(b){e.preventDefault();window.dmbPersonProfile(b.getAttribute("data-person"));}}});
 })();
