@@ -493,7 +493,7 @@ function renderHome(){
     <p class="class-help">${T('మీరు ఎంచుకున్న తరగతి ఈ పరికరంలో భద్రపరచబడుతుంది. అవసరమైతే తర్వాత మార్చుకోవచ్చు.','Your selected class is saved on this device. You can switch it later.')}</p>
   </section>`;
  const attach=(el,text,who)=>{
-   const go=()=>{document.querySelectorAll('.char-col').forEach(x=>x.classList.remove('talking'));el.classList.add('talking');speak(text,who);setTimeout(()=>el.classList.remove('talking'),Math.max(900,text.length*75));};
+   const go=()=>{document.querySelectorAll('.char-col').forEach(x=>x.classList.remove('talking'));el.classList.add('talking');const locale=APP_LANG==='te'?'te-IN':'en-IN';const phrase=typeof window.dmbPickMascotDialogue==='function'?window.dmbPickMascotDialogue('welcome',locale,who):text;speak(phrase,who);setTimeout(()=>el.classList.remove('talking'),Math.max(900,phrase.length*75));};
    el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};
  };
  attach($('#su-col'),T('హాయ్ పిల్లలూ! నేను సూరిని. మీ తరగతి ఎంచుకుని నాతో కలిసి నేర్చుకుందాం!','Hello children! I am Suri. Choose your class and let us learn together!'),'suri');
@@ -551,6 +551,7 @@ hud();
 <script>
 /* Shared context-aware Help Chat is loaded below. */;
 </script>
+<script src="./suri-giri-dialogues.js"></script>
 <script src="./voice-engine.js"></script>
 <script src="./help-chat.js"></script>
 </body>
