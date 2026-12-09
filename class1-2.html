@@ -775,19 +775,19 @@ function home(){
   <section class="hero">
     <div class="char-stage">
       <div class="char-col" id="su-col" role="button" tabindex="0" aria-label="సూరి">
-        <div class="dlg dlg-suri"><span class="dlg-txt">స్వాగతం పిల్లలు,<br>నా పేరు సూరి</span><span class="dlg-ic" aria-hidden="true">🔊</span></div>
+        <div class="dlg dlg-suri"><span class="dlg-txt">${APP_LANG==='te'?'స్వాగతం పిల్లలూ,<br>నేను సూరిని':'Welcome, children!<br>I am Suri'}</span><span class="dlg-ic" aria-hidden="true">🔊</span></div>
         <div class="char-img-wrap"><img id="su" src="${IMG.suri}" alt="Suri"></div>
       </div>
       <div class="char-col" id="gi-col" role="button" tabindex="0" aria-label="గిరి">
-        <div class="dlg dlg-giri"><span class="dlg-txt">నమస్తే పిల్లలు,<br>నా పేరు గిరి</span><span class="dlg-ic" aria-hidden="true">🔊</span></div>
+        <div class="dlg dlg-giri"><span class="dlg-txt">${APP_LANG==='te'?'నమస్తే పిల్లలూ,<br>నేను గిరిని':'Hello, children!<br>I am Giri'}</span><span class="dlg-ic" aria-hidden="true">🔊</span></div>
         <div class="char-img-wrap"><img id="gi" src="${IMG.giri}" alt="Giri"></div>
       </div>
     </div>
     <div class="tagline-box">
-      <span class="tl-badge">✨ మన సూరి – గిరితో కలిసి ✨</span>
-      <p class="tl-text">ఈ రోజు మనం కలిసి నేర్చుకుందాం, చదువుకుందాం, ఆడుకుందాం…</p>
+      <span class="tl-badge">✨ ${APP_LANG==='te'?'మన సూరి – గిరితో కలిసి':'Learning with Suri & Giri'} ✨</span>
+      <p class="tl-text">${APP_LANG==='te'?'ఈ రోజు మనం కలిసి నేర్చుకుందాం, చదువుకుందాం, ఆడుకుందాం…':'Let us learn, explore and play together today…'}</p>
     </div>
-    <a class="btn xl" href="#day/${t.d}">ప్రారంభిద్దాం · Start Learning ▶</a>
+    <a class="btn xl" href="#day/${t.d}">${APP_LANG==='te'?'ప్రారంభిద్దాం':'Start Learning'} ▶</a>
   </section>
   <div class="grid2">
     <a class="card" href="#day/${t.d}"><small>ఈరోజు · ${sdate(t.date)}</small><b>Day ${t.d} ${t.em}</b><span style="font-size:13.5px;color:var(--muted)">${t.en.note}</span></a>
