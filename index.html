@@ -429,7 +429,7 @@ const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 const switchMode=new URLSearchParams(location.search).get('switch')==='1';
 const SS=window.speechSynthesis;
 function hud(){
-  $('#langBtn').textContent=lang==='te'?'తెలుగు ⇄ EN':'EN ⇄ తెలుగు';
+  document.documentElement.lang=lang;$('#langBtn').textContent=lang==='te'?'English':'తెలుగు';
   $('#mu').textContent=muted?'🔇':'🔊';
   $('#appHeading').innerHTML='Digital Mana Badi'+'<small>MPMP School, Dagguluru</small>';window.__DMB_LANG=lang;window.GI_MUTE=muted;
 }
@@ -457,7 +457,7 @@ function renderHome(){
     <div class="hm">
       <img src="${IMG.headmaster}" alt="శ్రీ వేగేశ్న శ్రీనివాస రాజు">
       <div>
-        <small>${T('మార్గదర్శకత్వం · Under the guidance of','Under the guidance of')}</small>
+        <small>${T('మార్గదర్శకత్వంలో','Under the guidance of')}</small>
         <b>శ్రీ వేగేశ్న శ్రీనివాస రాజు</b>
         <span>${T('ప్రధానోపాధ్యాయులు (Head Master)','Head Master · MPMP School')}</span>
       </div>
