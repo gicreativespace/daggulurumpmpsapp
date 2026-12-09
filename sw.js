@@ -1,43 +1,77 @@
-const CACHE_NAME = 'digital-mana-badi-learning-v18';
+const CACHE_NAME = 'digital-mana-badi-learning-v19';
 const ASSETS = [
   './', './index.html', './class1-2.html', './class3-5.html',
-  './manifest.json', './icon-192.png', './icon-512.png', './inspiration.js', './completion-experience.js', './help-chat.js'
+  './manifest.json', './icon-192.png', './icon-512.png',
+  './inspiration.js', './completion-experience.js', './help-chat.js'
 ];
+
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(ASSETS))
+      .then(() => self.skipWaiting())
+  );
 });
+
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
 });
+
 self.addEventListener('fetch', event => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  if (req.mode === 'navigate') {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  const path = url.pathname;
+  const isNavigation = request.mode === 'navigate';
+  const isAppFile = isNavigation || /\.(html|js|css|json)$/i.test(path);
+
+  if (isAppFile) {
+    // Prefer the newest deployed files; use the saved copy only while offline.
     event.respondWith((async () => {
-      const url = new URL(req.url);
-      const path = url.pathname;
-      const cached = await caches.match(path.endsWith('/') ? './index.html' : path);
-      if (cached) return cached;
       try {
-        const response = await fetch(req);
+        const response = await fetch(request, { cache: 'no-store' });
         if (response && response.status === 200) {
-          const key = path.endsWith('/') ? './index.html' : path;
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(key, copy));
+          const cache = await caches.open(CACHE_NAME);
+          const key = isNavigation
+            ? (path.endsWith('/') ? './index.html' : path)
+            : request;
+          await cache.put(key, response.clone());
         }
         return response;
       } catch (error) {
-        return path.includes('class1-2.html') ? caches.match('./class1-2.html') :
-               path.includes('class3-5.html') ? caches.match('./class3-5.html') :
-               caches.match('./index.html');
+        const cached = await caches.match(request) ||
+          (isNavigation
+            ? caches.match(path.endsWith('/') ? './index.html' : path)
+            : Promise.resolve(null));
+        if (cached) return cached;
+        if (isNavigation) {
+          return path.includes('class1-2.html')
+            ? caches.match('./class1-2.html')
+            : path.includes('class3-5.html')
+              ? caches.match('./class3-5.html')
+              : caches.match('./index.html');
+        }
+        return Response.error();
       }
     })());
     return;
   }
-  event.respondWith(caches.match(req).then(cached => cached || fetch(req).then(response => {
-    if (!response || response.status !== 200 || response.type === 'error') return response;
-    const copy = response.clone();
-    caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
-    return response;
-  })));
+
+  // Images and other static assets remain cache-first for offline use.
+  event.respondWith(
+    caches.match(request).then(cached => cached || fetch(request).then(response => {
+      if (response && response.status === 200 && response.type !== 'error') {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      }
+      return response;
+    }))
+  );
 });
