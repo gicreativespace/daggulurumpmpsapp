@@ -38,21 +38,26 @@
     const pool=exact.length?exact:local;
     const mascot=character==='suri'||character==='giri';
     if(mascot){
-      // Suri and Giri deliberately share the exact same male voice selection.
-      return pool.find(v=>maleHints.test(v.name||'')&&!negativeFemale.test(v.name||''))||
-        pool.find(v=>!negativeFemale.test(v.name||''))||pool[0];
+      // Both mascots use one shared voice. Prefer voices whose names identify a male speaker.
+      const explicitMale=pool.find(v=>maleHints.test(v.name||'')&&!negativeFemale.test(v.name||''));
+      if(explicitMale)return explicitMale;
+      // If the platform does not label gender, use a neutral locale voice rather than
+      // explicitly selecting a voice labelled female. Browser voices vary by device.
+      return pool.find(v=>!negativeFemale.test(v.name||''))||null;
     }
     return pool.find(v=>femaleHints.test(v.name||'')&&!negativeMale.test(v.name||''))||
       pool.find(v=>!negativeMale.test(v.name||''))||pool[0];
   }
   function speak(value,requested,callback,character){
-    const who=(character==='suri'||character==='giri')?character:'other';
+    let who=(character==='suri'||character==='giri')?character:'other';
     let text=String(value==null?'':value);
     if(typeof window.dmbTranslatePhrase==='function'){
       const translated=window.dmbTranslatePhrase(text);
       if(translated!==text){text=translated;requested=localeFor(text,requested);}
     }
     text=cleanSpeechText(text);
+    // Short praise, retry and encouragement messages belong to Suri or Giri.
+    if(who==='other'&&/(?:try again|count again|not quite|well done|great work|excellent|very good|brilliant|amazing|wonderful|keep going|correct!|శభాష్|భలే చేశావు|మళ్లీ ప్రయత్నించు|మరోసారి ప్రయత్నించు|పర్లేదు|చాలా బాగుంది|అద్భుతం|సూపర్)/i.test(text)) who=Math.random()<0.5?'suri':'giri';
     const id=++sequence;
     let finished=false;
     const done=()=>{if(finished||id!==sequence)return;finished=true;if(typeof callback==='function')callback();};
@@ -69,7 +74,7 @@
     utterance.volume=1;
     utterance.rate=who==='other'?1.0:0.94;
     // Keep Suri and Giri on the same male voice profile and pitch.
-    utterance.pitch=who==='other'?1.04:0.92;
+    utterance.pitch=who==='other'?1.04:0.98;
     const timeout=Math.min(60000,Math.max(6000,text.length*300));
     let started=false;
     const finishTimer=setTimeout(done,timeout);
