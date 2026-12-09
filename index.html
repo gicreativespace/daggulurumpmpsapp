@@ -783,7 +783,7 @@ function setLevel(l) { S.lvl = l; save(); route(); }
 
 function renderClassLevelSelector() {
   return `
-    <div class="card" style="padding:12px">
+    <div id="class-selection" class="card" style="padding:12px">
       <small>${T('తరగతి ఎంచుకోండి · 75 రోజుల అధికారిక అభ్యాసం', 'Choose Your Class · Official 75-Day Learning Programme')}</small>
       <div class="cls-bar">
         ${DMB_DATA.classes.map(c => `<button class="cls-btn ${S.cls === c.id ? 'on' : ''}" onclick="setClass(${c.id})">${c.badge} ${T(c.te, c.en)}</button>`).join('')}
@@ -1550,7 +1550,7 @@ function home() {
         <span class="tl-badge">✨ ${T('తరగతులు 1–5 · 365 రోజుల అభ్యాస యాత్ర','Classes 1–5 · 365-Day Learning Journey')} ✨</span>
         <p class="tl-text">${T('మన సూరి – గిరితో కలిసి చదువుకుందాం, నేర్చుకుందాం, ఆడుకుందాం!','Learn, explore and play every day with Suri & Giri!')}</p>
       </div>
-      <a class="btn xl" href="#day/${d}">▶ ${T('ప్రారంభిద్దాం · రోజు '+d,'Let’s Begin · Day '+d)}</a>
+      <button class="btn xl" onclick="document.getElementById(\'class-selection\').scrollIntoView({behavior:\'smooth\'})">🎓 ${T('మీ తరగతిని ఎంచుకోండి','Choose Your Class')}</button>
     </section>
 
     ${renderClassLevelSelector()}
