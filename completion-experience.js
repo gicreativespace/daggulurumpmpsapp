@@ -35,12 +35,6 @@ const facts={
 "Mary Kom":"A champion boxer known for persistence and international achievements.",
 "Milkha Singh":"A celebrated Indian sprinter remembered for determination."
 };
-const quoteTe={"Dr. A.P.J. Abdul Kalam":"కలలు కనండి. కలలు ఆలోచనలుగా మారి, ఆలోచనలు కార్యరూపం దాలుస్తాయి.","Swami Vivekananda":"లేవండి, మేల్కొనండి, లక్ష్యాన్ని చేరేవరకు ఆగకండి.","Rabindranath Tagore":"సముద్రాన్ని దాటాలంటే, ఒడ్డున నిలబడి చూస్తూ ఉండటం మాత్రమే సరిపోదు."};
-const quotes={
-"Dr. A.P.J. Abdul Kalam":"Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.",
-"Swami Vivekananda":"Arise, awake, and stop not till the goal is reached.",
-"Rabindranath Tagore":"You can't cross the sea merely by standing and staring at the water."
-};
 function profile(p,i){const ws=wishes(),w=ws.length?ws[(i*7+3)%ws.length]:null;return{
 fact:facts[p.name]||T("వారి "+p.field+" రంగంలో చేసిన కృషి ఎంతో మందికి స్ఫూర్తినిచ్చింది.","Their contribution to "+p.field+" has inspired many."),
 quote:"",wish:w?(te()?w.te:w.en):T("ప్రతి రోజూ కొత్త విషయం నేర్చుకో. నీ ప్రయత్నాన్ని కొనసాగించు!","Learn something new every day. Keep making an effort.")
@@ -76,7 +70,30 @@ window.dmbPersonProfile=function(i){
 };
 window.sgDayPraise=function(){window.dmbShowDayCelebration(window._activeDay||1,null);};
 window.advanceTask=function(){clearTimeout(window._dmbAdvanceTimer);if(!window._activeFlow){if(window.closeG)window.closeG();return;}const games=window._games||[],i=Number(window._activeGameIndex),day=Number(window._activeDay)||1,sub=window._activeSub||"en";if(Number.isInteger(i)&&i>=0&&i+1<games.length){window.closeG();setTimeout(()=>startG(i+1),260);return;}const subs=Object.keys(SUB||{}),si=subs.indexOf(sub);window.closeG();const next=()=>{if(si>=0&&si<subs.length-1){location.hash="#day/"+day+"/"+subs[si+1];return;}window.dmbShowDayCelebration(day,()=>{window._activeFlow=false;if(day<75)location.hash="#day/"+(day+1)+"/"+(subs[0]||"en");else location.hash="#days";});};window.dmbShowSectionCelebration(SUB[sub]?SUB[sub][0]:sub,next,"day_"+day+"_"+sub);};const translations=[["Learning Garden 🌳","అభ్యాస తోట 🌳"],["Home","హోమ్"],["Days","రోజులు"],["Daily","రోజువారీ"],["Choose my class","నా తరగతి ఎంచుకోండి"],["Start an activity","కార్యాచరణ ప్రారంభించండి"],["Writing practice","రాత అభ్యాసం"],["Language & sound","భాష & శబ్దం"],["Suri & Giri Help","సూరి & గిరి సహాయం"],["Mark day complete (+3 ⭐)","రోజు పూర్తి చేయండి (+3 ⭐)"],["Day completed","రోజు పూర్తయింది"],["Start Learning","నేర్చుకోవడం ప్రారంభించండి"],["Progress","ప్రగతి"],["Stars & Level","స్టార్లు & స్థాయి"],["Reward Coins","బహుమతి నాణేలు"],["Learning Streak","అభ్యాస పరంపర"],["తెలుగు తోట","Telugu Garden"],["English Capital Letters · A–Z","ఇంగ్లీష్ పెద్ద అక్షరాలు · A–Z"],["English Small Letters · a–z","ఇంగ్లీష్ చిన్న అక్షరాలు · a–z"],["Numbers · 1–100","సంఖ్యలు · 1–100"],["75 రోజుల కార్యాచరణ","75-Day Activities"],["ఆటలు & కృత్యాలు","Games & Activities"],["నేటి అంశాలు","Today's Topics"],["బహుమతులు","Rewards"],["ప్రేరణ బ్యాడ్జీలు","Inspiration Badges"],["భారత మహనీయులకు మన వందనం","Tribute to India's Great Minds"],["అచ్చులు","Vowels"],["హల్లులు","Consonants"],["అక్షరాలు దిద్దుదాం","Let's Trace Letters"],["వర్ణమాల చార్ట్","Alphabet Chart"],["గుణింతాల చార్ట్","Guninthalu Chart"]];
-function applyLanguage(){const root=document.body;if(!root)return;const map=new Map();translations.forEach(p=>{map.set(p[0],te()?p[0]:p[1]);map.set(p[1],te()?p[0]:p[1]);});const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(n=>{const v=n.nodeValue.trim();if(map.has(v))n.nodeValue=n.nodeValue.replace(v,map.get(v));});}
+translations.push(
+["Choose your class","మీ తరగతిని ఎంచుకోండి"],["Select Your Class","మీ తరగతిని ఎంచుకోండి"],["Class","తరగతి"],
+["Start Learning","నేర్చుకోవడం ప్రారంభించండి"],["Start Learning ▶","నేర్చుకోవడం ప్రారంభించండి ▶"],["Switch Class","తరగతి మార్చండి"],
+["Listen again","మళ్లీ వినండి"],["Listen Again","మళ్లీ వినండి"],["Check","సరిచూడండి"],["Hint","సూచన"],
+["Next","తర్వాతి"],["Continue","కొనసాగించు"],["Continue ➜","కొనసాగించు ➜"],["Back","వెనక్కి"],["Close","మూసివేయి"],
+["Correct!","సరైన సమాధానం!"],["Try again","మళ్లీ ప్రయత్నించండి"],["Well done!","శభాష్!"],
+["Today's Topics","నేటి అంశాలు"],["Games & Activities","ఆటలు & కార్యాచరణలు"],["Practice Tests","అభ్యాస పరీక్షలు"],
+["English Garden","ఇంగ్లీష్ తోట"],["Small Letters","చిన్న అక్షరాలు"],["Capital Letters","పెద్ద అక్షరాలు"],
+["Numbers","సంఖ్యలు"],["Maths","గణితం"],["EVS","పరిసరాల విజ్ఞానం"],["Daily Quiz","రోజువారీ క్విజ్"],
+["My Progress","నా ప్రగతి"],["My Rewards","నా బహుమతులు"],["Inspiration Badges","ప్రేరణ బ్యాడ్జీలు"],
+["Listen to full profile","పూర్తి వివరాలు వినండి"],["A thought for us","మనకు లభించే ప్రేరణ"]
+);
+function applyLanguage(){
+ const root=document.body;if(!root)return;
+ const map=new Map();translations.forEach(p=>{map.set(te()?p[1]:p[0],te()?p[0]:p[1]);});
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+ while(w.nextNode())nodes.push(w.currentNode);
+ const pairs=[...map.entries()].sort((a,b)=>b[0].length-a[0].length);
+ nodes.forEach(n=>{
+  let value=n.nodeValue;
+  pairs.forEach(([from,to])=>{if(from&&value.includes(from))value=value.split(from).join(to);});
+  if(value!==n.nodeValue)n.nodeValue=value;
+ });
+}
 window.dmbApplyUiLanguage=applyLanguage;window.addEventListener("hashchange",()=>setTimeout(applyLanguage,0));setTimeout(applyLanguage,0);
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-person]");if(b)window.dmbPersonProfile(b.getAttribute("data-person"));});document.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const b=e.target.closest&&e.target.closest("[data-person]");if(b){e.preventDefault();window.dmbPersonProfile(b.getAttribute("data-person"));}}});
 })();
