@@ -1,7 +1,7 @@
-const CACHE_NAME = 'digital-mana-badi-learning-v17';
+const CACHE_NAME = 'digital-mana-badi-learning-v18';
 const ASSETS = [
   './', './index.html', './class1-2.html', './class3-5.html',
-  './manifest.json', './icon-192.png', './icon-512.png', './inspiration.js', './completion-experience.js'
+  './manifest.json', './icon-192.png', './icon-512.png', './inspiration.js', './completion-experience.js', './help-chat.js'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
