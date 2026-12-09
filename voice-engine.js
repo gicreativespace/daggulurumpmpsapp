@@ -6,7 +6,7 @@
   const maleHints=/\bmale\b|\bman\b|\bboy\b|ravi|prabhat|madhur|aarav|arjun|amit|rahul|veer|daniel|george|david|mark/i;
   const femaleHints=/\bfemale\b|\bwoman\b|\bgirl\b|priya|neha|aditi|swara|rhea|samantha|susan|zira|heera/i;
   const negativeFemale=/female|woman|girl/i;
-  const negativeMale=/male|man|boy/i;
+  const negativeMale=/\bmale\b|\bman\b|\bboy\b/i;
   function cleanSpeechText(value){
     let text=String(value==null?'':value).normalize('NFC');
     text=text.replace(/https?:\/\/\S+/gi,' ');
