@@ -84,7 +84,7 @@ translations.push(
 );
 function applyLanguage(){
  const root=document.body;if(!root)return;
- const map=new Map();translations.forEach(p=>{map.set(te()?p[1]:p[0],te()?p[0]:p[1]);});
+ const map=new Map();translations.forEach(p=>{map.set(te()?p[0]:p[1],te()?p[1]:p[0]);});
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
  while(w.nextNode())nodes.push(w.currentNode);
  const pairs=[...map.entries()].sort((a,b)=>b[0].length-a[0].length);
