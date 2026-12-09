@@ -174,7 +174,17 @@ window.advanceTask=function(){clearTimeout(window._dmbAdvanceTimer);if(!window._
 ["number spelling","సంఖ్య పేరు","number name"],
 ["spelling","అక్షరక్రమం","spelling"],
 ["copy","నకలు రాయడం","copy"],
-["tracing","గీతపై రాయడం","tracing"]
+["tracing","గీతపై రాయడం","tracing"],
+["బిజినెస్ గేమ్","వ్యాపార లెక్కల ఆట","Business Game"],
+["ఎక్కాల వేగం","2–10 ఎక్కాల వేగపు ఆట","Tables 2–10 Speed Game"],
+["ధారాళ పఠన సాధన","ధారాళ పఠన సాధన","Oral Reading Fluency Practice"],
+["8 పద్ధతుల రీడింగ్","చదవడానికి 8 పద్ధతులు","8 Reading Modes"],
+["వర్ణమాల చార్ట్","వర్ణమాల పట్టిక","Alphabet Chart"],
+["గుణింతాల చార్ట్","గుణింతాల పట్టిక","Guninthalu Chart"],
+["📚 కథల పెట్టె (Story Quizzes)","📚 కథల పెట్టె","📚 Story Quizzes"],
+["👆 ఏ అక్షరం తాకినా వినిపిస్తుంది!","👆 ఏ అక్షరాన్ని తాకినా దాని ఉచ్చారణ వినిపిస్తుంది!","👆 Tap any letter to hear its pronunciation!"],
+["Sky: క్క / చ్చ / జ్జ","ఆకాశం: క్క / చ్చ / జ్జ","Sky: క్క / chch / jj"],
+["Practice Paper Set-","అభ్యాస ప్రశ్నాపత్రం -","Practice Paper Set -"]
 ];
 function buildLanguageMap(){
  const englishMode=!te(),map=new Map();
