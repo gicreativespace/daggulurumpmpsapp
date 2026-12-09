@@ -24,7 +24,7 @@
     '#sg-help-modal .guide-actions{display:flex;justify-content:center;gap:8px}#sg-help-modal .guide-actions button{min-height:44px;flex:1;border-radius:15px;padding:8px 10px;font-family:inherit;font-size:14px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:0 3px 8px #163c2517}',
     '#sg-help-modal .listen{border:1.5px solid #c5ddcc;background:#fff;color:#17633a}#sg-help-modal .gotit{border:1.5px solid #17633a;background:linear-gradient(135deg,#279657,#17683c);color:#fff}',
     '#sg-help-modal button:focus-visible,#sg-help-fab:focus-visible{outline:3px solid #e9b63d;outline-offset:3px}',
-    '@keyframes sg-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@media(max-width:420px){#sg-help-fab{right:9px;bottom:84px;min-height:39px;padding:4px 9px 4px 6px;font-size:11px}#sg-help-fab img{width:19px;height:23px}#sg-help-modal .guide-card{padding:14px 13px;border-radius:22px}#sg-help-modal .guide-mascots{height:116px}#sg-help-modal .guide-mascots img{height:108px}#sg-help-modal h3{font-size:17px}#sg-help-modal .guide-message{font-size:13px;margin-bottom:13px}#sg-help-modal .guide-actions button{font-size:13px;min-height:42px}}@media(prefers-reduced-motion:reduce){#sg-help-modal .guide-card{animation:none}#sg-help-fab{transition:none}}'
+    '@keyframes sg-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@media(max-width:420px){#sg-help-fab{right:9px;bottom:84px;min-height:39px;padding:4px 9px 4px 6px;font-size:11px}#sg-help-fab img{width:24px;height:31px}#sg-help-modal .guide-card{padding:14px 13px;border-radius:22px}#sg-help-modal .guide-mascots{height:116px}#sg-help-modal .guide-mascots img{height:108px}#sg-help-modal h3{font-size:17px}#sg-help-modal .guide-message{font-size:13px;margin-bottom:13px}#sg-help-modal .guide-actions button{font-size:13px;min-height:42px}}@media(prefers-reduced-motion:reduce){#sg-help-modal .guide-card{animation:none}#sg-help-fab{transition:none}}'
   ].join('');
   document.head.appendChild(css);
   const fab=document.createElement('button');
@@ -33,7 +33,7 @@
   function pageContext(){
     const parts=(location.hash.replace(/^#/,'')||'home').split('/').filter(Boolean);
     const page=(parts[0]||'home').toLowerCase(),section=(parts[2]||parts[1]||'').toLowerCase(),c=getClass();
-    const subjects={te:L('తెలుగు','Telugu'),en:L('ఇంగ్లీష్','English'),ma:L('గణితం','Maths'),math:L('గణితం','Maths'),evs:'EVS'};
+    const subjects={te:L('తెలుగు','Telugu'),en:L('ఇంగ్లీష్','English'),ma:L('గణితం','Maths'),math:L('గణితం','Maths'),evs:L('పరిసరాల విజ్ఞానం','EVS')};
     const sectionName=subjects[section]||section;
     const pages={
       home:{title:L('సూరి & గిరి సహాయం 🤝','Suri & Giri Help 🤝'),message:L('స్వాగతం! మీ తరగతిని (1–5) ఎంచుకుని, ఈరోజు పాఠాన్ని ప్రారంభించండి.','Welcome Home! Choose your Class (1–5), then pick any subject to play today.')},
