@@ -778,13 +778,13 @@ function seedTasks(tasks,cls,lvl,dayNum,subId){
   });
 }
 
-function setClass(c) { S.cls = c; save(); route(); }
+function setClass(c) { S.cls = c; save(); location.href = (c <= 2 ? './class1-2.html?class=' : './class3-5.html?class=') + c; }
 function setLevel(l) { S.lvl = l; save(); route(); }
 
 function renderClassLevelSelector() {
   return `
     <div class="card" style="padding:12px">
-      <small>${T('తరగతి ఎంచుకోండి (1 నుండి 5)', 'Select Your Class (1 to 5)')}</small>
+      <small>${T('తరగతి ఎంచుకోండి · 75 రోజుల అధికారిక అభ్యాసం', 'Choose Your Class · Official 75-Day Learning Programme')}</small>
       <div class="cls-bar">
         ${DMB_DATA.classes.map(c => `<button class="cls-btn ${S.cls === c.id ? 'on' : ''}" onclick="setClass(${c.id})">${c.badge} ${T(c.te, c.en)}</button>`).join('')}
       </div>
