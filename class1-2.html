@@ -494,11 +494,11 @@ function sgRandomPraise(){
 }
 
 function sgDayPraise(){
- const te=window.__DMB_LANG==='te'||/[ఀ-౿]/.test(document.body.innerText.slice(0,180));
+ const te=(window.__DMB_LANG||'te')==='te';
  say(te?'శభాష్! ఈరోజు పనులన్నీ చక్కగా పూర్తి చేశావు!':'Wonderful! You completed today’s work!',te?'te-IN':'en-IN',
  ()=>say(te?'గిరి కూడా నీకు అభినందనలు చెబుతోంది!':'Giri is cheering for you too! Keep it up!',te?'te-IN':'en-IN',null,'giri'),'suri');
 }
-function repeatSay(){if(lastSay)say(lastSay[0],lastSay[1])}
+function repeatSay(){if(lastSay)say(lastSay[0],lastSay[1],null,lastSay[2])}
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=(a,n)=>shuf(a).slice(0,n);
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -746,7 +746,7 @@ const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate
 const MON=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const sdate=s=>{const[dd,mm]=s.split('-');return dd+' '+(MON[+mm]||mm)};
 function touch(){const t=dk();if(S.last===t)return;const y=new Date();y.setDate(y.getDate()-1);S.streak=S.last===dk(y)?S.streak+1:1;S.last=t}
-const hud=()=>{$('#st').textContent='⭐ '+S.stars;$('#coin').textContent='🪙 '+(S.coins||0);$('#mu').textContent=S.mute?'🔇':'🔊';$('#langBtn').textContent=APP_LANG==='te'?'తె / EN':'EN / తె';window.__DMB_LANG=APP_LANG;window.GI_MUTE=S.mute};
+const hud=()=>{$('#st').textContent='⭐ '+S.stars;$('#coin').textContent='🪙 '+(S.coins||0);$('#mu').textContent=S.mute?'🔇':'🔊';$('#langBtn').textContent=APP_LANG==='te'?'తె / EN':'EN / తె';const title=document.querySelector('header h1');if(title)title.innerHTML=(APP_LANG==='te'?'డిజిటల్ మన బడి':'Digital Mana Badi')+'<small>MPMP School, Dagguluru</small>';window.__DMB_LANG=APP_LANG;window.GI_MUTE=S.mute};
 /* ---- voice ---- */
 $('#mu').onclick=()=>{S.mute=S.mute?0:1;localStorage.setItem('dmb.speakerMuted',S.mute?'1':'0');if(S.mute&&SS)SS.cancel();save()};$('#langBtn').onclick=()=>{APP_LANG=APP_LANG==='te'?'en':'te';localStorage.setItem(APP_LANG_KEY,APP_LANG);window.__DMB_LANG=APP_LANG;hud();if((location.hash||'#home')==='#home')home();};
 const spk=(el,t,l)=>el&&(el.onclick=()=>say(t,l));
