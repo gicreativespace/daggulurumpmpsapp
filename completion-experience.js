@@ -35,6 +35,7 @@ const facts={
 "Mary Kom":"A champion boxer known for persistence and international achievements.",
 "Milkha Singh":"A celebrated Indian sprinter remembered for determination."
 };
+const quoteTe={"Dr. A.P.J. Abdul Kalam":"కలలు కనండి. కలలు ఆలోచనలుగా మారి, ఆలోచనలు కార్యరూపం దాలుస్తాయి.","Swami Vivekananda":"లేవండి, మేల్కొనండి, లక్ష్యాన్ని చేరేవరకు ఆగకండి.","Rabindranath Tagore":"సముద్రాన్ని దాటాలంటే, ఒడ్డున నిలబడి చూస్తూ ఉండటం మాత్రమే సరిపోదు."};
 const quotes={
 "Dr. A.P.J. Abdul Kalam":"Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.",
 "Swami Vivekananda":"Arise, awake, and stop not till the goal is reached.",
@@ -42,7 +43,7 @@ const quotes={
 };
 function profile(p,i){const ws=wishes(),w=ws.length?ws[(i*7+3)%ws.length]:null;return{
 fact:facts[p.name]||T("వారి "+p.field+" రంగంలో చేసిన కృషి ఎంతో మందికి స్ఫూర్తినిచ్చింది.","Their contribution to "+p.field+" has inspired many."),
-quote:quotes[p.name]||"",wish:w?(te()?w.te:w.en):T("ప్రతి రోజూ కొత్త విషయం నేర్చుకో. నీ ప్రయత్నాన్ని కొనసాగించు!","Learn something new every day. Keep making an effort.")
+quote:(te()&&quoteTe[p.name])?quoteTe[p.name]:(quotes[p.name]||""),wish:w?(te()?w.te:w.en):T("ప్రతి రోజూ కొత్త విషయం నేర్చుకో. నీ ప్రయత్నాన్ని కొనసాగించు!","Learn something new every day. Keep making an effort.")
 };}
 function pictures(){const a=document.querySelectorAll("#wel .chars img");return{s:a[0]?a[0].src:"",g:a[1]?a[1].src:""};}
 function pair(){const p=pictures();return '<div style="display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:8px auto 12px">'+(p.s?'<img src="'+p.s+'" alt="Suri" style="height:116px;max-width:43%;object-fit:contain">':"")+(p.g?'<img src="'+p.g+'" alt="Giri" style="height:116px;max-width:43%;object-fit:contain">':"")+'</div>';}
@@ -62,5 +63,5 @@ window.advanceTask=function(){clearTimeout(window._dmbAdvanceTimer);if(!window._
 const translations=[["Learning Garden 🌳","అభ్యాస తోట 🌳"],["తెలుగు తోట","Telugu Garden"],["English Capital Letters · A–Z","ఇంగ్లీష్ పెద్ద అక్షరాలు · A–Z"],["English Small Letters · a–z","ఇంగ్లీష్ చిన్న అక్షరాలు · a–z"],["Numbers · 1–100","సంఖ్యలు · 1–100"],["75 రోజుల కార్యాచరణ","75-Day Activities"],["ఆటలు & కృత్యాలు","Games & Activities"],["నేటి అంశాలు","Today's Topics"],["బహుమతులు","Rewards"],["ప్రేరణ బ్యాడ్జీలు","Inspiration Badges"],["భారత మహనీయులకు మన వందనం","Tribute to India's Great Minds"],["అచ్చులు","Vowels"],["హల్లులు","Consonants"],["అక్షరాలు దిద్దుదాం","Let's Trace Letters"],["వర్ణమాల చార్ట్","Alphabet Chart"],["గుణింతాల చార్ట్","Guninthalu Chart"]];
 function applyLanguage(){const root=document.getElementById("app");if(!root)return;const map=new Map();translations.forEach(p=>{map.set(p[0],te()?p[0]:p[1]);map.set(p[1],te()?p[0]:p[1]);});const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(n=>{const v=n.nodeValue.trim();if(map.has(v))n.nodeValue=n.nodeValue.replace(v,map.get(v));});}
 window.dmbApplyUiLanguage=applyLanguage;window.addEventListener("hashchange",()=>setTimeout(applyLanguage,0));setTimeout(applyLanguage,0);
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-person]");if(b)window.dmbPersonProfile(b.getAttribute("data-person"));});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-person]");if(b)window.dmbPersonProfile(b.getAttribute("data-person"));});document.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const b=e.target.closest&&e.target.closest("[data-person]");if(b){e.preventDefault();window.dmbPersonProfile(b.getAttribute("data-person"));}}});
 })();
