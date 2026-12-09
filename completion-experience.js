@@ -89,6 +89,11 @@ function applyLanguage(){
  const attrs=["placeholder","title","aria-label","alt"];
  root.querySelectorAll("*").forEach(el=>attrs.forEach(attr=>{if(el.hasAttribute(attr)){const v=el.getAttribute(attr),next=replace(v);if(next!==v)el.setAttribute(attr,next);}}));
 }
+window.dmbTranslatePhrase=function(value){
+ const text=String(value??"").trim();
+ for(const pair of translations){const from=te()?pair[0]:pair[1],to=te()?pair[1]:pair[0];if(text===from)return to;}
+ return value;
+};
 window.dmbApplyUiLanguage=applyLanguage;
 let languageApplyQueued=false;
 const languageObserver=new MutationObserver(()=>{if(languageApplyQueued)return;languageApplyQueued=true;queueMicrotask(()=>{languageApplyQueued=false;applyLanguage();});});
