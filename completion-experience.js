@@ -147,6 +147,33 @@ window.advanceTask=function(){clearTimeout(window._dmbAdvanceTimer);if(!window._
 ["Place value blocks","స్థాన విలువ బ్లాకులు","Place Value Blocks"],
 ["Find & Move","కనుగొని కదలండి","Find & Move"],
 ["ORF","ధారాళ పఠనం","Oral Reading Fluency"]
+,
+["వర్ణమాల X/Z పద్ధతులు, అక్షరాన్ని పట్టుకోండి","వర్ణమాల అభ్యాస పద్ధతులు – అక్షరాన్ని పట్టుకోండి","Alphabet Practice Modes – Catch the Letter"],
+["గుణింతాలు X/Z పద్ధతులు, పదాలతో వాక్యాలు","గుణింతాల అభ్యాస పద్ధతులు – పదాలతో వాక్యాలు","Guninthalu Practice Modes – Words and Sentences"],
+["X/Z చార్ట్ రీడింగ్, నా అక్షరాల జోడి","పట్టిక చదవడం – నా అక్షరాల జోడీ","Chart Reading – Match My Letters"],
+["X/Z గుణింతాలు, నేను చూశాను","గుణింతాల అభ్యాసం – నేను చూశాను","Guninthalu Practice – I Spotted It"],
+["ప్రయాణం & Skill Arena","ప్రయాణం, నైపుణ్యాల ఆటస్థలం","Journey & Skill Arena"],
+["🏔️ ప్రయాణం & Skill Arena","🏔️ ప్రయాణం, నైపుణ్యాల ఆటస్థలం","🏔️ Journey & Skill Arena"],
+["Practice Paper Set-","అభ్యాస ప్రశ్నాపత్రం -","Practice Paper Set -"],
+["అన్ని ఆటలు పూర్తి చేసి +5 ⭐ పొందండి!","అన్ని ఆటలను పూర్తి చేసి +5 ⭐ పొందండి!","Complete all games and earn +5 ⭐!"],
+["తాకితే వినిపిస్తుంది","తాకితే శబ్దం వినిపిస్తుంది","Tap to hear"],
+["ఏ అక్షరం తాకినా వినిపిస్తుంది!","ఏ అక్షరాన్ని తాకినా దాని ఉచ్చారణ వినిపిస్తుంది!","Tap any letter to hear its pronunciation!"],
+["ఎడమ–కుడి","ఎడమ నుంచి కుడికి","Left to Right"],
+["కుడి–ఎడమ","కుడి నుంచి ఎడమకు","Right to Left"],
+["విడిచి విడిచి","విరామాలతో","In Gaps"],
+["అక్కడక్కడ","వేర్వేరు స్థానాల్లో","Random Positions"],
+["T/O","పదులు, ఒకట్లు","Tens and Ones"],
+["Gamification","ఆటల ద్వారా అభ్యాసం","Gamification"],
+["WCPM","నిమిషానికి చదివిన పదాలు","Words Correct Per Minute"],
+["FLN","ప్రాథమిక అక్షరాస్యత, సంఖ్యా పరిజ్ఞానం","Foundational Literacy and Numeracy"],
+["G-FLN","గోదావరి ప్రాథమిక అక్షరాస్యత, సంఖ్యా పరిజ్ఞానం","Godavari Foundational Literacy and Numeracy"],
+["Suri & Giri","సూరి, గిరి","Suri & Giri"],
+["English word","ఆంగ్ల పదం","English word"],
+["English letters","ఆంగ్ల అక్షరాలు","English letters"],
+["number spelling","సంఖ్య పేరు","number name"],
+["spelling","అక్షరక్రమం","spelling"],
+["copy","నకలు రాయడం","copy"],
+["tracing","గీతపై రాయడం","tracing"]
 ];
 function applyLanguage(){
  const root=document.body;if(!root)return;
