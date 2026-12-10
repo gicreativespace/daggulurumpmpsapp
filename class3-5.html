@@ -459,7 +459,7 @@ nav a.on{background:var(--m);color:var(--gd);box-shadow:inset 0 0 0 1.5px rgba(2
     <a href="#home" data-k="home" aria-label="Home">🏠<small>హోమ్</small></a>
     <a href="#days" data-k="days" aria-label="75 days"><span class="nav-calendar-icon" aria-hidden="true"><span class="cal-binding"><span class="cal-month" id="footer-today-month"></span></span><span class="cal-date" id="footer-today-date"></span></span><small>75 రోజులు</small></a>
     <a href="#moralstory" data-k="daily" aria-label="Daily Moral Story">📖<small>నీతి కథ</small></a>
-    <a href="#rewards" data-k="rewards" aria-label="Rewards">⭐<small>స్టార్లు</small></a>
+    <a href="#rewards" data-k="rewards" aria-label="ప్రోత్సాహం &amp; పతకాలు">🏅<small>ప్రోత్సాహం &amp; పతకాలు</small></a>
     <a href="./my-profile.html?class=3" data-profile-link aria-label="My Profile">👤<small>నా ప్రొఫైల్</small></a>
   </nav>
   <button id="sig">A work by Godavari Creative Space</button>
@@ -1159,7 +1159,7 @@ function rewards(){
   ['✖️','లెక్కల రాజు','Tables / Shop పూర్తి',!!(S.arena.tables||S.arena.shop)],
   ['📝','పరీక్ష విజేత','కనీసం 1 పరీక్ష పూర్తి',tc>=1]
  ];
- app.innerHTML=`<div class="top"><b>${(window.__DMB_LANG||'te')==='te'?'భారత మహనీయులకు మన వందనం ⭐':'Tribute to India’s Great Minds ⭐'}</b></div>
+ app.innerHTML=`<div class="top"><b>${(window.__DMB_LANG||'te')==='te'?'ప్రోత్సాహం & పతకాలు':'Encouragement & Medals'}</b></div>
  <div class="reward-mascots" style="display:flex;justify-content:center;align-items:flex-end;gap:18px;margin:4px auto 12px"><img src="${IMG.suri}" alt="Suri" style="height:150px;max-width:42%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(27,107,58,.16))"><img src="${IMG.giri}" alt="Giri" style="height:150px;max-width:42%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(27,107,58,.16))"></div>
  <div class="grid2">
   <div class="card"><small>Stars & Level</small><b>⭐ ${S.stars}</b><span style="font-size:13px;color:var(--gd);font-weight:800">${rk.name}</span></div>
@@ -1308,7 +1308,7 @@ addEventListener('hashchange',route);
 window.onpopstate=()=>{if($('#ov').style.display==='block')closeG()};
 route();
 
-const TIPS={home:['🏠 హోమ్','సూరి, గిరితో స్వాగతం'],quest:['🏔️ ప్రయాణం','Stream → Mountain → Sky & Skill Arena'],days:['📅 75 రోజులు','3–5 తరగతుల 75 రోజుల ఆటలు'],daily:['✏️ డైలీ','రోజుకు 5 ప్రశ్నలు'],rewards:['⭐ స్టార్లు','స్టార్లు, బ్యాడ్జీలు, ప్రోగ్రెస్']};
+const TIPS={home:['🏠 హోమ్','సూరి, గిరితో స్వాగతం'],quest:['🏔️ ప్రయాణం','Stream → Mountain → Sky & Skill Arena'],days:['📅 75 రోజులు','3–5 తరగతుల 75 రోజుల ఆటలు'],daily:['✏️ డైలీ','రోజుకు 5 ప్రశ్నలు'],rewards:['🏅 ప్రోత్సాహం & పతకాలు','స్టార్లు, బ్యాడ్జీలు, ప్రోగ్రెస్']};
 let lp=0,tt=0;
 const tip=(k,lg)=>{const t=TIPS[k],e=$('#tip');if(!t)return;e.innerHTML=lg?`<b>${t[0]}</b><br>${t[1]}`:`<b>${t[0]}</b>`;e.className='on'+(lg?' lg':'');clearTimeout(tt);tt=setTimeout(()=>e.className='',lg?1800:1400)};
 document.querySelectorAll('#nav a').forEach(a=>{let T=0;a.onpointerdown=()=>{lp=0;T=setTimeout(()=>{lp=1;tip(a.dataset.k,1)},450)};a.onpointerup=a.onpointerleave=a.onpointercancel=()=>clearTimeout(T);a.onclick=e=>{if(lp){e.preventDefault();lp=0;return}tip(a.dataset.k,0)};a.oncontextmenu=e=>e.preventDefault()});
