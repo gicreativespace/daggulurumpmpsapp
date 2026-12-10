@@ -160,12 +160,20 @@ async function renderMedalCelebration(k,kind,record){
  box.querySelectorAll('[data-premium-index]').forEach(b=>b.onclick=()=>openStory(Number(b.dataset.premiumIndex),T('ఈ పతకానికి సంబంధించిన ఆదర్శ వ్యక్తి','Medal inspiration')));
  m.style.display='flex';
 }
+const legacyShowDailyMedal=window.dmbShowDailyMedal;
 window.dmbShowDailyMedal=function(k,score,kind){
  kind=kind==='moral'?'moral':'calendar';
- const pair=pairForKey(k),st=state();st.dailyMedals=st.dailyMedals||{};
- const old=st.dailyMedals[String(k)]||{},stamp=kind==='moral'?'moralEarnedAt':'calendarEarnedAt';
+ const pair=pairForKey(k),stamp=kind==='moral'?'moralEarnedAt':'calendarEarnedAt';
+ let st=state();st.dailyMedals=st.dailyMedals||{};
+ const old=st.dailyMedals[String(k)]||{};
  if(old[stamp])return false;
- const record=Object.assign({},old,{personIndexes:pair.items.map(x=>x.index),scheduleDay:pair.day});
+ if(typeof legacyShowDailyMedal==='function'){
+  const sayBefore=window.say;
+  try{window.say=function(){};legacyShowDailyMedal.call(this,k,score);}catch(e){}finally{window.say=sayBefore;}
+ }
+ st=state();st.dailyMedals=st.dailyMedals||{};
+ const latest=st.dailyMedals[String(k)]||old;
+ const record=Object.assign({},latest,{personIndexes:pair.items.map(x=>x.index),scheduleDay:pair.day});
  record[stamp]=new Date().toISOString();
  st.dailyMedals[String(k)]=record;
  try{localStorage.setItem(key(),JSON.stringify(st));}catch(e){}
