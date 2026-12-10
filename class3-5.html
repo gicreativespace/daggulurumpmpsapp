@@ -538,9 +538,9 @@ function sgRandomPraise(lang){
 }
 
 function sgDayPraise(){
- const te=(window.__DMB_LANG||'te')==='te';
- say(te?'శభాష్! ఈరోజు పనులన్నీ పూర్తయ్యాయి!':'Well done! Today’s work is complete!',te?'te-IN':'en-IN',
- ()=>say(te?'చాలా బాగుంది! రేపు మళ్లీ కలుద్దాం!':'Great work! See you tomorrow!',te?'te-IN':'en-IN',null,'giri'),'suri');
+ const p=sgRandomPraise();
+ const lang=(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN';
+ say(p.line,lang,null,p.who);
 }
 function repeatSay(){if(lastSay)say(lastSay[0],lastSay[1],null,lastSay[2])}
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
