@@ -104,7 +104,7 @@ function medalStatus(day){
  const st=state(),record=(st.dailyMedals||{})['day-'+day]||{};
  let moral={};try{moral=JSON.parse(localStorage.getItem('dmb_moral_story_progress_v1')||'{}')}catch(e){}
  const days=((moral.classes||{})[String(cls())]||{}).days||{};
- return {calendar:!!((st.days||{})[day]||((record.earned!==false)&&Object.keys(record).length)),moral:!!(days[String(day)]&&days[String(day)].completed)};
+ return {calendar:!!((st.days||{})[day]||record.calendarEarnedAt||(record.earned===true&&!record.moralEarnedAt)),moral:!!(days[String(day)]&&days[String(day)].completed)};
 }
 function medalCalendarData(){const rows=[];let won=0;for(let day=1;day<=75;day++){const status=medalStatus(day);if(status.calendar)won++;if(status.moral)won++;rows.push({day,status,date:(window.DAYS||[]).find(x=>Number(x.d)===day)?.date||''});}return {rows,won,total:150};}
 function medalModal(){let m=document.getElementById('dmb-daily-medal-modal');if(!m){m=document.createElement('div');m.id='dmb-daily-medal-modal';m.style.cssText='position:fixed;inset:0;z-index:1100;background:#143c2ddd;display:none;align-items:center;justify-content:center;padding:14px';document.body.appendChild(m);}if(!m.querySelector('section'))m.innerHTML='<section style="position:relative;width:min(440px,100%);max-height:88vh;overflow:auto;background:#fff;border:2px solid #d8bd66;border-radius:24px;padding:18px;color:#234b32"></section>';return m;}
