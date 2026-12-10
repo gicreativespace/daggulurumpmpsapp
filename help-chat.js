@@ -68,7 +68,7 @@
       msg=L('3–5 తరగతుల విద్యార్థుల కోసం ఈ పేజీలోని అభ్యాసాలను పూర్తి చేయండి. పాఠంలోని ప్రశ్నలు, ఆటలు, సవాళ్లను ప్రయత్నించండి.','For Classes 3–5, complete the learning activities on this page. Try the lesson questions, games and challenges.');
     }
     if(c)msg+=L(' నువ్వు '+c+'వ తరగతిలో చదువుతున్నావు. శుభాకాంక్షలు!',' You are studying in Class '+c+'. All the best!');
-    return{title:found.title,message:msg};
+    return{title:found.title,message:msg,lines:lines};
   }
   function render(){
     const x=pageContext();
