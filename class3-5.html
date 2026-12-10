@@ -456,7 +456,6 @@ nav a.on{background:var(--m);color:var(--gd);box-shadow:inset 0 0 0 1.5px rgba(2
 <footer id="ft">
   <nav id="nav">
     <a href="#home" data-k="home" aria-label="Home">🏠<small>హోమ్</small></a>
-    <a href="#quest" data-k="quest" aria-label="Journey and Skill Arena">🏔️<small>ప్రయాణం</small></a>
     <a href="#days" data-k="days" aria-label="75 days">📅<small>75 రోజులు</small></a>
     <a href="#daily" data-k="daily" aria-label="Daily challenge">✏️<small>డైలీ</small></a>
     <a href="#rewards" data-k="rewards" aria-label="Rewards">⭐<small>స్టార్లు</small></a>
@@ -1240,14 +1239,23 @@ window.addEventListener('message',function(event){
 });
 
 function days(){
-  if(!journeyInfo.length){app.innerHTML='<div class="card">75 రోజుల ప్రయాణం డేటా లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</div>';return;}
-  let html='<div class="top"><b>🏔️ ప్రయాణం · 75 రోజుల కార్యాచరణ</b></div><div class="dg">';
+  if(!journeyInfo.length){app.innerHTML='<div class="card">75 రోజుల డేటా లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</div>';return;}
+  const monthNames={'12-2026':'డిసెంబర్ 2026','01-2027':'జనవరి 2027','02-2027':'ఫిబ్రవరి 2027','03-2027':'మార్చి 2027'};
+  let currentMonth='',html='';
   journeyInfo.forEach(function(row){
     const n=Number(row[0]),exam=journeyExams.has(n),p=journeyProgress(n);
-    html+='<a href="#day/'+n+'" class="'+(S.days[n]?'ok ':'')+(exam?'test':'')+'"><span>'+(exam?'📝':'🧭')+'</span>Day '+n+'<small>'+row[3]+'</small><small>'+row[4]+'</small><small>'+p.done+'/'+p.total+' ఆటలు</small></a>';
+    const dateParts=String(row[1]||'').split('-');
+    const monthKey=dateParts.length===3?dateParts[1]+'-'+dateParts[2]:'';
+    if(monthKey!==currentMonth){
+      if(currentMonth)html+='</div>';
+      currentMonth=monthKey;
+      html+='<h3 class="wk">📅 '+(monthNames[monthKey]||monthKey)+'</h3><div class="dg">';
+    }
+    html+='<a href="#day/'+n+'" class="'+(S.days[n]?'ok ':'')+(exam?'test':'')+'"><span>'+(exam?'📝':'🧭')+'</span>Day '+n+
+      '<small>'+row[1]+'</small><small>'+row[3]+'</small><small>'+row[4]+'</small><small>'+p.done+'/'+p.total+' ఆటలు</small></a>';
   });
-  html+='</div>';
-  app.innerHTML=html;
+  if(currentMonth)html+='</div>';
+  app.innerHTML='<div class="top"><b>75 రోజుల కార్యాచరణ (3–5)</b></div>'+html;
 }
 
 async function day(n){
