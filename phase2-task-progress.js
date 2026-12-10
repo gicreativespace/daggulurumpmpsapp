@@ -76,13 +76,14 @@
     }
     const pct = total ? Math.round(done / total * 100) : 0;
     const complete = total > 0 && done >= total;
-    panel.innerHTML =
+    const markup =
       '<div class="p2-head"><span>' + t('ఈ రోజు పనుల పురోగతి', 'Today’s task progress') + '</span>' +
       '<span class="p2-count ' + (complete ? 'p2-done' : '') + '">' + done + ' / ' + total + ' · ' + pct + '%</span></div>' +
       '<div class="p2-track"><div class="p2-fill" style="width:' + pct + '%"></div></div>' +
       '<div class="p2-foot">' + (complete
         ? t('అన్ని పనులు పూర్తయ్యాయి! కావాలంటే ప్రతి ఆటను మళ్లీ అభ్యసించవచ్చు.', 'All tasks completed! You can replay any activity whenever you like.')
         : t('పూర్తయిన పనులకు గుర్తు కనిపిస్తుంది. ఏ ఆటనైనా మళ్లీ తెరిచి అభ్యసించవచ్చు.', 'Completed tasks are marked. Open any activity again to practise it.')) + '</div>';
+    if (panel.innerHTML !== markup) panel.innerHTML = markup;
   }
 
   function schedule() {
