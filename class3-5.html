@@ -1311,6 +1311,27 @@ header h1{font-size:19px!important;line-height:1.18!important}header small{font-
 </style>
 <script src="./suri-giri-dialogues.js"></script>
 <script src="./voice-engine.js"></script>
+<script>
+/* Class 3-5 only: keep visible Telugu praise unchanged, use clearer spoken alternatives. */
+(function(){
+  const sharedSpeak=window.dmbSpeak;
+  if(typeof sharedSpeak!=='function'||window.__DMB35PraisePronunciationFix)return;
+  window.__DMB35PraisePronunciationFix=true;
+  const fixes=[
+    [/శభాష్/gu,'చాలా బాగా చేశావు'],
+    [/అద్భుతం/gu,'చాలా గొప్పగా ఉంది'],
+    [/భలే/gu,'చాలా బాగా'],
+    [/సూపర్/gu,'చాలా బాగుంది']
+  ];
+  window.dmbSpeak=function(value,requested,callback,character){
+    let spoken=String(value==null?'':value);
+    if(spoken.length<=220&&/(శభాష్|అద్భుతం|భలే|సూపర్)/u.test(spoken)){
+      for(const [pattern,replacement] of fixes)spoken=spoken.replace(pattern,replacement);
+    }
+    return sharedSpeak.call(window,spoken,requested,callback,character);
+  };
+})();
+</script>
 <script src="./suri-giri-guide-assets.js?v=20261210-1"></script>
 <script src="./help-chat.js"></script>
 <script src="./phase2-task-progress.js"></script>
