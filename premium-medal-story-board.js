@@ -148,19 +148,43 @@ async function renderAward(k,pair){
  box.querySelectorAll('[data-premium-index]').forEach(b=>b.onclick=()=>openStory(Number(b.dataset.premiumIndex),T('ఆదర్శ వ్యక్తి','Inspiring person')));
  m.style.display='flex';
 }
+async function renderMedalCelebration(k,kind,record){
+ const pair=pairForRecord(k,record||{}),m=medalModal(),box=m.querySelector('section'),imgs=await getMascots();
+ const isTe=(window.__DMB_LANG||localStorage.getItem('dmb.language')||'te')==='te';
+ const title=kind==='moral'?T('నీతి కథ పతకం','Moral Story Medal'):T('క్యాలెండర్ పని పతకం','Calendar Task Medal');
+ const dateValue=kind==='moral'?(record&&record.moralEarnedAt):(record&&record.calendarEarnedAt);
+ const dateText=dateValue?new Date(dateValue).toLocaleDateString(isTe?'te-IN':'en-IN',{day:'numeric',month:'long',year:'numeric'}):'';
+ const people=pair.items.map((it,i)=>{const name=localized(it.p,['nameTe'],['name'])||it.p.name||'';const meta=metaFor(it.p),fieldName=localized(meta,['fieldTe'],['field']);return '<button type="button" class="dmb-award-person" data-premium-index="'+it.index+'"><span class="dmb-award-person-icon">🌿</span><span class="dmb-award-person-copy"><small>'+esc(T('ఆదర్శ వ్యక్తి','Inspiring person'))+'</small><strong>'+esc(name)+'</strong>'+(fieldName?'<em>'+esc(fieldName)+'</em>':'')+'<b>'+esc(T('వివరాలు చదవండి','Read details'))+' →</b></span></button>';}).join('');
+ box.innerHTML='<button type="button" data-close class="dmb-award-close" aria-label="Close">×</button><div class="dmb-award-mascots">'+(imgs.s?'<img src="'+esc(imgs.s)+'" alt="Suri">':'')+(imgs.g?'<img src="'+esc(imgs.g)+'" alt="Giri">':'')+'</div><div class="dmb-simple-kicker">'+esc(T('అభినందనలు!','CONGRATULATIONS!'))+'</div><h2 class="dmb-medal-detail-title">'+esc(title)+'</h2><p class="dmb-award-intro">'+esc(T('రోజు '+pair.day,'DAY '+pair.day))+(dateText?' · '+esc(dateText):'')+'</p><div class="dmb-medal-detail-list dmb-award-people">'+people+'</div><p class="dmb-award-intro">'+esc(T('ఈ పతకం సాధించినందుకు సూరి, గిరి తరఫున అభినందనలు!','Suri and Giri congratulate you on earning this medal!'))+'</p>';
+ box.querySelector('[data-close]').onclick=()=>{m.style.display='none';};
+ box.querySelectorAll('[data-premium-index]').forEach(b=>b.onclick=()=>openStory(Number(b.dataset.premiumIndex),T('ఈ పతకానికి సంబంధించిన ఆదర్శ వ్యక్తి','Medal inspiration')));
+ m.style.display='flex';
+}
+window.dmbShowDailyMedal=function(k,score,kind){
+ kind=kind==='moral'?'moral':'calendar';
+ const pair=pairForKey(k),st=state();st.dailyMedals=st.dailyMedals||{};
+ const old=st.dailyMedals[String(k)]||{},stamp=kind==='moral'?'moralEarnedAt':'calendarEarnedAt';
+ if(old[stamp])return false;
+ const record=Object.assign({},old,{personIndexes:pair.items.map(x=>x.index),scheduleDay:pair.day});
+ record[stamp]=new Date().toISOString();
+ st.dailyMedals[String(k)]=record;
+ try{localStorage.setItem(key(),JSON.stringify(st));}catch(e){}
+ try{if(typeof S!=='undefined'&&S.dailyMedals)S.dailyMedals[String(k)]=record;}catch(e){}
+ renderMedalCelebration(String(k),kind,record);
+ return true;
+};
 function wrapAward(){
  const original=window.dmbShowDailyMedal;
  if(typeof original!=='function'||original.__premiumWrapped)return false;
- const wrapped=function(k,score){
+ const wrapped=function(k,score,kind){
   const result=original.apply(this,arguments);
-  if(result){
-   const pair=pairForKey(k);
-   if(pair.items.length===2){
-    persistAssignment(String(k),pair);
-    renderAward(String(k),pair);
-   }
+  const pair=pairForKey(k);
+  if(pair.items.length===2){
+   persistAssignment(String(k),pair);
+   const st=state(),record=(st.dailyMedals||{})[String(k)]||{};
+   renderMedalCelebration(String(k),kind==='moral'?'moral':'calendar',record);
   }
-  return result;
+  return result===undefined?true:result;
  };
  wrapped.__premiumWrapped=true;window.dmbShowDailyMedal=wrapped;return true;
 }
