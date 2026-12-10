@@ -408,6 +408,30 @@ nav a.on{background:var(--m);color:var(--gd);box-shadow:inset 0 0 0 1.5px rgba(2
 #wel .bubble{max-width:420px;text-align:center;justify-content:center}
 @media(max-height:760px){#wel{justify-content:flex-start}#wel .chars img{height:min(25vh,190px)}#wel .chars img+img{height:min(22vh,168px)}}
 
+
+/* Permanent subject colour identity — visual only */
+body[data-dmb-subject="en"]{--dmb-sub-bg:#fff5e9;--dmb-sub-accent:#ff9933;--dmb-sub-border:#f1d1ad}
+body[data-dmb-subject="ma"]{--dmb-sub-bg:#ffffff;--dmb-sub-accent:#ffffff;--dmb-sub-border:#d9e2dc}
+body[data-dmb-subject="te"]{--dmb-sub-bg:#eff8f0;--dmb-sub-accent:#138808;--dmb-sub-border:#c9e1cd}
+body[data-dmb-subject] #app>.card,
+body[data-dmb-subject] #app .games .gbtn{background:var(--dmb-sub-bg)!important;border-color:var(--dmb-sub-border)!important}
+body[data-dmb-subject] #app .top b,
+body[data-dmb-subject] #app .card h4{color:var(--dmb-sub-accent)!important}
+body[data-dmb-subject="en"] #app .tabs .on{background:#ff9933!important;color:#fff!important;box-shadow:0 3px 9px #ff993344!important}
+body[data-dmb-subject="ma"] #app .tabs .on{background:#fff!important;color:#174b35!important;border:1px solid #d9e2dc!important;box-shadow:0 2px 8px #174b3510!important}
+body[data-dmb-subject="te"] #app .tabs .on{background:#138808!important;color:#fff!important;box-shadow:0 3px 9px #13880833!important}
+body[data-dmb-subject="en"] #app .bar i,
+body[data-dmb-subject="en"] #app .prog i{background:#ff9933!important}
+body[data-dmb-subject="ma"] #app .bar i,
+body[data-dmb-subject="ma"] #app .prog i{background:#fff!important;border:1px solid #d9e2dc!important}
+body[data-dmb-subject="te"] #app .bar i,
+body[data-dmb-subject="te"] #app .prog i{background:#138808!important}
+body[data-dmb-subject="en"] #app .gbtn:focus-visible,
+body[data-dmb-subject="en"] #app .gbtn:active{outline:3px solid #ff9933!important}
+body[data-dmb-subject="ma"] #app .gbtn:focus-visible,
+body[data-dmb-subject="ma"] #app .gbtn:active{outline:3px solid #d9e2dc!important}
+body[data-dmb-subject="te"] #app .gbtn:focus-visible,
+body[data-dmb-subject="te"] #app .gbtn:active{outline:3px solid #138808!important}
 </style>
 </head>
 <body>
@@ -955,7 +979,7 @@ function advanceTask(){
  if(si>=0&&si<subs.length-1){location.hash=`#day/${dayNo}/${subs[si+1]}`;return}
  location.hash=`#day/${dayNo}`;
 }
-function day(n,sub){n=Math.min(75,Math.max(1,+n||1));const d=DAYS[n-1];sub=SUB[sub]?sub:'en';window._activeDay=n;window._activeSub=sub;const s=d[sub],gm=gamesFor(d,sub);window._games=gm;
+function day(n,sub){n=Math.min(75,Math.max(1,+n||1));const d=DAYS[n-1];sub=SUB[sub]?sub:'en';document.body.dataset.dmbSubject=sub;window._activeDay=n;window._activeSub=sub;const s=d[sub],gm=gamesFor(d,sub);window._games=gm;
 const ch=(s.chips||[]).map(c=>`<span class="chip" data-t="${esc(c[1])}" onclick="say(this.dataset.t)">${c[0]}</span>`).join('');
 app.innerHTML=`<div class="top"><a href="#days" aria-label="All days">⬅</a><b>Day ${d.d} ${d.em}<small style="display:block;font-size:13px;color:var(--muted)">${d.wd} · ${sdate(d.date)} (${d.date})</small></b></div>
 <div class="tabs">${Object.keys(SUB).map(k=>`<a class="${k===sub?'on':''}" href="#day/${n}/${k}">${SUB[k][2]} ${SUB[k][0]}</a>`).join('')}</div>
