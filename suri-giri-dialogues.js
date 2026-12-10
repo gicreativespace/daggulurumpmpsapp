@@ -105,17 +105,50 @@
 
   const homeLines = {
     suri: {
-      te: ['మనం నేర్చుకునే ప్రతి కొత్త విషయం మనకు ఒక కొత్త శక్తిని ఇస్తుంది!','నీ చుట్టూ ఉన్న ప్రపంచంలో ఎన్నో వింతలు, విశేషాలు ఉన్నాయి తెలుసా?','ఒక మంచి ప్రశ్న అడిగితే ఎన్నో కొత్త విషయాలు తెలుస్తాయి!','తప్పులు వచ్చినా పర్లేదు… వాటి నుంచే మనం కొత్తగా నేర్చుకుంటాం!','పుస్తకాల్లోనే కాదు… మన చుట్టూ కూడా ఎన్నో పాఠాలు ఉన్నాయి!','నీ ఆలోచనలకు రెక్కలు ఇస్తే కొత్త ప్రపంచాలు కనిపిస్తాయి!','ఈరోజు నువ్వు నేర్చుకునే చిన్న విషయం రేపు నీకు ఎంతో ఉపయోగపడుతుంది!'],
-      en: ['Every new thing we learn gives us a new strength!','Did you know there are so many amazing things around you?','One good question can help us discover many new things!','It is okay to make mistakes. We learn new things from them!','We can learn many lessons not just from books, but from the world around us!','Let your imagination fly, and you will discover new worlds!','Something small you learn today may help you a lot tomorrow!']
+      te: [
+        'నా పేరు సూరి! నిన్ను నువ్వు నమ్మితే ఏదైనా సాధించగలవు!',
+        'నా పేరు సూరి! నేర్చుకోవాలనే ఆసక్తే నీకు నిజమైన బలం!',
+        'నా పేరు సూరి! చిన్న చిన్న అడుగులే పెద్ద విజయాలకు పునాది!',
+        'నా పేరు సూరి! నీలో ఎంతో ప్రతిభ ఉంది, దాన్ని వెలికి తీయి!',
+        'నా పేరు సూరి! ప్రతి కొత్త విషయం నీ జ్ఞానాన్ని పెంచుతుంది!',
+        'నా పేరు సూరి! చిరునవ్వుతో నేర్చుకుంటే ప్రతి అడుగు ఆనందమే!',
+        'నా పేరు సూరి! నీ ప్రయత్నమే నీ రేపటి విజయానికి బాట వేస్తుంది!'
+      ],
+      en: [
+        'My name is Suri! Believe in yourself, and you can achieve anything!',
+        'My name is Suri! Your curiosity to learn is your true strength!',
+        'My name is Suri! Small steps are the foundation of big achievements!',
+        'My name is Suri! You have so much talent within you. Let it shine!',
+        'My name is Suri! Every new thing you learn adds to your knowledge!',
+        'My name is Suri! When you learn with a smile, every step is joyful!',
+        'My name is Suri! Your effort today paves the way for tomorrow’s success!'
+      ]
     },
     giri: {
-      te: ['అబ్బా! మన మెదడు ఎంత అద్భుతంగా పనిచేస్తుందో తెలుసా?','ఒక చిన్న విత్తనం పెద్ద చెట్టుగా ఎలా మారుతుందో తెలుసుకుందామా?','ఆకాశంలో నక్షత్రాలు ఎందుకు మెరుస్తాయో ఎప్పుడైనా ఆలోచించావా?','లెక్కలు నేర్చుకుంటే రోజువారీ జీవితంలో ఎన్ని పనులు సులభమవుతాయో తెలుసా?','మనం చూసే ప్రతి రంగు వెనుక ఒక అందమైన ప్రపంచం ఉంది!','ప్రకృతిని గమనిస్తే మనకు ఎన్నో కొత్త విషయాలు తెలుస్తాయి!','ఆడుతూ నేర్చుకుంటే విషయాలు ఇంకా బాగా గుర్తుంటాయి కదా!'],
-      en: ['Wow! Did you know how amazing our brain is?','Shall we find out how a tiny seed grows into a big tree?','Have you ever wondered why stars sparkle in the sky?','Did you know learning maths makes many everyday tasks easier?','Every colour we see has a beautiful world behind it!','When we observe nature, we discover so many new things!','Learning through play helps us remember things better, does it not?']
+      te: [
+        'నా పేరు గిరి! ప్రతి ప్రయత్నం నిన్ను విజయానికి దగ్గర చేస్తుంది!',
+        'నా పేరు గిరి! తప్పులంటే భయపడకు, వాటి నుంచే నేర్చుకో!',
+        'నా పేరు గిరి! ఎప్పుడూ ప్రయత్నించడం ఆపకు!',
+        'నా పేరు గిరి! నీ కలలను నిజం చేసుకునే శక్తి నీలోనే ఉంది!',
+        'నా పేరు గిరి! నిన్నటికంటే ఈరోజు మరింత నేర్చుకో!',
+        'నా పేరు గిరి! ఉత్సాహంగా ఉండు, ధైర్యంగా ముందుకు సాగు!',
+        'నా పేరు గిరి! నిన్ను నువ్వు నమ్ము, నీ ప్రయాణాన్ని కొనసాగించు!'
+      ],
+      en: [
+        'My name is Giri! Every effort takes you one step closer to success!',
+        'My name is Giri! Do not be afraid of mistakes; learn from them!',
+        'My name is Giri! Never stop trying!',
+        'My name is Giri! The power to make your dreams come true is within you!',
+        'My name is Giri! Learn a little more today than you did yesterday!',
+        'My name is Giri! Stay enthusiastic and move forward with confidence!',
+        'My name is Giri! Believe in yourself and keep moving forward!'
+      ]
     }
   };
   window.dmbPickHomeDialogue=function(character,language){
     const who=character==='giri'?'giri':'suri';
     const lang=String(language||window.__DMB_LANG||'te').toLowerCase().startsWith('en')?'en':'te';
-    return homeLines[who][lang][new Date().getDay()];
+    const mondayFirstIndex=(new Date().getDay()+6)%7;
+    return homeLines[who][lang][mondayFirstIndex];
   };
 })();
