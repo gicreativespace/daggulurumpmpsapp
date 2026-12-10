@@ -27,7 +27,7 @@ function medalTotal(){
 const names={
  home:['హోమ్','Welcome'],days:['75 రోజుల క్యాలెండర్','75-day calendar'],day:['ఈ రోజు అభ్యాసం','Today’s activity'],daily:['రోజువారీ అభ్యాసం','Daily activity'],moralstory:['నీతి కథ','Moral story'],rewards:['ప్రోత్సాహం & పతకాలు','Rewards & medals'],gifts:['ప్రేరణ కథలు','Inspiration stories'],garden:['అభ్యాస వనం','Learning garden'],tgarden:['తెలుగు తోట','Telugu garden'],letters:['ఆంగ్ల అక్షరాలు','English letters'],smallletters:['చిన్న ఆంగ్ల అక్షరాలు','Small English letters'],numbers:['సంఖ్యలు','Numbers'],letter:['అక్షరాల అభ్యాసం','Letter practice'],small:['చిన్న అక్షరాల అభ్యాసం','Small-letter practice'],number:['సంఖ్యల అభ్యాసం','Number practice'],quest:['నైపుణ్యాల ఆటస్థలం','Skill arena'],profile:['నా ప్రొఫైల్','My profile'],certificates:['సర్టిఫికెట్లు','Certificates'],progress:['నా పురోగతి','My progress']};
 const label=(names[page]||[ctx.title||'అభ్యాస పేజీ',ctx.title||'Learning page'])[te()?0:1];
-const dayInfo=journey.find(x=>Number(x[0])===day);
+const dayInfo=cls>=3?journey.find(x=>Number(x[0])===day):null;
 const pageDetail=String(ctx.pageText||'').replace(/\s+/g,' ').trim().slice(0,330);
 function messages(){
  const c=completion();
@@ -54,12 +54,21 @@ function messages(){
  home:['Welcome! Choose your class activities and begin today’s learning journey.','Hello! I am here with you. Let us enjoy learning together!'],
  days:['This is your 75-day learning journey. Choose a day and review its activities.','Every day brings a new opportunity. Keep moving at your own pace!'],
  day:['Open each activity and read its instructions. Understand the question before choosing an answer.','You do not need to finish everything at once. Let us take one step at a time!'],
+ daily:['Open the activity, read the question carefully and choose your answer.','Take your time. Every question is a chance to learn!'],
  moralstory:['Read the whole story and notice its characters, events and message. Then answer the five questions.','Look for the little details too. Read, think and give it a try!'],
  rewards:['Your earned medals are shown here. Only recorded achievements count as earned medals.','Every medal is a reminder of your effort. Be proud of your progress!'],
  gifts:['Choose an inspiring person and learn about their life, service and achievements.','Notice one good quality you can learn from. Let us grow together!'],
  garden:['Choose a letter, number or activity on this page. Use its listen control if you want to hear it.','Look, listen and practise. It gets easier with practice!'],
+ tgarden:['Choose a Telugu letter, notice its shape and sound, and then practise it.','One letter at a time. You are doing well!'],
+ letters:['Choose a capital English letter and notice its shape and pronunciation.','Keep recognising one letter at a time. Great effort!'],
+ smallletters:['Compare the small English letter with its capital form and practise recognising it.','You are noticing the details. Keep practising!'],
+ numbers:['Choose a number and recognise its name and value. Count if it helps.','Learning numbers can be fun. Let us practise!'],
+ letter:['Follow the dotted guide and carefully practise writing the letter.','Move your pencil slowly. Each try makes your writing better!'],
+ small:['Follow the guide and practise writing the small letter.','You will get more comfortable with practice. Keep going!'],
+ number:['Notice the number shape and follow the guide to practise writing it.','One number at a time. You are doing well!'],
  quest:['Choose a game, read its instructions and follow the prompts inside it.','Learning through play is fun. Try a new challenge!'],
  profile:['Review your name, class, interests and goals. Update details if needed and save them.','Write down your dreams and take a small step towards them every day!'],
+ progress:['Review the activities and days you have completed. Your recorded progress is shown here.','Learning a little more each day is a real achievement!'],
  certificates:['Choose a completed day in the calendar, review its earned medals and create your certificate.','Only achievements actually recorded for that day will appear on the certificate.']
  };
  const pair=te()?map[page]||map.day:en[page]||en.day;
