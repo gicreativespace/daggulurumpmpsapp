@@ -896,6 +896,9 @@ function home(){
     :(who==='giri'
       ?(APP_LANG==='te'?'నా పేరు గిరి! నిన్ను నువ్వు నమ్ము!':'My name is Giri! Believe in yourself!')
       :(APP_LANG==='te'?'నా పేరు సూరి! నిన్ను నువ్వు నమ్ము!':'My name is Suri! Believe in yourself!'));
+  const fixedHomeIntro=(who)=>who==='giri'
+    ?(APP_LANG==='te'?'నమస్తే పిల్లలు, నా పేరు గిరి.':'Hello children, my name is Giri.')
+    :(APP_LANG==='te'?'స్వాగతం పిల్లలు, నా పేరు సూరి.':'Welcome children, my name is Suri.');
 
   const t=DAYS[today()], dc=Object.keys(S.days).length, tc=Object.keys(S.tests).length, rk=getRank();const dp=S.dailyProgress[dk()]||{},dailyPct=S.daily[dk()]?100:Math.round((dp.q||0)/5*100);
   app.innerHTML=`
@@ -916,11 +919,11 @@ function home(){
   <section class="hero">
     <div class="char-stage">
       <div class="char-col" id="su-col" role="button" tabindex="0" aria-label="సూరి">
-        <div class="dlg dlg-suri"><span class="dlg-txt">${dailyHomeDialogue('suri')}</span><span class="dlg-ic" aria-hidden="true">🔊</span></div>
+        <div class="dlg dlg-suri"><span class="dlg-txt">${fixedHomeIntro('suri')}</span><span class="dlg-ic" aria-hidden="true">🔊</span></div>
         <div class="char-img-wrap"><img id="su" src="${IMG.suri}" alt="Suri"></div>
       </div>
       <div class="char-col" id="gi-col" role="button" tabindex="0" aria-label="గిరి">
-        <div class="dlg dlg-giri"><span class="dlg-txt">${dailyHomeDialogue('giri')}</span><span class="dlg-ic" aria-hidden="true">🔊</span></div>
+        <div class="dlg dlg-giri"><span class="dlg-txt">${fixedHomeIntro('giri')}</span><span class="dlg-ic" aria-hidden="true">🔊</span></div>
         <div class="char-img-wrap"><img id="gi" src="${IMG.giri}" alt="Giri"></div>
       </div>
     </div>
@@ -935,7 +938,7 @@ function home(){
     <a class="card" href="#quest"><small>🏔️ ప్రయాణం &amp; Skill Arena</small><b>${rk.name}</b><span style="font-size:13.5px;color:var(--muted)">60s ORF · Tables · Currency Shop · Stories</span></a>
     <a class="card" href="#rewards"><small>Progress</small><b>${dc}/75 days · 📝 ${tc}/14</b><span style="font-size:13.5px;color:var(--muted)">🌱 ${S.streak} day streak</span></a><a class="card" href="#daily"><small>${APP_LANG==='te'?'నేటి Daily Progress':'Today’s Daily Progress'}</small><b>${dailyPct}%</b><div class="bar"><i style="width:${dailyPct}%"></i></div></a>
   </div>`;
-  const talk=(el,who)=>{if(!el)return;const go=()=>{document.querySelectorAll('.char-col').forEach(c=>c.classList.remove('talking'));el.classList.add('talking');const text=dailyHomeDialogue(who);say(text,APP_LANG==='te'?'te-IN':'en-IN',()=>el.classList.remove('talking'),who)};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}};
+  const talk=(el,who)=>{if(!el)return;const go=()=>{document.querySelectorAll('.char-col').forEach(c=>c.classList.remove('talking'));el.classList.add('talking');const lang=APP_LANG==='te'?'te-IN':'en-IN';say(fixedHomeIntro(who),lang,()=>say(dailyHomeDialogue(who),lang,()=>el.classList.remove('talking'),who),who)};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}};
   talk($('#su-col'),'suri');
   talk($('#gi-col'),'giri');
 }
