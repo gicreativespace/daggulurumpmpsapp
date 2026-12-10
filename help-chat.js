@@ -23,6 +23,7 @@
     '#sg-help-modal h3{margin:3px 0 8px;color:#17633a;font-size:18px;font-weight:900;line-height:1.25}#sg-help-modal .guide-message{margin:0 auto 15px;max-width:340px;color:#25352b;font-size:14px;font-weight:750;line-height:1.55;min-height:43px;text-align:left}#sg-help-modal .guide-line{display:block;padding:8px 10px;margin:7px 0;background:#f3faf5;border:1px solid #d7eade;border-radius:12px}#sg-help-modal .guide-line b{color:#1b6b3a}',
     '#sg-help-modal .guide-actions{display:flex;justify-content:center;gap:8px}#sg-help-modal .guide-actions button{min-height:44px;flex:1;border-radius:15px;padding:8px 10px;font-family:inherit;font-size:14px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:0 3px 8px #163c2517}',
     '#sg-help-modal .listen{border:1.5px solid #c5ddcc;background:#fff;color:#17633a}#sg-help-modal .gotit{border:1.5px solid #17633a;background:linear-gradient(135deg,#279657,#17683c);color:#fff}',
+    '#sg-help-modal .guide-full{display:block;width:100%;margin-top:9px;min-height:42px;border:1px solid #cfe3d4;border-radius:13px;background:#f3faf5;color:#17633a;font:inherit;font-size:13px;font-weight:900;cursor:pointer}',
     '#sg-help-modal button:focus-visible,#sg-help-fab:focus-visible{outline:3px solid #e9b63d;outline-offset:3px}',
     '@keyframes sg-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@media(max-width:420px){#sg-help-fab{right:9px;bottom:84px;min-height:39px;padding:4px 9px 4px 6px;font-size:11px}#sg-help-fab img{width:24px;height:31px}#sg-help-modal .guide-card{padding:14px 13px;border-radius:22px}#sg-help-modal .guide-mascots{height:116px}#sg-help-modal .guide-mascots img{height:108px}#sg-help-modal h3{font-size:17px}#sg-help-modal .guide-message{font-size:13px;margin-bottom:13px}#sg-help-modal .guide-actions button{font-size:13px;min-height:42px}}@media(prefers-reduced-motion:reduce){#sg-help-modal .guide-card{animation:none}#sg-help-fab{transition:none}}'
   ].join('');
@@ -74,10 +75,11 @@
     const x=pageContext();
     fab.innerHTML='<span class="avatars" aria-hidden="true">'+(suri?'<img src="'+safe(suri)+'" alt="">':'')+(giri?'<img src="'+safe(giri)+'" alt="">':'')+'</span>';
     fab.setAttribute('aria-label',L('సూరి, గిరి సహాయం తెరవండి','Open Suri and Giri help'));fab.title=L('సూరి, గిరి సహాయం','Suri & Giri Help');
-    modal.innerHTML='<section class="guide-card" role="dialog" aria-modal="true" aria-labelledby="sg-guide-title" aria-describedby="sg-guide-message"><div class="guide-mascots">'+(suri?'<img src="'+safe(suri)+'" alt="Suri">':'')+(giri?'<img src="'+safe(giri)+'" alt="Giri">':'')+'</div><h3 id="sg-guide-title">'+x.title+'</h3><p class="guide-message" id="sg-guide-message">'+(x.lines?x.lines.map(function(line){return '<span class="guide-line"><b>'+line.who+':</b> '+line.text+'</span>';}).join(''):x.message)+'</p><div class="guide-actions"><button class="listen" type="button" id="sg-guide-listen">'+L('🔊 వినండి','🔊 Listen')+'</button><button class="gotit" type="button" id="sg-guide-close">'+L('సరే ✓','Got it ✓')+'</button></div></section>';
+    modal.innerHTML='<section class="guide-card" role="dialog" aria-modal="true" aria-labelledby="sg-guide-title" aria-describedby="sg-guide-message"><div class="guide-mascots">'+(suri?'<img src="'+safe(suri)+'" alt="Suri">':'')+(giri?'<img src="'+safe(giri)+'" alt="Giri">':'')+'</div><h3 id="sg-guide-title">'+x.title+'</h3><p class="guide-message" id="sg-guide-message">'+(x.lines?x.lines.map(function(line){return '<span class="guide-line"><b>'+line.who+':</b> '+line.text+'</span>';}).join(''):x.message)+'</p><div class="guide-actions"><button class="listen" type="button" id="sg-guide-listen">'+L('🔊 వినండి','🔊 Listen')+'</button><button class="gotit" type="button" id="sg-guide-close">'+L('సరే ✓','Got it ✓')+'</button></div><button class="guide-full" type="button" id="sg-guide-full">'+L('పూర్తి మార్గదర్శకం చూడండి','Open full guide')+'</button></section>';
     currentMessage=x.title+'. '+x.message;
     modal.querySelector('#sg-guide-listen').addEventListener('click',speakMessage);
     modal.querySelector('#sg-guide-close').addEventListener('click',close);
+    modal.querySelector('#sg-guide-full').addEventListener('click',openGuidePage);
   }
   function speakMessage(){
     const x=pageContext(),locale=isTe()?'te-IN':'en-IN';
@@ -87,6 +89,14 @@
     }
     if(typeof window.dmbSpeak==='function')window.dmbSpeak(currentMessage,locale,null,'giri');
     else if(typeof window.say==='function')window.say(currentMessage,locale,null,'giri');
+  }
+  function openGuidePage(){
+    const x=pageContext(),parts=(location.hash.replace(/^#/,'')||'home').split('/').filter(Boolean);
+    const dayMatch=String(location.hash||'').match(/#day\/(\d+)/);
+    const context={page:(parts[0]||'home').toLowerCase(),title:x.title,classNo:getClass(),dayNo:dayMatch?Number(dayMatch[1]):0,route:location.hash||'home',pageText:(document.getElementById('app')?.innerText||'').replace(/\s+/g,' ').trim().slice(0,360),returnTo:location.href};
+    try{sessionStorage.setItem('dmb.sg.guide.context',JSON.stringify(context));}catch(e){}
+    if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();
+    location.href='./suri-giri-guide.html';
   }
   function open(){render();modal.classList.add('open');fab.setAttribute('aria-expanded','true');modal.querySelector('#sg-guide-close').focus();}
   function close(){modal.classList.remove('open');fab.setAttribute('aria-expanded','false');if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();else if('speechSynthesis'in window)window.speechSynthesis.cancel();fab.focus();}
