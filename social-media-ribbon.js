@@ -101,7 +101,7 @@
   function start() {
     var path = location.pathname;
     /* GitHub Pages project sites open at /repository-name/, not only /index.html. */
-    var isHomePage = /(?:^|\\/)(?:index\\.html)?$/.test(path);
+    var isHomePage = path === '/' || path.endsWith('/') || path.endsWith('/index.html');
     var splash = document.getElementById('wel');
     if (isHomePage && splash && !splash.classList.contains('off')) {
       var splashObserver = new MutationObserver(function () {
