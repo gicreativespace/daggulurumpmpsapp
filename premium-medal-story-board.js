@@ -108,11 +108,11 @@ function awardCard(item,n){
  const fieldName=localized(meta,['fieldTe'],['field']);
  return '<button type="button" class="dmb-award-person" data-premium-index="'+item.index+'">'+(meta&&meta.image?'<img src="'+esc(meta.image)+'" alt="" loading="lazy">':'<span class="dmb-award-person-icon">🏅</span>')+'<span class="dmb-award-person-copy"><small>'+esc(T('మహనీయుడు','PERSONALITY'))+' '+n+'</small><strong>'+esc(name)+'</strong>'+(fieldName?'<em>'+esc(fieldName)+'</em>':'')+'<b>'+esc(T('పూర్తి కథ చదవండి','Read full story'))+' →</b></span></button>';
 }
-function renderAward(k,pair){
+async function renderAward(k,pair){
  const m=document.getElementById('dmb-daily-medal-modal'),box=m&&m.querySelector('section');
  if(!box)return;
- const imgs=box.querySelector('.dmb-award-mascots');
- const mascotMarkup=imgs?imgs.outerHTML:'';
+ const imgs=await getMascots();
+ const mascotMarkup='<div class="dmb-award-mascots">'+(imgs.s?'<img src="'+esc(imgs.s)+'" alt="Suri">':'')+(imgs.g?'<img src="'+esc(imgs.g)+'" alt="Giri">':'')+'</div>';
  box.innerHTML='<button type="button" data-close class="dmb-award-close" aria-label="Close">×</button>'+mascotMarkup+'<div class="dmb-award-medal">🏅</div><div class="dmb-award-kicker">'+esc(T('75 రోజుల మహనీయుల ప్రయాణం','75-DAY PERSONALITY JOURNEY'))+'</div><h2>'+esc(T('అభినందనలు!','Congratulations!'))+'</h2><p class="dmb-award-subtitle">'+esc(T('ఈరోజు నీ విజయ పతకం నీదే!','Your medal for today is yours!'))+'</p><div class="dmb-award-day">'+esc(T('రోజు','DAY'))+' '+pair.day+(pair.date?' · '+esc(pair.date):'')+'</div><p class="dmb-award-intro">'+esc(T('ఈరోజు నీకు స్ఫూర్తినిచ్చే ఇద్దరు మహనీయులు','Meet the two personalities assigned to this learning day'))+'</p><div class="dmb-award-people">'+pair.items.map(awardCard).join('')+'</div><button type="button" data-close class="dmb-award-continue">'+esc(T('కొనసాగించు','Continue'))+'</button>';
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{m.style.display='none';});
  box.querySelectorAll('[data-premium-index]').forEach(b=>b.onclick=()=>openStory(Number(b.dataset.premiumIndex),T('ఈరోజు మహనీయుడు','Today’s personality')));
