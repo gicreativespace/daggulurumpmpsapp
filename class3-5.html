@@ -1087,6 +1087,7 @@ function day(n,sub){
       const pts=d.test?5:3; S.stars+=pts;
       if(!S.dayRewards[d.d]){S.dayRewards[d.d]=1;S.coins=(S.coins||0)+10;}
       touch(); save();
+      if(window.dmbShowDailyMedal)window.dmbShowDailyMedal('day-'+d.d,d.test?5:3);
       celebrate('శభాష్! Day '+d.d+' పూర్తి 🎉',0);
       sgDayPraise();
       day(n,sub);
@@ -1111,13 +1112,13 @@ function daily(){
     {p:`📖 ${ts.te_story.t}<br><small>${teq[0]}</small>`, say:teq[0], a:teq[1], o:sh(teq[2]), l:'te-IN', sm:1}
   ];
   let saved=S.dailyProgress[k]||{},q=Math.max(0,Math.min(5,Number(saved.q)||0)),sc=Math.max(0,Number(saved.sc)||0),had=S.daily[k];
-if(had){if(!S.dailyProgress[k]){S.dailyProgress[k]={q:5,sc:Number(had.sc)||0,completed:true};save();}const te=(window.__DMB_LANG||'te')==='te';app.innerHTML='<div class="card" style="text-align:center"><div class="big">🏅</div><h3>'+(te?'ఈరోజు టాస్క్ పూర్తయింది!':"Today's Task Completed!")+'</h3><p>'+(te?'రేపు మళ్లీ వచ్చి పాల్గొనండి.':'Come back tomorrow and join again.')+'</p><div class="bar"><i style="width:100%"></i></div><b>100%</b><p id="daily-medal-status">'+(S.dailyMedals[k]?(te?'ఈరోజు విజయ పతకం పొందారు!':'Today’s medal earned!'):'')+'</p><button class="btn" id="daily-retry">'+(te?'ఈరోజు మళ్లీ ప్రయత్నించండి':'Try Again Today')+'</button></div>';const retry=document.getElementById('daily-retry');if(retry)retry.onclick=()=>{q=0;sc=0;ask();};if(!S.dailyMedals[k]&&window.dmbShowDailyMedal)window.dmbShowDailyMedal(k,Number(had.sc)||0);return;}
+if(had){if(!S.dailyProgress[k]){S.dailyProgress[k]={q:5,sc:Number(had.sc)||0,completed:true};save();}const te=(window.__DMB_LANG||'te')==='te';app.innerHTML='<div class="card" style="text-align:center"><div class="big">🏅</div><h3>'+(te?'ఈరోజు టాస్క్ పూర్తయింది!':"Today's Task Completed!")+'</h3><p>'+(te?'రేపు మళ్లీ వచ్చి పాల్గొనండి.':'Come back tomorrow and join again.')+'</p><div class="bar"><i style="width:100%"></i></div><b>100%</b><p id="daily-medal-status">'+(S.dailyMedals[k]?(te?'ఈరోజు విజయ పతకం పొందారు!':'Today’s medal earned!'):'')+'</p><button class="btn" id="daily-retry">'+(te?'ఈరోజు మళ్లీ ప్రయత్నించండి':'Try Again Today')+'</button></div>';const retry=document.getElementById('daily-retry');if(retry)retry.onclick=()=>{q=0;sc=0;ask();};/* Daily exercise does not award the calendar medal. */return;}
   function ask(){
     if(q>=5){
       const fresh=!S.daily[k];if(fresh){S.daily[k]={sc,completedAt:Date.now()};S.dailyProgress[k]={q:5,sc,completed:true,completedAt:Date.now()};S.stars+=sc;touch();save();}
       const p=sgRandomPraise(),inspiration=window.dmbPickInspiration?window.dmbPickInspiration():null,wish=inspiration?((window.__DMB_LANG||'te')==='te'?inspiration.wish.te:inspiration.wish.en):'',imgs=[document.getElementById('su'),document.getElementById('gi')],shot=imgs[p.who==='giri'?1:0]?.src||'';
  app.innerHTML=`<div class="card" style="text-align:center"><div class="big">🏆</div><img src="${shot}" alt="${p.who}" style="width:138px;height:auto;margin:auto;display:block;filter:drop-shadow(0 6px 10px rgba(27,107,58,.15))"><div class="bar"><i style="width:100%"></i></div><b>100%</b><div class="q">Score ${sc}/5 ${sc>=4?'🎉':'👍'}</div><b>${p.line}</b><p>${fresh?'+'+sc+' ⭐ added':'Practice round, stars already earned today'}</p>${inspiration?`<div class="inspiration-note"><b>${inspiration.person.name}</b><p>${wish}</p></div>`:''}<button class="btn" onclick="location.hash='#day/'+DAYS[today()].d">${(window.__DMB_LANG||'te')==='te'?'తర్వాతి అభ్యాసానికి వెళ్దాం':'Continue learning'} ➡</button></div>`;
- say(p.line,(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN',null,p.who);if(fresh&&window.dmbShowDailyMedal)window.dmbShowDailyMedal(k,sc);
+ say(p.line,(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN',null,p.who);/* Daily exercise does not award the calendar medal. */
  window._dailyAdvanceTimer=setTimeout(()=>{if(location.hash==='#daily')location.hash='#day/'+DAYS[today()].d},6500);return
     }
     const pct=had?100:Math.round(q/5*100),z=qs[q];
@@ -1225,6 +1226,7 @@ function syncJourneyProgress(dayNo){
   }
   if(p.total>0&&p.done>=p.total&&!S.days[dayNo]){
     S.days[dayNo]=1;
+    if(window.dmbShowDailyMedal)window.dmbShowDailyMedal('day-'+dayNo,p.stars);
     S.dayRewards[dayNo]=1;
     S.stars+=journeyExams.has(dayNo)?5:3;
     if(journeyExams.has(dayNo))S.tests[dayNo]=1;
