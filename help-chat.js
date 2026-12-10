@@ -5,6 +5,7 @@ const lang=()=>String(window.__DMB_LANG||localStorage.getItem('dmb.language')||'
 const T=(te,en)=>lang()==='te'?te:en, esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cls=()=>{let n=Number(window.SELECTED_CLASS||localStorage.getItem('dmb.selectedClass')||new URLSearchParams(location.search).get('class')||1);return n>=1&&n<=5?n:1};
 const profile=()=>/my-profile\.html?$/i.test(location.pathname);
+const isTaskView=()=>{if(profile())return false;const route=String(location.hash||'').replace(/^#/,'').split('/')[0].toLowerCase();return route==='day'||route==='moralstory';};
 const pages={
 home:['మన బడికి స్వాగతం!','Welcome to our school!','హాయ్ మిత్రమా! మన బడిలో అభ్యాసాలు, కథలు, ఆటలు, పతకాల ప్రయాణం ఉన్నాయి.','Hello friend! Our school has lessons, stories, games and achievements.','నీ తరగతిని ఎంచుకుని నీకు నచ్చిన అభ్యాసంతో ప్రారంభించు.','Choose your class and begin with an activity you like.'],
 days:['75 రోజుల అభ్యాస ప్రయాణం','75-day learning journey','ప్రతి రోజూ కొత్త అభ్యాసాలు, ఆటలు, సవాళ్లు నీ కోసం సిద్ధంగా ఉన్నాయి.','Each day brings new activities, games and challenges.','ఒక రోజును ఎంచుకుని అందులోని పనులను ఒక్కొక్కటిగా పూర్తి చేయి.','Choose a day and complete its activities one by one.'],
@@ -68,8 +69,12 @@ fab.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-
 function end(e){if(drag&&(!e||drag.id===e.pointerId)){if(moved){const r=fab.getBoundingClientRect();place(r.left,r.top)}drag=null}}
 fab.onpointerup=end;fab.onpointercancel=end;fab.onclick=e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false;return}open()};
 modal.onclick=e=>{if(e.target===modal)close()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
-window.addEventListener('hashchange',()=>{if(modal.classList.contains('open'))render()});window.addEventListener('storage',e=>{if(e.key==='dmb.language'&&modal.classList.contains('open'))render()});
+function syncVisibility(){const hidden=isTaskView();if(hidden&&modal.classList.contains('open'))close();fab.hidden=hidden;modal.hidden=hidden;fab.style.display=hidden?'none':'';modal.style.display=hidden?'none':'';if(!hidden)render();}
+window.addEventListener('hashchange',syncVisibility);window.addEventListener('storage',e=>{if(e.key==='dmb.language'&&modal.classList.contains('open'))render()});
 document.addEventListener('click',e=>{if(profile()&&e.target.closest('[data-profile-tab]')&&modal.classList.contains('open'))render()});
 window.addEventListener('resize',()=>{if(fab.style.left){const r=fab.getBoundingClientRect();place(r.left,r.top)}});
 document.body.append(fab,modal);
+/* Render mascot images immediately; do not wait for the first help/audio click. */
+const mascotImages=imgs();[mascotImages.s,mascotImages.g].filter(Boolean).forEach(src=>{const preload=new Image();preload.decoding='async';preload.src=src;});
+syncVisibility();
 })();
