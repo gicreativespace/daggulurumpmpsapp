@@ -1,0 +1,92 @@
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), safe=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const te=()=>((localStorage.getItem('dmb.language')||'te')==='te');
+const T=(a,b)=>te()?a:b;
+let ctx={};try{ctx=JSON.parse(sessionStorage.getItem('dmb.sg.guide.context')||'{}')||{};}catch(e){}
+const cls=Math.min(5,Math.max(1,Number(ctx.classNo)||1));
+const day=Math.max(0,Math.min(75,Number(ctx.dayNo)||0));
+const route=String(ctx.route||'home');
+const page=String(ctx.page||route.split('/')[0]||'home').toLowerCase();
+const images=window.DMB_SG_GUIDE_IMAGES||{};
+const journey=(window.DMB_JOURNEY_INFO&&window.DMB_JOURNEY_INFO.info)||[];
+function read(key){try{return JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){return{};}}
+function completion(){
+ if(!day)return{calendar:false,moral:false};
+ const group=cls>=3?'gi35.v1.class':'gi.v1.class';
+ const state=read(group+cls),medal=((state.dailyMedals||{})['day-'+day]||{});
+ const calendar=!!((state.days||{})[day]||medal.calendarEarnedAt||(medal.earned===true&&!medal.moralEarnedAt));
+ const moralState=read('dmb_moral_story_progress_v1');
+ const moralDay=((((moralState.classes||{})[String(cls)]||{}).days)||{})[String(day)]||{};
+ return{calendar,moral:!!(moralDay.completed||medal.moralEarnedAt)};
+}
+function medalTotal(){
+ const group=cls>=3?'gi35.v1.class':'gi.v1.class',state=read(group+cls),days=state.dailyMedals||{};
+ return Object.values(days).reduce((n,m)=>n+(m.calendarEarnedAt?1:0)+(m.moralEarnedAt?1:0),0);
+}
+const names={
+ home:['హోమ్','Welcome'],days:['75 రోజుల క్యాలెండర్','75-day calendar'],day:['ఈ రోజు అభ్యాసం','Today’s activity'],daily:['రోజువారీ అభ్యాసం','Daily activity'],moralstory:['నీతి కథ','Moral story'],rewards:['ప్రోత్సాహం & పతకాలు','Rewards & medals'],gifts:['ప్రేరణ కథలు','Inspiration stories'],garden:['అభ్యాస వనం','Learning garden'],tgarden:['తెలుగు తోట','Telugu garden'],letters:['ఆంగ్ల అక్షరాలు','English letters'],smallletters:['చిన్న ఆంగ్ల అక్షరాలు','Small English letters'],numbers:['సంఖ్యలు','Numbers'],letter:['అక్షరాల అభ్యాసం','Letter practice'],small:['చిన్న అక్షరాల అభ్యాసం','Small-letter practice'],number:['సంఖ్యల అభ్యాసం','Number practice'],quest:['నైపుణ్యాల ఆటస్థలం','Skill arena'],profile:['నా ప్రొఫైల్','My profile'],certificates:['సర్టిఫికెట్లు','Certificates'],progress:['నా పురోగతి','My progress']};
+const label=(names[page]||[ctx.title||'అభ్యాస పేజీ',ctx.title||'Learning page'])[te()?0:1];
+const dayInfo=journey.find(x=>Number(x[0])===day);
+const pageDetail=String(ctx.pageText||'').replace(/\s+/g,' ').trim().slice(0,330);
+function messages(){
+ const c=completion();
+ const map={
+ home:['నమస్కారం మిత్రమా! నీ తరగతికి సంబంధించిన అభ్యాసాలను ఎంచుకొని ఈ రోజు ప్రయాణాన్ని ప్రారంభించు.','హాయ్ మిత్రమా! ఏ పని ఎంచుకున్నా నేను నీతోనే ఉంటాను. ఆనందంగా నేర్చుకుందాం!'],
+ days:['ఇది నీ 75 రోజుల అభ్యాస ప్రయాణం. కావాల్సిన రోజును ఎంచుకొని ఆ రోజు పనులను పరిశీలించు.','ప్రతి రోజు ఒక కొత్త అవకాశం. నీకు అనుకూలమైన రోజుతో ముందుకు సాగు!'],
+ day:['ఈ రోజు అభ్యాసంలో ఉన్న పనులను ఒక్కొక్కటిగా తెరిచి సూచనలను చదువు. ప్రశ్నను అర్థం చేసుకొని సమాధానం ఎంచుకో.','అన్నీ ఒకేసారి చేయాల్సిన అవసరం లేదు. ఒక్కో పనిని శ్రద్ధగా చేద్దాం!'],
+ moralstory:['కథను పూర్తిగా చదివి పాత్రలు, సంఘటనలు, కథలోని మంచి సందేశాన్ని గమనించు. తర్వాత ఐదు ప్రశ్నలకు సమాధానాలు ఇవ్వు.','కథలోని చిన్న విషయాలూ ముఖ్యమే! చదివి ఆలోచించు. నీకు సాధ్యమే!'],
+ rewards:['ఇక్కడ నీకు లభించిన పతకాలను చూడవచ్చు. సాధించిన పతకాలు మాత్రమే విజయాలుగా చూపబడతాయి.','ప్రతి పతకం నీ ప్రయత్నానికి గుర్తు. నీ ప్రయాణాన్ని గర్వంగా చూసుకో!'],
+ gifts:['ఒక ఆదర్శ వ్యక్తిని ఎంచుకొని వారి జీవితం, సేవలు, సాధించిన విజయాల గురించి చదువు.','వారి జీవితంలో నీకు నచ్చిన మంచి లక్షణాన్ని గుర్తించు. మనమూ నేర్చుకుందాం!'],
+ garden:['ఈ పేజీలోని అక్షరాలు, సంఖ్యలు లేదా అభ్యాస అంశాన్ని ఎంచుకో. వినే గుర్తు ఉంటే దాన్ని నొక్కి విని సాధన చేయి.','చూడు, విను, మళ్లీ ప్రయత్నించు. సాధనతో నీకు మరింత సులభమవుతుంది!'],
+ tgarden:['తెలుగు అక్షరాన్ని ఎంచుకొని దాని రూపం, శబ్దాన్ని గమనించు. ఆ తర్వాత సాధన చేయి.','అక్షరాలను ఒక్కొక్కటిగా నేర్చుకుందాం. నీ ప్రయత్నం బాగుంది!'],
+ letters:['పెద్ద ఆంగ్ల అక్షరాన్ని ఎంచుకొని దాని ఆకారం, పలుకుబడిని గమనించు.','ఒక్కో అక్షరాన్ని గుర్తుపెట్టుకుంటూ ముందుకు సాగు!'],
+ smallletters:['చిన్న ఆంగ్ల అక్షరాన్ని గమనించి దాని పెద్ద అక్షరంతో పోల్చి చూడు.','చక్కగా గమనిస్తున్నావు! నెమ్మదిగా సాధన చేయి.'],
+ numbers:['సంఖ్యను ఎంచుకొని దాని పేరు, విలువను గుర్తించు. అవసరమైతే లెక్కిస్తూ సాధన చేయి.','సంఖ్యలతో ఆడుతూ నేర్చుకోవడం సరదా కదా!'],
+ letter:['చుక్కల గీతను అనుసరించి అక్షరాన్ని జాగ్రత్తగా రాయడానికి ప్రయత్నించు.','పెన్సిల్‌ను నెమ్మదిగా కదుపు. ప్రతి ప్రయత్నం మెరుగవుతుంది!'],
+ small:['చూపిన గీతను అనుసరించి చిన్న అక్షరాన్ని రాయడానికి ప్రయత్నించు.','చిన్న అక్షరాలూ నీకు సులభమవుతాయి. సాధన కొనసాగించు!'],
+ number:['సంఖ్య ఆకారాన్ని గమనించి గీతలను అనుసరించి రాయడానికి ప్రయత్నించు.','చాలా బాగుంది! ఒక్కో సంఖ్యను శ్రద్ధగా సాధన చేయి.'],
+ quest:['ఒక ఆటను ఎంచుకొని దాని నియమాలను చదువు. ఆ తర్వాత ఆటలోని సూచనలను అనుసరించు.','ఆడుతూ నేర్చుకోవడం ఆనందంగా ఉంటుంది. కొత్త ఆటను ప్రయత్నించు!'],
+ profile:['నీ పేరు, తరగతి, ఆసక్తులు, లక్ష్యాలను పరిశీలించి అవసరమైతే సరిచేసి భద్రపరచు.','నీ కలలను రాసుకో మిత్రమా! వాటిని సాధించడానికి ప్రతిరోజూ చిన్న ప్రయత్నం చేయి!'],
+ certificates:['క్యాలెండర్‌లో పూర్తి చేసిన రోజును ఎంచుకొని, ఆ రోజు సాధించిన పతకాల వివరాలను పరిశీలించి సర్టిఫికెట్ రూపొందించు.','నిజంగా సాధించిన పతకాలకే సర్టిఫికెట్‌లో చోటు ఉంటుంది. నీ కృషికి అభినందనలు!']
+ };
+ const en={
+ home:['Welcome! Choose your class activities and begin today’s learning journey.','Hello! I am here with you. Let us enjoy learning together!'],
+ days:['This is your 75-day learning journey. Choose a day and review its activities.','Every day brings a new opportunity. Keep moving at your own pace!'],
+ day:['Open each activity and read its instructions. Understand the question before choosing an answer.','You do not need to finish everything at once. Let us take one step at a time!'],
+ moralstory:['Read the whole story and notice its characters, events and message. Then answer the five questions.','Look for the little details too. Read, think and give it a try!'],
+ rewards:['Your earned medals are shown here. Only recorded achievements count as earned medals.','Every medal is a reminder of your effort. Be proud of your progress!'],
+ gifts:['Choose an inspiring person and learn about their life, service and achievements.','Notice one good quality you can learn from. Let us grow together!'],
+ garden:['Choose a letter, number or activity on this page. Use its listen control if you want to hear it.','Look, listen and practise. It gets easier with practice!'],
+ quest:['Choose a game, read its instructions and follow the prompts inside it.','Learning through play is fun. Try a new challenge!'],
+ profile:['Review your name, class, interests and goals. Update details if needed and save them.','Write down your dreams and take a small step towards them every day!'],
+ certificates:['Choose a completed day in the calendar, review its earned medals and create your certificate.','Only achievements actually recorded for that day will appear on the certificate.']
+ };
+ const pair=te()?map[page]||map.day:en[page]||en.day;
+ let suri=pair[0],giri=pair[1];
+ if(page==='day'&&dayInfo){
+  suri+=' ఈ రోజు పాఠం: '+String(dayInfo[3]||'')+'. అందుబాటులో ఉన్న పనులను ఒక్కొక్కటిగా పూర్తి చేయి.';
+ }
+ if(page==='rewards')giri+=' ఇప్పటివరకు నమోదైన పతకాలు: '+medalTotal()+'.';
+ if(page==='certificates'&&day){
+  const status=completion();
+  suri+=' రోజు '+day+' స్థితి: '+(status.calendar?'క్యాలెండర్ పతకం సాధించావు. ':'క్యాలెండర్ పతకం ఇంకా నమోదు కాలేదు. ')+(status.moral?'నీతి కథ పతకం సాధించావు.':'నీతి కథ పతకం ఇంకా నమోదు కాలేదు.');
+ }
+ return[suri,giri];
+}
+function render(){
+ const [suriText,giriText]=messages(),c=completion();
+ const stateText=day?(c.calendar&&c.moral?'ఈ రోజుకు రెండు పతకాలూ నమోదు అయ్యాయి.':c.calendar?'క్యాలెండర్ పతకం నమోదు అయింది.':c.moral?'నీతి కథ పతకం నమోదు అయింది.':'ఈ రోజుకు పతకాలు ఇంకా నమోదు కాలేదు.'):'ప్రస్తుత పేజీ ఆధారంగా సూచనలు చూపిస్తున్నాం.';
+ const detail=dayInfo?('రోజు '+day+' · '+dayInfo[3]+' · '+dayInfo[4]):(day?'రోజు '+day:'');
+ $('guideApp').innerHTML='<section class="hero"><div class="mascots">'+(images.suri?'<img src="'+safe(images.suri)+'" alt="సూరి">':'')+(images.giri?'<img src="'+safe(images.giri)+'" alt="గిరి">':'')+'</div><h1>సూరి – గిరి మార్గదర్శకులు</h1><p class="sub">నీ అభ్యాస ప్రయాణానికి స్నేహపూర్వక మార్గదర్శకులు</p></section><section class="context"><small>ప్రస్తుతం తెరిచిన పేజీ</small><strong>'+safe(label)+'</strong><p>'+safe(detail||stateText)+'</p>'+(pageDetail?'<p>'+safe(pageDetail)+'</p>':'')+'</section><section class="dialogues"><article class="dialogue suri"><div class="dhead"><b>సూరి · ఎలా చేయాలో వివరిస్తాడు</b><button class="listen" type="button" data-speak="suri" aria-label="సూరి సూచన వినండి">🔊</button></div><p>'+safe(suriText)+'</p></article><article class="dialogue giri"><div class="dhead"><b>గిరి · నిన్ను ప్రోత్సహిస్తాడు</b><button class="listen" type="button" data-speak="giri" aria-label="గిరి మాట వినండి">🔊</button></div><p>'+safe(giriText)+'</p></article></section><button class="more" id="moreBtn" type="button" aria-expanded="false">మరిన్ని సూచనలు చూడండి⌄</button><section class="extra" id="extraBox" hidden><h2>ఈ పేజీలో గుర్తుంచుకోవాల్సినవి</h2><ul><li>పేజీలో కనిపించే సూచనలను చదివి ఒక్కో పనిని పూర్తి చేయి.</li><li>సమాధానం తప్పైతే బాధపడకుండా ప్రశ్నను మళ్లీ పరిశీలించి ప్రయత్నించు.</li><li>పని పూర్తయినప్పుడు యాప్‌లో నమోదైన స్థితినే పురోగతిగా పరిగణిస్తాం.</li><li>పతకం లేదా సర్టిఫికెట్ సాధించినట్లు ఊహించి చూపించము.</li></ul></section><p class="note">వాయిస్ వినడానికి సూరి లేదా గిరి పక్కన ఉన్న స్పీకర్ గుర్తును నొక్కండి. స్వయంచాలకంగా వాయిస్ ప్రారంభం కాదు.</p>';
+ $('guideApp').querySelectorAll('[data-speak]').forEach(btn=>btn.addEventListener('click',()=>speak(btn.dataset.speak,btn.dataset.speak==='suri'?suriText:giriText)));
+ $('moreBtn').addEventListener('click',()=>{const box=$('extraBox');box.hidden=!box.hidden;$('moreBtn').setAttribute('aria-expanded',String(!box.hidden));$('moreBtn').textContent=box.hidden?'మరిన్ని సూచనలు చూడండి⌄':'సూచనలు మూసివేయి⌃';});
+}
+function speak(who,text){
+ const locale=te()?'te-IN':'en-IN';
+ if(typeof window.dmbSpeak==='function')window.dmbSpeak(text,locale,null,who);
+ else if(typeof window.say==='function')window.say(text,locale,null,who);
+}
+$('backBtn').addEventListener('click',()=>{if(ctx.returnTo){location.href=ctx.returnTo;return;}if(history.length>1)history.back();else location.href='./index.html';});
+render();
+})();
