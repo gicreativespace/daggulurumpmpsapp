@@ -537,6 +537,17 @@ function sgRandomPraise(lang){
  const lines=te?teLines:enLines;return {who,line:lines[Math.floor(Math.random()*lines.length)]};
 }
 
+/* Class 3-5 answer praise follows the same Suri-Giri rotating speech flow as Classes 1-2. */
+function sgAnswerPraise(next){
+ const p=sgRandomPraise();
+ const lang=(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN';
+ window.__DMB_CELEBRATION_BYPASS=true;
+ say(p.line,lang,()=>{
+  window.__DMB_CELEBRATION_BYPASS=false;
+  if(typeof next==='function')next();
+ },p.who);
+}
+
 function sgDayPraise(){
  const p=sgRandomPraise();
  const lang=(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN';
@@ -649,7 +660,7 @@ function mcq(title,qsFn,o={}){
           gb.querySelectorAll('.opt').forEach(x=>x.disabled=true);
           const ok=q.ok||String(q.a);
           const who=Math.random()<0.5?'suri':'giri';
-          if(window.dmbQuestionCelebration)window.dmbQuestionCelebration(()=>{i++;show()});else say(ok+good(ok),q.lang,()=>{i++;show()},who);
+          sgAnswerPraise(()=>{i++;show()});
         }else{
           b.classList.add('no'); if(window.dmbSayMascot)window.dmbSayMascot('retry');else say(q.no||'Try again','en-IN');
           setTimeout(()=>b.classList.remove('no'),500);
@@ -1311,27 +1322,6 @@ header h1{font-size:19px!important;line-height:1.18!important}header small{font-
 </style>
 <script src="./suri-giri-dialogues.js"></script>
 <script src="./voice-engine.js"></script>
-<script>
-/* Class 3-5 only: keep visible Telugu praise unchanged, use clearer spoken alternatives. */
-(function(){
-  const sharedSpeak=window.dmbSpeak;
-  if(typeof sharedSpeak!=='function'||window.__DMB35PraisePronunciationFix)return;
-  window.__DMB35PraisePronunciationFix=true;
-  const fixes=[
-    [/శభాష్/gu,'చాలా బాగా చేశావు'],
-    [/అద్భుతం/gu,'చాలా గొప్పగా ఉంది'],
-    [/భలే/gu,'చాలా బాగా'],
-    [/సూపర్/gu,'చాలా బాగుంది']
-  ];
-  window.dmbSpeak=function(value,requested,callback,character){
-    let spoken=String(value==null?'':value);
-    if(spoken.length<=220&&/(శభాష్|అద్భుతం|భలే|సూపర్)/u.test(spoken)){
-      for(const [pattern,replacement] of fixes)spoken=spoken.replace(pattern,replacement);
-    }
-    return sharedSpeak.call(window,spoken,requested,callback,character);
-  };
-})();
-</script>
 <script src="./suri-giri-guide-assets.js?v=20261210-1"></script>
 <script src="./help-chat.js"></script>
 <script src="./phase2-task-progress.js"></script>
