@@ -100,7 +100,7 @@
   window.dmbCancelSpeech=function(){sequence++;try{synth&&synth.cancel();}catch(e){}};
 
   let lastQuestionText='';
-  let lastPraiseIndex=-1,lastPraiseWho='';
+  let lastPraiseIndex=-1;
   function questionLocale(){return (window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN';}
   window.dmbReadQuestion=function(prompt,options,big,root,spokenExtra){
     const strip=x=>String(x==null?'':x).replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim();
@@ -126,14 +126,13 @@
   };
   window.dmbQuestionCelebration=function(next){
     const lang=(window.__DMB_LANG||'te')==='te'?'te':'en';
-    let who=Math.random()<0.5?'suri':'giri';
-    if(who===lastPraiseWho)who=who==='suri'?'giri':'suri';
+    const who=Math.random()<0.5?'suri':'giri';
     const teLines=['చాలా బాగా చెప్పావు!','అద్భుతం! నీ సమాధానం సరైనది!','భలే గుర్తుపెట్టుకున్నావు!','నీ ఆలోచన చాలా బాగుంది!','శభాష్! ఇలాగే నేర్చుకో!','వావ్! మరో మంచి సమాధానం!','చక్కగా ఆలోచించి చెప్పావు!','నీ ప్రయత్నం అద్భుతం!','యురేకా! సరైన సమాధానం!','సూపర్! ముందుకు సాగిపో!'];
     const enLines=['Very well done!','Excellent! Your answer is correct!','You remembered it well!','Your thinking is wonderful!','Well done! Keep learning!','Wow! Another great answer!','You thought carefully and answered!','Your effort is excellent!','Eureka! That is correct!','Super! Keep moving forward!'];
     const lines=lang==='te'?teLines:enLines;
     let index=Math.floor(Math.random()*lines.length);
     if(index===lastPraiseIndex)index=(index+1+Math.floor(Math.random()*(lines.length-1)))%lines.length;
-    lastPraiseIndex=index;lastPraiseWho=who;
+    lastPraiseIndex=index;
     const line=lines[index],source=document.getElementById(who==='suri'?'su':'gi'),wrap=document.createElement('div');
     wrap.id='dmb-question-celebration';
     wrap.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2500;width:min(320px,calc(100% - 28px));pointer-events:none;animation:dmb-praise-in .2s ease-out both';
