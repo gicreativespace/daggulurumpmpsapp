@@ -1243,7 +1243,7 @@ function days(){
   const monthNames={'12-2026':'డిసెంబర్ 2026','01-2027':'జనవరి 2027','02-2027':'ఫిబ్రవరి 2027','03-2027':'మార్చి 2027'};
   let currentMonth='',html='';
   journeyInfo.forEach(function(row){
-    const n=Number(row[0]),exam=journeyExams.has(n),p=journeyProgress(n);
+    const n=Number(row[0]),exam=journeyExams.has(n);
     const dateParts=String(row[1]||'').split('-');
     const monthKey=dateParts.length===3?dateParts[1]+'-'+dateParts[2]:'';
     if(monthKey!==currentMonth){
@@ -1251,8 +1251,8 @@ function days(){
       currentMonth=monthKey;
       html+='<h3 class="wk">📅 '+(monthNames[monthKey]||monthKey)+'</h3><div class="dg">';
     }
-    html+='<a href="#day/'+n+'" class="'+(S.days[n]?'ok ':'')+(exam?'test':'')+'"><span>'+(exam?'📝':'🧭')+'</span>Day '+n+
-      '<small>'+row[1]+'</small><small>'+row[3]+'</small><small>'+row[4]+'</small><small>'+p.done+'/'+p.total+' ఆటలు</small></a>';
+    html+='<a href="#day/'+n+'" class="'+(S.days[n]?'ok ':'')+(exam?'test':'')+'"><span>'+(exam?'📝':'📚')+'</span>Day '+n+
+      '<small>'+row[1]+'</small></a>';
   });
   if(currentMonth)html+='</div>';
   app.innerHTML='<div class="top"><b>75 రోజుల కార్యాచరణ (3–5)</b></div>'+html;
