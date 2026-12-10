@@ -933,7 +933,7 @@ function home(){
     ?(APP_LANG==='te'?'నమస్తే పిల్లలు, నా పేరు గిరి.':'Hello children, my name is Giri.')
     :(APP_LANG==='te'?'స్వాగతం పిల్లలు, నా పేరు సూరి.':'Welcome children, my name is Suri.');
 
-  const t=DAYS[today()], dc=Object.keys(S.days).length, tc=Object.keys(S.tests).length, rk=getRank();const dp=S.dailyProgress[dk()]||{},dailyPct=S.daily[dk()]?100:Math.round((dp.q||0)/5*100);
+  const j=journeyInfo[today()], t=j?{d:j[0],date:j[1],wd:j[2],em:journeyExams.has(j[0])?'📝':'🧭',en:{note:j[3]},ma:{note:j[4]},te:{note:j[4]},test:journeyExams.has(j[0])?1:0}:DAYS[today()], dc=Object.keys(S.days).length, tc=Object.keys(S.tests).length, rk=getRank();const dp=S.dailyProgress[dk()]||{},dailyPct=S.daily[dk()]?100:Math.round((dp.q||0)/5*100);
   app.innerHTML=`
   <div class="card school">
     <div class="sch-wrap">
