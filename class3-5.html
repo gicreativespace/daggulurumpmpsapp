@@ -1132,8 +1132,7 @@ function rewards(){
   <div class="card"><small>75 Days Completed</small><b>${dc}/75</b><div class="bar"><i style="width:${dc/75*100}%"></i></div></div>
   <div class="card"><small>Practice Tests (📝)</small><b>${tc}/14</b><div class="bar"><i style="width:${tc/14*100}%"></i></div></div>
  </div></section>
- <section class="dmb-rewards-progress-panel"><h3>🏅 నా నైపుణ్య బ్యాడ్జీలు</h3><div class="card"><div class="badge-grid">${badges.map(b=>`<div class="bdg ${b[3]?'on':''}"><span>${b[0]}</span><b>${b[1]}</b><small>${b[2]}</small></div>`).join('')}</div></div></section>
- ${inspirationPanel?inspirationPanel():''}`;
+ <section class="dmb-rewards-progress-panel"><h3>🏅 నా నైపుణ్య బ్యాడ్జీలు</h3><div class="card"><div class="badge-grid">${badges.map(b=>`<div class="bdg ${b[3]?'on':''}"><span>${b[0]}</span><b>${b[1]}</b><small>${b[2]}</small></div>`).join('')}</div></div></section>`;
 }
 
 /* ---- ROUTER & BOOT ---- *//* ---- ROUTER & BOOT ---- */
