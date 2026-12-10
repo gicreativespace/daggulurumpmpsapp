@@ -19,11 +19,10 @@
     '#sg-help-fab:focus-visible{outline:3px solid #e9b63d;outline-offset:3px}',
     '#sg-help-modal{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:14px;background:#10291d78;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}#sg-help-modal.open{display:flex}',
     '#sg-help-modal .guide-card{width:min(100%,400px);border:2px solid #29945a;border-radius:25px;background:#fff;padding:17px 17px 16px;box-shadow:0 18px 48px #06190f45;text-align:center;animation:sg-pop .2s ease-out}',
-    '#sg-help-modal .guide-mascots{height:125px;display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:0 auto 3px}#sg-help-modal .guide-mascots img{height:116px;max-width:43%;object-fit:contain;filter:drop-shadow(0 4px 5px #173e2820)}',
+    '#sg-help-modal .guide-mascots{height:96px;display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:0 auto 3px}#sg-help-modal .guide-mascots img{height:90px;max-width:43%;object-fit:contain;filter:drop-shadow(0 4px 5px #173e2820)}',
     '#sg-help-modal h3{margin:3px 0 8px;color:#17633a;font-size:18px;font-weight:900;line-height:1.25}#sg-help-modal .guide-message{margin:0 auto 15px;max-width:340px;color:#25352b;font-size:14px;font-weight:750;line-height:1.55;min-height:43px;text-align:left}#sg-help-modal .guide-line{display:block;padding:8px 10px;margin:7px 0;background:#f3faf5;border:1px solid #d7eade;border-radius:12px}#sg-help-modal .guide-line b{color:#1b6b3a}',
     '#sg-help-modal .guide-actions{display:flex;justify-content:center;gap:8px}#sg-help-modal .guide-actions button{min-height:44px;flex:1;border-radius:15px;padding:8px 10px;font-family:inherit;font-size:14px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:0 3px 8px #163c2517}',
     '#sg-help-modal .listen{border:1.5px solid #c5ddcc;background:#fff;color:#17633a}#sg-help-modal .gotit{border:1.5px solid #17633a;background:linear-gradient(135deg,#279657,#17683c);color:#fff}',
-    '#sg-help-modal .guide-full{display:block;width:100%;margin-top:9px;min-height:42px;border:1px solid #cfe3d4;border-radius:13px;background:#f3faf5;color:#17633a;font:inherit;font-size:13px;font-weight:900;cursor:pointer}',
     '#sg-help-modal button:focus-visible,#sg-help-fab:focus-visible{outline:3px solid #e9b63d;outline-offset:3px}',
     '@keyframes sg-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@media(max-width:420px){#sg-help-fab{right:9px;bottom:84px;min-height:39px;padding:4px 9px 4px 6px;font-size:11px}#sg-help-fab img{width:24px;height:31px}#sg-help-modal .guide-card{padding:14px 13px;border-radius:22px}#sg-help-modal .guide-mascots{height:116px}#sg-help-modal .guide-mascots img{height:108px}#sg-help-modal h3{font-size:17px}#sg-help-modal .guide-message{font-size:13px;margin-bottom:13px}#sg-help-modal .guide-actions button{font-size:13px;min-height:42px}}@media(prefers-reduced-motion:reduce){#sg-help-modal .guide-card{animation:none}#sg-help-fab{transition:none}}'
   ].join('');
@@ -68,7 +67,7 @@
     if(c>=3&&['garden','tgarden','letters','smallletters','numbers','letter','small','number'].includes(page)){
       msg=L('3–5 తరగతుల విద్యార్థుల కోసం ఈ పేజీలోని అభ్యాసాలను పూర్తి చేయండి. పాఠంలోని ప్రశ్నలు, ఆటలు, సవాళ్లను ప్రయత్నించండి.','For Classes 3–5, complete the learning activities on this page. Try the lesson questions, games and challenges.');
     }
-    if(c)msg+=L(' నువ్వు '+c+'వ తరగతిలో చదువుతున్నావు. శుభాకాంక్షలు!',' You are studying in Class '+c+'. All the best!');
+    
     return{title:found.title,message:msg,lines:lines};
   }
   function render(){
@@ -80,7 +79,6 @@
     modal.querySelector('#sg-guide-suri').addEventListener('click',()=>speakCharacter('suri'));
     modal.querySelector('#sg-guide-giri').addEventListener('click',()=>speakCharacter('giri'));
     modal.querySelector('#sg-guide-close').addEventListener('click',close);
-    modal.querySelector('#sg-guide-full').addEventListener('click',openGuidePage);
   }
   function speakCharacter(who){
     const x=pageContext(),locale=isTe()?'te-IN':'en-IN';
@@ -88,14 +86,6 @@
     const message=line?line.text:(who==='suri'?x.message:L('చాలా బాగుంది మిత్రమా! ధైర్యంగా ముందుకు సాగు. నువ్వు తప్పకుండా నేర్చుకోగలవు!','Well done, friend! Keep going. You can do it!'));
     if(typeof window.dmbSpeak==='function')window.dmbSpeak(message,locale,null,who);
     else if(typeof window.say==='function')window.say(message,locale,null,who);
-  }
-  function openGuidePage(){
-    const x=pageContext(),parts=(location.hash.replace(/^#/,'')||'home').split('/').filter(Boolean);
-    const dayMatch=String(location.hash||'').match(/#day\/(\d+)/);
-    const context={page:(parts[0]||'home').toLowerCase(),title:x.title,classNo:getClass(),dayNo:dayMatch?Number(dayMatch[1]):0,route:location.hash||'home',pageText:(document.getElementById('app')?.innerText||'').replace(/\s+/g,' ').trim().slice(0,360),returnTo:location.href};
-    try{sessionStorage.setItem('dmb.sg.guide.context',JSON.stringify(context));}catch(e){}
-    if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();
-    location.href='./suri-giri-guide.html';
   }
   function open(){render();modal.classList.add('open');fab.setAttribute('aria-expanded','true');modal.querySelector('#sg-guide-close').focus();}
   function close(){modal.classList.remove('open');fab.setAttribute('aria-expanded','false');if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();else if('speechSynthesis'in window)window.speechSynthesis.cancel();fab.focus();}
