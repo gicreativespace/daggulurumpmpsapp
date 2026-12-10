@@ -953,8 +953,7 @@ function advanceTask(){
  const subs=Object.keys(SUB||{}),si=subs.indexOf(sub);
  closeG();
  if(si>=0&&si<subs.length-1){location.hash=`#day/${dayNo}/${subs[si+1]}`;return}
- if(dayNo<75){location.hash=`#day/${dayNo+1}/${subs[0]||'en'}`;return}
- location.hash='#days';
+ location.hash=`#day/${dayNo}`;
 }
 function day(n,sub){n=Math.min(75,Math.max(1,+n||1));const d=DAYS[n-1];sub=SUB[sub]?sub:'en';window._activeDay=n;window._activeSub=sub;const s=d[sub],gm=gamesFor(d,sub);window._games=gm;
 const ch=(s.chips||[]).map(c=>`<span class="chip" data-t="${esc(c[1])}" onclick="say(this.dataset.t)">${c[0]}</span>`).join('');
