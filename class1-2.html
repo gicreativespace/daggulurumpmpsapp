@@ -450,7 +450,7 @@ body[data-dmb-subject="te"] #app .gbtn:active{outline:3px solid #138808!importan
   <nav id="nav">
     <a href="#home" data-k="home" aria-label="Home">🏠<small>హోమ్</small></a>
     <a href="#days" data-k="days" aria-label="75 days">📅<small>75 రోజులు</small></a>
-    <a href="#daily" data-k="daily" aria-label="Daily exercise">✏️<small>డైలీ</small></a>
+    <a href="#moralstory" data-k="daily" aria-label="Daily Moral Story">📖<small>నీతి కథ</small></a>
     <a href="#rewards" data-k="rewards" aria-label="Rewards">⭐<small>స్టార్లు</small></a>
   </nav>
   <button id="sig">A work by Godavari Creative Space</button>
@@ -772,6 +772,8 @@ DAYS.forEach(d=>{const e=d.en;
 function esc(s){return String(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 
 </script>
+<script src="./daily-moral-data.js"></script>
+<script src="./daily-moral-story.js"></script>
 <script>
 const $=s=>document.querySelector(s),app=$('#app');
 const AL=[['A','Apple','🍎'],['B','Ball','⚽'],['C','Cat','🐱'],['D','Dog','🐶'],['E','Elephant','🐘'],['F','Fish','🐟'],['G','Goat','🐐'],['H','Hat','🎩'],['I','Ice cream','🍦'],['J','Jug','🏺'],['K','Kite','🪁'],['L','Lion','🦁'],['M','Mango','🥭'],['N','Nest','🐦'],['O','Orange','🍊'],['P','Parrot','🦜'],['Q','Queen','👸'],['R','Rabbit','🐰'],['S','Sun','☀️'],['T','Tiger','🐯'],['U','Umbrella','☂️'],['V','Van','🚐'],['W','Watch','⌚'],['X','Xylophone','🎶'],['Y','Yak','🐃'],['Z','Zebra','🦓']];
@@ -790,7 +792,7 @@ const sdate=s=>{const[dd,mm]=s.split('-');const teMonths=['','జనవరి','
 function touch(){const t=dk();if(S.last===t)return;const y=new Date();y.setDate(y.getDate()-1);S.streak=S.last===dk(y)?S.streak+1:1;S.last=t}
 const hud=()=>{document.documentElement.lang=APP_LANG;$('#mu').textContent=S.mute?'🔇':'🔊';$('#langBtn').textContent=APP_LANG==='te'?'తెలుగు':'English';$('#langBtn').setAttribute('aria-label',APP_LANG==='te'?'భాష మార్చండి':'Change language');$('#langBtn').title=APP_LANG==='te'?'భాష':'Language';$('#mu').setAttribute('aria-label',APP_LANG==='te'?'ధ్వని ఆన్ లేదా ఆఫ్':'Sound on or off');$('#off').textContent=APP_LANG==='te'?'ఆఫ్‌లైన్':'Offline';$('#inst').textContent=APP_LANG==='te'?'📲 యాప్ ఇన్‌స్టాల్':'📲 Install App';$('#inst').setAttribute('aria-label',APP_LANG==='te'?'యాప్ ఇన్‌స్టాల్ చేయండి':'Install App');const title=document.querySelector('header h1');if(title)title.innerHTML=(APP_LANG==='te'?'డిజిటల్ మన బడి':'Digital Mana Badi')+'<small>'+(APP_LANG==='te'?'ఎం.పి.ఎం.పి. పాఠశాల, దగ్గులూరు':'MPMP School, Dagguluru')+'</small>';window.__DMB_LANG=APP_LANG;window.GI_MUTE=S.mute};
 /* ---- voice ---- */
-$('#mu').onclick=()=>{S.mute=S.mute?0:1;localStorage.setItem('dmb.speakerMuted',S.mute?'1':'0');if(S.mute&&SS)SS.cancel();save()};$('#langBtn').onclick=()=>{APP_LANG=APP_LANG==='te'?'en':'te';localStorage.setItem(APP_LANG_KEY,APP_LANG);window.__DMB_LANG=APP_LANG;hud();route();if(window.dmbApplyUiLanguage)window.dmbApplyUiLanguage();};
+$('#mu').onclick=()=>{S.mute=S.mute?0:1;localStorage.setItem('dmb.speakerMuted',S.mute?'1':'0');if(S.mute&&SS)SS.cancel();save()};$('#langBtn').onclick=()=>{APP_LANG=APP_LANG==='te'?'en':'te';localStorage.setItem(APP_LANG_KEY,APP_LANG);window.__DMB_LANG=APP_LANG;hud();route();if(window.dmbApplyUiLanguage)window.dmbApplyUiLanguage();if(window.dmbMoralStoryUpdateNav)window.dmbMoralStoryUpdateNav();};
 const spk=(el,t,l)=>el&&(el.onclick=()=>say(t,l));
 /* ---- today's day from the date ---- */
 const dn=s=>{const[a,b,c]=s.split('-');return +c*1e4+ +b*100+ +a};
@@ -1035,9 +1037,9 @@ function rewards(){
 }
 
 /* ---- router ---- *//* ---- router ---- */
-const R={home,garden,letters,smallletters:smallLetters,numbers,tgarden,letter,small:smallLetter,number:numberTrace,tl,days,day,daily,rewards};
+const R={home,garden,letters,smallletters:smallLetters,numbers,tgarden,letter,small:smallLetter,number:numberTrace,tl,days,day,daily,rewards,moralstory:window.dmbMoralStoryRender};
 function route(){const[h,a,b]=(location.hash.slice(1)||'home').split('/');if(h!=='day')window._activeFlow=false;try{(R[h]||home)(a,b)}catch(e){console.error(e);home()}
-$('#cele').classList.remove('on');const m={letter:'garden',letters:'garden',tgarden:'garden',tl:'garden',day:'days'}[h]||h;document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.k===m));hud();scrollTo(0,0)}
+$('#cele').classList.remove('on');const m={letter:'garden',letters:'garden',tgarden:'garden',tl:'garden',day:'days',moralstory:'daily'}[h]||h;document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.k===m));hud();scrollTo(0,0)}
 addEventListener('hashchange',route);window.onpopstate=()=>{if($('#ov').style.display==='block')closeG()};route();
 const TIPS={home:['🏠 హోమ్','సూరి, గిరి తో స్వాగతం'],garden:['🌳 Learning Garden','తెలుగు తోట, English Garden – అక్షరాలు నేర్చుకుందాం'],days:['📅 75 రోజులు','ప్రతి రోజు ఆటలు, కృత్యాలు'],daily:['✏️ Daily','రోజుకు 5 ప్రశ్నలు'],rewards:['⭐ బహుమతులు','స్టార్లు, streak, ప్రోగ్రెస్']};
 let lp=0,tt=0;const tip=(k,lg)=>{const t=TIPS[k],e=$('#tip');e.innerHTML=lg?`<b>${t[0]}</b><br>${t[1]}`:`<b>${t[0]}</b>`;e.className='on'+(lg?' lg':'');clearTimeout(tt);tt=setTimeout(()=>e.className='',lg?1800:1400)};
