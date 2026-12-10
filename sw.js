@@ -1,10 +1,18 @@
-const CACHE_NAME = 'digital-mana-badi-learning-v46';
+const CACHE_NAME = 'digital-mana-badi-learning-v47';
+
+// Keep every app page and its local data/scripts available after the first
+// successful online visit. All paths below were checked against the main branch.
 const ASSETS = [
-  './', './index.html', './class1-2.html', './class3-5.html',
-  './manifest.json', './icon-192.png', './icon-512.png',
-  './inspiration.js', './great-personalities-bilingual.js', './premium-medal-story-board.js', './completion-experience.js', './help-chat.js', './voice-engine.js', './suri-giri-dialogues.js',
-  './journey-75-index.js', './journey-pages-01.js', './journey-pages-02.js', './journey-pages-03.js',
-  './daily-moral-story.js', './daily-medal-collection.js'
+  './', './index.html', './class1-2.html', './class3-5.html', './my-profile.html',
+  './suri-giri-guide.html', './manifest.json', './icon-192.png', './icon-512.png',
+  './inspiration.js', './great-personalities-bilingual.js',
+  './premium-medal-story-board.js', './completion-experience.js',
+  './help-chat.js', './voice-engine.js', './suri-giri-dialogues.js',
+  './suri-giri-guide-assets.js', './suri-giri-guide-launcher.js',
+  './phase2-task-progress.js', './social-media-ribbon.js',
+  './journey-75-index.js', './journey-pages-01.js', './journey-pages-02.js',
+  './journey-pages-03.js', './learning-extras.js',
+  './daily-moral-story.js', './daily-moral-data.js', './daily-medal-collection.js'
 ];
 
 self.addEventListener('install', event => {
@@ -29,9 +37,10 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) {
+    // Wikimedia portraits are saved after their first successful online load.
     if (request.destination === 'image' && (url.hostname === 'commons.wikimedia.org' || url.hostname === 'upload.wikimedia.org')) {
       event.respondWith((async () => {
-        const cached = await caches.match(request);
+        const cached = await caches.match(request, { ignoreSearch: true });
         if (cached) return cached;
         try {
           const response = await fetch(request);
@@ -53,7 +62,7 @@ self.addEventListener('fetch', event => {
   const isAppFile = isNavigation || /\.(html|js|css|json)$/i.test(path);
 
   if (isAppFile) {
-    // Prefer the newest deployed files; use the saved copy only while offline.
+    // Prefer current deployed code online; use cached files offline.
     event.respondWith((async () => {
       try {
         const response = await fetch(request, { cache: 'no-store' });
@@ -66,17 +75,17 @@ self.addEventListener('fetch', event => {
         }
         return response;
       } catch (error) {
-        const cached = await caches.match(request) ||
+        const cached = await caches.match(request, { ignoreSearch: true }) ||
           (isNavigation
-            ? caches.match(path.endsWith('/') ? './index.html' : path)
+            ? caches.match(path.endsWith('/') ? './index.html' : path, { ignoreSearch: true })
             : Promise.resolve(null));
         if (cached) return cached;
         if (isNavigation) {
           return path.includes('class1-2.html')
-            ? caches.match('./class1-2.html')
+            ? caches.match('./class1-2.html', { ignoreSearch: true })
             : path.includes('class3-5.html')
-              ? caches.match('./class3-5.html')
-              : caches.match('./index.html');
+              ? caches.match('./class3-5.html', { ignoreSearch: true })
+              : caches.match('./index.html', { ignoreSearch: true });
         }
         return Response.error();
       }
@@ -86,7 +95,7 @@ self.addEventListener('fetch', event => {
 
   // Images and other static assets remain cache-first for offline use.
   event.respondWith(
-    caches.match(request).then(cached => cached || fetch(request).then(response => {
+    caches.match(request, { ignoreSearch: true }).then(cached => cached || fetch(request).then(response => {
       if (response && response.status === 200 && response.type !== 'error') {
         const copy = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
