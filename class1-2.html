@@ -525,15 +525,17 @@ function openG(t){const o=document.getElementById('ov');o.style.display='block';
 function closeG(){window._dmbTaskAdvanced=true;clearTimeout(window._dmbAdvanceTimer);sayId++;try{SS&&SS.cancel()}catch(e){}document.getElementById('ov').style.display='none'}
 function replay(){window._dmbTaskAdvanced=true;if(window.dmbCancelSpeech)window.dmbCancelSpeech();clearTimeout(window._dmbAdvanceTimer);curGame&&curGame()}
 function run(fn){curGame=fn;fn()}
-function finish(sc,n){
- const key=window._activeRewardKey||('game_'+(window._activeDay||1)+'_'+(window._activeSub||'en'));
- if(!S.taskRewards[key]){S.taskRewards[key]=1;S.coins=(S.coins||0)+2;save();}
+function finish(sc,n,activityName){
+ const slug=String(activityName||'activity').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'activity';
+ const key=window._activeFlow&&window._activeRewardKey?window._activeRewardKey:'garden_'+slug+'_'+dk();
+ const bonus=sc>=Math.ceil(n*0.6)?2:1,first=!S.taskRewards[key];
+ if(first){S.taskRewards[key]=1;S.coins=(S.coins||0)+2;S.stars+=bonus;touch();save();}
  const p=sgRandomPraise(),inspiration=window.dmbPickInspiration?window.dmbPickInspiration():null;
  const wish=inspiration?((window.__DMB_LANG||'te')==='te'?inspiration.wish.te:inspiration.wish.en):'';
  const imgs=[document.getElementById('su'),document.getElementById('gi')],suri=imgs[0]?.src||'',giri=imgs[1]?.src||'';
  window._dmbTaskAdvanced=false;clearTimeout(window._dmbAdvanceTimer);
  const mascotMarkup='<div class="dmb-task-mascots">'+(suri?'<img src="'+suri+'" alt="Suri">':'')+(giri?'<img src="'+giri+'" alt="Giri">':'')+'</div>';
- gb.innerHTML=`<div class="big">🏆</div>${mascotMarkup}<div class="done">${p.who==='giri'?'🐘 గిరి':'🌟 సూరి'} · ${p.line}</div><div class="prompt">⭐ ${sc} / ${n} · 🪙 +2 coins</div>
+ gb.innerHTML=`<div class="big">🏆</div>${mascotMarkup}<div class="done">${p.who==='giri'?'🐘 గిరి':'🌟 సూరి'} · ${p.line}</div><div class="prompt">⭐ ${sc} / ${n} · ${first?'+'+bonus+' ⭐':'స్టార్లు ఇప్పటికే పొందారు'} · 🪙 ${first?'+2':'0'} coins</div>
  ${inspiration?`<div class="inspiration-note"><small>🌟 ${(window.__DMB_LANG||'te')==='te'?'ఈరోజు ప్రేరణ':'A little inspiration'}</small><b>${inspiration.person.name} · ${inspiration.person.field}</b><p>${wish}</p></div>`:''}
  <p style="font-weight:800;color:#287348">${(window.__DMB_LANG||'te')==='te'?'ప్రశంస విన్న తర్వాత తదుపరి పనికి వెళ్తాం.':'We will move to the next activity after the praise.'}</p>
  <button class="btn" style="background:#2fae4f;color:#fff" onclick="advanceTask()">➡ ${(window.__DMB_LANG||'te')==='te'?'తర్వాతి పని':'Next activity'}</button> <button class="btn back" onclick="replay()">🔁 ${(window.__DMB_LANG||'te')==='te'?'మళ్లీ ఆడు':'Play again'}</button>`;
@@ -541,9 +543,9 @@ function finish(sc,n){
 }
 
 function mcq(title,qs,o={}){run(()=>{openG(title);let i=0,sc=0,locked=false;const Q=o.noshuf?qs():shuf(qs());
- function show(){if(i>=Q.length)return finish(sc,Q.length);const q=Q[i],ql=window.__DMB_LANG||'te',qp=q[ql==='te'?'pTe':'pEn']||q[ql==='te'?'qTe':'qEn']||q.p,qo=q[ql==='te'?'oTe':'oEn']||q.o,qa=q[ql==='te'?'aTe':'aEn']||q[ql==='te'?'a':'a'];locked=false;
+ function show(){if(i>=Q.length)return finish(sc,Q.length,title);const q=Q[i],ql=window.__DMB_LANG||'te',qp=q[ql==='te'?'pTe':'pEn']||q[ql==='te'?'qTe':'qEn']||q.p,qo=q[ql==='te'?'oTe':'oEn']||q.o,qa=q[ql==='te'?'aTe':'aEn']||q[ql==='te'?'a':'a'];locked=false;
   gb.innerHTML=`<div class="score">⭐ ${sc} / ${Q.length}</div><div class="prog"><div style="width:${i/Q.length*100}%"></div></div><div class="prompt">${qp}</div>${q.html||''}${q.big?`<div class="big">${q.big}</div>`:''}<div class="opts ${o.floor?'floor':''}" ${q.small?'style="font-size:18px"':''}>${qo.map((x,k)=>`<button class="opt" data-k="${k}" ${q.small?'style="font-size:20px"':''}>${x}</button>`).join('')}</div>`;
-  if(window.dmbReadQuestion)window.dmbReadQuestion(qp,qo,q.big);else if(q.say)setTimeout(()=>{if(!locked)say(q.say)},250);
+  if(window.dmbReadQuestion)window.dmbReadQuestion(qp,qo,q.big,null,q.say);else if(q.say)setTimeout(()=>{if(!locked)say(q.say)},250);
   gb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;const v=qo[b.dataset.k];
    if(v===qa){locked=true;b.classList.add('ok');sc++;gb.querySelectorAll('.opt').forEach(x=>x.disabled=true);const ok=q.ok||String(qa);const who=Math.random()<0.5?'suri':'giri';if(window.dmbQuestionCelebration)window.dmbQuestionCelebration(()=>{i++;show()});else say(ok+good(ok),q.okl,()=>{i++;show()},who)}
    else{b.classList.add('no');if(window.dmbSayMascot)window.dmbSayMascot('retry');else say(q.no||'Try again','en-IN');setTimeout(()=>b.classList.remove('no'),500)}})}
@@ -553,21 +555,21 @@ function memory(title,pairs){run(()=>{openG(title);const cards=shuf(pairs.flatMa
  gb.innerHTML=`<div class="prompt">జతలను కనుగొనండి – Find the pairs</div><div class="score" id="mv">Moves: 0</div><div class="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}">❓</button>`).join('')}</div>`;
  gb.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{const c=cards[b.dataset.i];if(b.classList.contains('op')||b.classList.contains('dn')||open.length==2)return;b.classList.add('op');b.innerHTML=c.t;say(c.s);open.push([b,c]);
   if(open.length==2){moves++;document.getElementById('mv').textContent='Moves: '+moves;const [x,y]=open;
-   if(x[1].k==y[1].k){setTimeout(()=>{x[0].className='mc dn';y[0].className='mc dn';open=[];done++;if(done==pairs.length)say('All pairs found. Very good!','en-IN',()=>finish(pairs.length,pairs.length))},500)}
+   if(x[1].k==y[1].k){setTimeout(()=>{x[0].className='mc dn';y[0].className='mc dn';open=[];done++;if(done==pairs.length)say('All pairs found. Very good!','en-IN',()=>finish(pairs.length,pairs.length,title))},500)}
    else setTimeout(()=>{x[0].className='mc';y[0].className='mc';x[0].textContent=y[0].textContent='❓';open=[]},1100)}})})}
 function build(title,words,prompt){run(()=>{openG(title);let i=0,sc=0;const list=shuf(words).slice(0,8);
- function s(){if(i>=list.length)return finish(sc,list.length);const w=list[i];const parts=w.parts||w.w.split('');let pos=0;
+ function s(){if(i>=list.length)return finish(sc,list.length,title);const w=list[i];const parts=w.parts||w.w.split('');let pos=0;
   const extra=pick((w.extra||'ABCDEFGHIKLMNOPRSTUVWY'.split('')).filter(x=>!parts.includes(x)),2);const tiles=shuf([...parts,...extra]);
   gb.innerHTML=`<div class="score">⭐ ${sc} / ${list.length}</div><div class="prompt">${prompt||'అక్షర కార్డులతో పదం కట్టండి – Build the word'}</div><div class="big">${w.e}</div><div class="slots">${parts.map((c,k)=>`<div class="slot" id="s${k}"></div>`).join('')}</div><div class="tiles">${tiles.map(t=>`<button class="tile" data-t="${t}">${t}</button>`).join('')}</div>`;say(w.s||w.w);
   gb.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(pos>=parts.length)return;if(b.dataset.t==parts[pos]){document.getElementById('s'+pos).textContent=parts[pos];b.style.visibility='hidden';pos++;
    if(pos==parts.length){sc++;setTimeout(()=>say((w.done||w.w)+good(w.w),null,()=>{i++;s()}),200)}else say(b.dataset.t.length==1&&!isTe(b.dataset.t)?b.dataset.t:b.dataset.t)}
    else{b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'}],{duration:150,iterations:2})}})}s()})}
 function sortG(title,baskets,items,prompt){run(()=>{openG(title);let i=0,sc=0;const list=shuf(items).slice(0,12);
- function s(){if(i>=list.length)return finish(sc,list.length);const it=list[i];let busy=false;
+ function s(){if(i>=list.length)return finish(sc,list.length,title);const it=list[i];let busy=false;
   gb.innerHTML=`<div class="score">⭐ ${sc} / ${list.length}</div><div class="prog"><div style="width:${i/list.length*100}%"></div></div><div class="prompt">${prompt||'సరైన బుట్టలో వేయండి'}</div><div class="big">${it.e}</div><div style="font-size:24px;font-weight:700">${it.w||''}</div><div class="baskets">${baskets.map(b=>`<button class="bk" data-b="${b}"><small></small>🧺<br>${b}</button>`).join('')}</div>`;if(it.s)say(it.s);
   gb.querySelectorAll('.bk').forEach(b=>b.onclick=()=>{if(busy)return;if(b.dataset.b==it.b){busy=true;b.querySelector('small').innerHTML=it.e.length<6?it.e:'✔';sc++;say((it.ok||it.b)+good(it.ok||it.b),null,()=>{i++;s()})}else{b.animate([{transform:'rotate(-6deg)'},{transform:'rotate(6deg)'}],{duration:120,iterations:2});say('Try again','en-IN')}})}s()})}
 function orderG(title,gen,prompt,R=6){run(()=>{openG(title);let i=0,sc=0;
- function s(){if(i>=R)return finish(sc,R);const g=gen();let step=0;
+ function s(){if(i>=R)return finish(sc,R,title);const g=gen();let step=0;
   gb.innerHTML=`<div class="score">⭐ ${sc} / ${R}</div><div class="prompt">${prompt}</div><div class="slots" id="ans"></div><div class="tiles">${shuf(g.items.map((x,k)=>k)).map(k=>`<button class="tile" data-k="${k}" style="height:auto;min-height:58px;padding:4px 8px">${g.items[k].h}</button>`).join('')}</div>`;say(g.say||'');
   gb.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===g.order[step]){b.style.visibility='hidden';const d=document.createElement('div');d.className='slot';d.style.width='auto';d.style.minWidth='50px';d.style.padding='0 4px';d.innerHTML=g.items[k].h;document.getElementById('ans').appendChild(d);step++;
    if(step==g.order.length){sc++;say((g.done||'')+'. Very good!','en-IN',()=>{i++;s()})}else if(g.items[k].s)say(g.items[k].s)}else b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'}],{duration:150,iterations:2})})}s()})}
@@ -674,7 +676,7 @@ const M={
  board:()=>['🔍','0–99 బోర్డులో సంఖ్య వెతుకు','Find & Move',()=>mcq('Find & Move 🔍',()=>Array.from({length:8},()=>{const n=rnd(0,99);const d=pick([['+1','right',1],['−1','left',-1],['+10','down',10],['−10','up',-10]],1)[0];let t=n+d[2];if(t<0||t>99){t=n-d[2];d[0]=d[2]>0?'−'+String(d[0]).slice(1):'+'+String(d[0]).slice(1)}return{p:`<span style="font-size:48px">${n}</span><br>${d[0]} కదిలితే ఏ సంఖ్యకు చేరుతావు?`,o:nOpts(t,0,99),a:t,ok:`${t}`}}))]
 };
 function jars(mode){run(()=>{openG(mode==3?'Jar Poster – ఎక్కువ→తక్కువ ☁️':'Jar Poster – ఏ జార్‌లో ఎక్కువ? ⛰️');let i=0,sc=0;const R=6;
- function s(){if(i>=R)return finish(sc,R);const ns=shuf([0,1,2,3,4,5]).slice(0,mode);const sorted=[...ns].sort((a,b)=>b-a);let step=0,busy=false;
+ function s(){if(i>=R)return finish(sc,R,'jar_'+mode);const ns=shuf([0,1,2,3,4,5]).slice(0,mode);const sorted=[...ns].sort((a,b)=>b-a);let step=0,busy=false;
   gb.innerHTML=`<div class="score">⭐ ${sc} / ${R}</div><div class="prompt">${mode==3?'ఎక్కువ నుండి తక్కువకు జార్లను వరుసగా తాకండి':'ఎక్కువ చాక్లెట్లు ఉన్న జార్‌ను తాకండి'}</div><div class="jars">${ns.map(n=>`<div class="jar" data-n="${n}"><span class="n"></span>${'🍬'.repeat(n)||'&nbsp;'}</div>`).join('')}</div><div id="msg" class="prompt"></div>`;say(mode==3?'Arrange from more to less':'Which jar has more?');
   gb.querySelectorAll('.jar').forEach(j=>j.onclick=()=>{if(busy)return;const n=+j.dataset.n;if(j.classList.contains('ok'))return;
    if(mode==2){if(n==sorted[0]){busy=true;j.classList.add('ok');j.querySelector('.n').textContent=n;sc++;say(`${n} chocolates. This jar has more. Very good!`,'en-IN',()=>{i++;s()})}else{j.classList.add('no');say('Count again','en-IN');setTimeout(()=>j.classList.remove('no'),500)}}
