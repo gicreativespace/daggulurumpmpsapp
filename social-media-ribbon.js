@@ -4,6 +4,25 @@
   'use strict';
   if (document.getElementById('dmb-social-ribbon')) return;
 
+  // Keep the ribbon off the opening splash and show it after the splash closes.
+  var splash = document.getElementById('wel');
+  var isHomePage = /(?:^|\/)index\.html?$/.test(location.pathname) || location.pathname === '/';
+  if (isHomePage && splash && !splash.classList.contains('off')) {
+    var splashObserver = new MutationObserver(function () {
+      if (splash.classList.contains('off')) {
+        splashObserver.disconnect();
+        mountRibbon();
+      }
+    });
+    splashObserver.observe(splash, { attributes: true, attributeFilter: ['class'] });
+    return;
+  }
+
+  mountRibbon();
+
+  function mountRibbon() {
+    if (document.getElementById('dmb-social-ribbon')) return;
+
   var items = [
     {
       name: 'WhatsApp',
@@ -47,7 +66,7 @@
     '#dmb-social-ribbon .dmb-social-item svg{width:24px;height:24px;display:block}',
     '#dmb-social-ribbon .dmb-social-item[aria-disabled="true"]{cursor:default;opacity:.9}',
     '@media(hover:hover){#dmb-social-ribbon a:hover{transform:translateX(-2px);box-shadow:0 3px 9px rgba(25,55,31,.12)}}',
-    '@media(max-width:600px){#dmb-social-ribbon{right:max(5px,env(safe-area-inset-right));gap:7px;padding:6px;border-radius:19px}#dmb-social-ribbon .dmb-social-item{width:36px;height:36px;border-radius:11px}#dmb-social-ribbon .dmb-social-item svg{width:21px;height:21px}}',
+    '@media(max-width:600px){#dmb-social-ribbon{right:max(5px,env(safe-area-inset-right));top:68%;transform:translateY(-50%);gap:5px;padding:5px;border-radius:16px}#dmb-social-ribbon .dmb-social-item{width:30px;height:30px;border-radius:9px}#dmb-social-ribbon .dmb-social-item svg{width:18px;height:18px}}',
     '@media(prefers-reduced-motion:reduce){#dmb-social-ribbon .dmb-social-item{transition:none}}'
   ].join('');
   document.head.appendChild(style);
@@ -72,4 +91,5 @@
     ribbon.appendChild(node);
   });
   document.body.appendChild(ribbon);
+  }
 })();
