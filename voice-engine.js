@@ -98,16 +98,17 @@
 
   let lastQuestionText='';
   function questionLocale(){return (window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN';}
-  window.dmbReadQuestion=function(prompt,options,big){
+  window.dmbReadQuestion=function(prompt,options,big,root){
     const parts=[prompt,big].filter(Boolean).map(x=>String(x).replace(/<[^>]*>/g,' ').trim());
     if(Array.isArray(options)&&options.length){
       parts.push((window.__DMB_LANG||'te')==='te'?'ఎంపికలు:':'Answer options:');
       options.forEach((x,i)=>parts.push(((window.__DMB_LANG||'te')==='te'?'ఎంపిక ':'Option ')+(i+1)+'. '+String(x).replace(/<[^>]*>/g,' ').trim()));
     }
     lastQuestionText=parts.filter(Boolean).join('. ');
-    const promptEl=document.querySelector('#gb .prompt');
+    root=root||document.querySelector('#gb')||document.querySelector('#app');
+    const promptEl=root&&root.querySelector('.prompt,.q');
     if(promptEl)promptEl.dataset.dmbReadKey=String(promptEl.textContent||'').trim()+'|'+(Array.isArray(options)?options.join('|'):'');
-    if(promptEl&&!document.getElementById('dmb-question-audio')){
+    if(promptEl&&!promptEl.querySelector('#dmb-question-audio')){
       const controls=document.createElement('div');controls.id='dmb-question-audio';controls.style.cssText='display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:9px auto 12px';
       const replay=document.createElement('button');replay.type='button';replay.textContent=(window.__DMB_LANG||'te')==='te'?'🔊 మళ్లీ వినండి':'🔊 Replay';
       replay.style.cssText='border:1px solid #9bc9aa;background:#f1faf3;color:#175b36;border-radius:18px;padding:7px 13px;font:inherit;font-size:13px;font-weight:800';
@@ -138,11 +139,16 @@
   // Read prompt-and-option screens in custom games through the same controls.
   if(typeof MutationObserver!=='undefined'&&document.body){
     const questionObserver=new MutationObserver(()=>{
-      const prompt=document.querySelector('#gb .prompt');
+      const prompt=document.querySelector('#gb .prompt, #app .q');
       if(!prompt||!window.dmbReadQuestion)return;
-      const options=[...document.querySelectorAll('#gb .opt')].map(x=>x.textContent.trim()).filter(Boolean);
-      const key=String(prompt.textContent||'').trim()+'|'+options.join('|');
-      if(key!=='|'&&prompt.dataset.dmbReadKey!==key)window.dmbReadQuestion(prompt.textContent,options);
+      const root=prompt.closest('#gb')||prompt.closest('#app');
+      if(!root)return;
+      const options=[...root.querySelectorAll('.opt,.opts button')].map(x=>x.textContent.trim()).filter(Boolean);
+      const clone=prompt.cloneNode(true);
+      const audio=clone.querySelector('#dmb-question-audio');if(audio)audio.remove();
+      const question=String(clone.textContent||'').trim();
+      const key=question+'|'+options.join('|');
+      if(key!=='|'&&prompt.dataset.dmbReadKey!==key)window.dmbReadQuestion(question,options,null,root);
     });
     questionObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
   }

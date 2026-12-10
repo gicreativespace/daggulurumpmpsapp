@@ -1,4 +1,4 @@
-const CACHE_NAME = 'digital-mana-badi-learning-v26';
+const CACHE_NAME = 'digital-mana-badi-learning-v27';
 const ASSETS = [
   './', './index.html', './class1-2.html', './class3-5.html',
   './manifest.json', './icon-192.png', './icon-512.png',
