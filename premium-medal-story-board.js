@@ -98,7 +98,7 @@ async function openStory(i,label){
   b.querySelector('.dmb-story-listen').onclick=()=>{if(typeof window.dmbSpeak==='function')window.dmbSpeak(fullDetails,(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN');};
  b.querySelector('.dmb-story-share').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent([name,category,story,achievements,lesson,quote].filter(Boolean).join('\n\n')),'_blank','noopener');
   b.querySelector('.dmb-story-done').onclick=()=>{if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();m.classList.remove('on');};
- b.querySelector('.dmb-story-home').onclick=()=>{if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();m.classList.remove('on');const medal=document.getElementById('dmb-daily-medal-modal');if(medal)medal.style.display='none';const path=(location.pathname||'').toLowerCase();if(/\\/class(?:1-2|3-5)\\.html$/.test(path)){if(location.hash!=='#home')location.hash='#home';}else{window.location.href='./index.html';}};
+ b.querySelector('.dmb-story-home').onclick=()=>{if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();m.classList.remove('on');const medal=document.getElementById('dmb-daily-medal-modal');if(medal)medal.style.display='none';const path=(location.pathname||'').toLowerCase();if(path.endsWith('/class1-2.html')||path.endsWith('/class3-5.html')){if(location.hash!=='#home')location.hash='#home';}else{window.location.href='./index.html';}};
  m.classList.add('on');
 }
 function medalStatus(day){
