@@ -1,111 +1,75 @@
-/* Compact page-aware Suri & Giri help card. No chat UI and no automatic speech. */
-(function(){
-  if(document.getElementById('sg-help-fab'))return;
-  const LANG_KEY='dmb.language';
-  const isTe=()=>((window.__DMB_LANG||localStorage.getItem(LANG_KEY)||'te')==='te');
-  const L=(te,en)=>isTe()?te:en;
-  const getClass=()=>Number(window.SELECTED_CLASS||localStorage.getItem('dmb.selectedClass')||new URLSearchParams(location.search).get('class')||0);
-  const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let IMGSET={};
-  try{if(typeof IMG!=='undefined')IMGSET=IMG||{};}catch(e){}
-  const suri=IMGSET.suri||document.querySelector('#su')?.src||'';
-  const giri=IMGSET.giri||document.querySelector('#gi')?.src||'';
-  let currentMessage='',utterance=null;
-  const css=document.createElement('style');
-  css.id='sg-help-card-css';
-  css.textContent=[
-    '#sg-help-fab{position:fixed;right:13px;bottom:88px;z-index:80;display:flex;align-items:center;justify-content:center;width:52px;height:52px;min-height:52px;padding:3px;border:1.8px solid #24834d;border-radius:50%;background:linear-gradient(145deg,#fff 0%,#e8f6ed 100%);box-shadow:0 6px 18px #174b3533;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:box-shadow .18s}#sg-help-fab.sg-dragging{cursor:grabbing;transition:none}',
-    '#sg-help-fab:hover{box-shadow:0 9px 22px #174b3540}#sg-help-fab .avatars{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}#sg-help-fab img{width:27px;height:39px;object-fit:contain}#sg-help-fab img+img{margin-left:-8px}',
-    '#sg-help-fab:focus-visible{outline:3px solid #e9b63d;outline-offset:3px}',
-    '#sg-help-modal{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:14px;background:#10291d78;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}#sg-help-modal.open{display:flex}',
-    '#sg-help-modal .guide-card{position:relative;width:min(100%,400px);border:2px solid #29945a;border-radius:25px;background:#fff;padding:17px 17px 16px;box-shadow:0 18px 48px #06190f45;text-align:center;animation:sg-pop .2s ease-out}',
-    '#sg-help-modal .guide-mascots{height:96px;display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:0 auto 3px}#sg-help-modal .guide-mascots img{height:90px;max-width:43%;object-fit:contain;filter:drop-shadow(0 4px 5px #173e2820)}',
-    '#sg-help-modal h3{margin:3px 0 8px;color:#17633a;font-size:18px;font-weight:900;line-height:1.25}#sg-help-modal .guide-message{margin:0 auto 15px;max-width:340px;color:#25352b;font-size:14px;font-weight:750;line-height:1.55;min-height:43px;text-align:left}#sg-help-modal .guide-line{display:block;padding:8px 10px;margin:7px 0;background:#f3faf5;border:1px solid #d7eade;border-radius:12px}#sg-help-modal .guide-line b{color:#1b6b3a}',
-    '#sg-help-modal .guide-actions{display:flex;justify-content:center;gap:8px}#sg-help-modal .guide-actions button{min-height:44px;flex:1;border-radius:15px;padding:8px 10px;font-family:inherit;font-size:14px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:0 3px 8px #163c2517}',
-    '#sg-help-modal .listen{border:1.5px solid #c5ddcc;background:#fff;color:#17633a}#sg-help-modal .gotit{border:1.5px solid #17633a;background:linear-gradient(135deg,#279657,#17683c);color:#fff}',
-    '#sg-help-modal button:focus-visible,#sg-help-fab:focus-visible{outline:3px solid #e9b63d;outline-offset:3px}',
-    '@keyframes sg-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@media(max-width:420px){#sg-help-fab{right:9px;bottom:84px;min-height:39px;padding:4px 9px 4px 6px;font-size:11px}#sg-help-fab img{width:24px;height:31px}#sg-help-modal .guide-card{padding:14px 13px;border-radius:22px}#sg-help-modal .guide-mascots{height:116px}#sg-help-modal .guide-mascots img{height:108px}#sg-help-modal h3{font-size:17px}#sg-help-modal .guide-message{font-size:13px;margin-bottom:13px}#sg-help-modal .guide-actions button{font-size:13px;min-height:42px}}@media(prefers-reduced-motion:reduce){#sg-help-modal .guide-card{animation:none}#sg-help-fab{transition:none}}'
-  ].join('');
-  document.head.appendChild(css);
-  const fab=document.createElement('button');
-  fab.id='sg-help-fab';fab.type='button';fab.setAttribute('aria-haspopup','dialog');fab.setAttribute('aria-expanded','false');
-  const modal=document.createElement('div');modal.id='sg-help-modal';
-  function pageContext(){
-    const parts=(location.hash.replace(/^#/,'')||'home').split('/').filter(Boolean);
-    const page=(parts[0]||'home').toLowerCase(),section=(parts[2]||parts[1]||'').toLowerCase(),c=getClass();
-    const subjects={te:L('తెలుగు','Telugu'),en:L('ఇంగ్లీష్','English'),ma:L('గణితం','Maths'),math:L('గణితం','Maths'),evs:L('పరిసరాల విజ్ఞానం','EVS')};
-    const sectionName=subjects[section]||section;
-    const pages={
-      home:{title:L('సూరి & గిరి సహాయం 🤝','Suri & Giri Help 🤝'),message:L('తరగతిని ఎంచుకుని నేర్చుకోవడం ప్రారంభించండి.','Choose your class and start learning.')},
-      days:{title:L('ఈరోజు నేర్చుకుందాం! 🌟','Let’s Learn Today! 🌟'),message:L('రోజును ఎంచుకుని అభ్యాసాలు పూర్తి చేయండి.','Choose a day and finish its activities.')},
-      day:{title:L('ఈరోజు పాఠం 📚','Today’s Lesson 📚'),message:L('ప్రశ్నలు చదివి సమాధానాలు ఎంచుకోండి.','Read each question and choose an answer.')},
-      daily:{title:L('రోజువారీ ప్రశ్నలు ⭐','Daily Questions ⭐'),message:L('ప్రశ్న చదివి సరైన సమాధానం ఎంచుకోండి.','Read each question and choose the answer.')},
-      rewards:{title:L('నీ విజయాలు! 🏆','Your Achievements! 🏆'),message:L('నీ విజయాలు, బహుమతులు ఇక్కడ చూడొచ్చు.','See your achievements and rewards here.')},
-      garden:{title:L('అభ్యాస వనం 🌱','Learning Garden 🌱'),message:L('అక్షరాలు, సంఖ్యలు వింటూ నేర్చుకోండి.','Listen and learn letters and numbers.')},
-      tgarden:{title:L('తెలుగు తోట 🌼','Telugu Garden 🌼'),message:L('తెలుగు అక్షరాన్ని ఎంచుకుని సాధన చేయండి.','Choose a Telugu letter and practise.')},
-      letters:{title:L('పెద్ద ఆంగ్ల అక్షరాలు 🔤','Capital Letters 🔤'),message:L('పెద్ద అక్షరాలను విని గుర్తించండి.','Listen to and recognise capital letters.')},
-      smallletters:{title:L('చిన్న ఆంగ్ల అక్షరాలు 🔡','Small Letters 🔡'),message:L('చిన్న అక్షరాలను విని గుర్తించండి.','Listen to and recognise small letters.')},
-      numbers:{title:L('Numbers 1–100 🔢','Numbers 1–100 🔢'),message:L('సంఖ్యను ఎంచుకుని అభ్యాసం చేయండి.','Choose a number and practise.')},
-      letter:{title:L('అక్షరాల అభ్యాసం ✍️','Letter Practice ✍️'),message:L('చుక్కల గీతను అనుసరించి రాయండి.','Follow the dotted guide and write.')},
-      small:{title:L('చిన్న అక్షరాల అభ్యాసం ✍️','Small Letter Practice ✍️'),message:L('చూపిన గీతను అనుసరించి రాయండి.','Follow the guide and write.')},
-      number:{title:L('సంఖ్యల అభ్యాసం 🔢','Number Practice 🔢'),message:L('సంఖ్యను గుర్తించి సాధన చేయండి.','Recognise the number and practise.')},
-      quest:{title:L('నైపుణ్యాల ఆటస్థలం 🎯','Skill Arena 🎯'),message:L('ఒక ఆటను ఎంచుకుని ఆడుతూ నేర్చుకోండి.','Choose a game and learn while playing.')},
-      gifts:{title:L('ప్రేరణ గుర్తులు 🌟','Inspiration Badges 🌟'),message:L('ఒక వ్యక్తిని ఎంచుకుని వారి గురించి తెలుసుకోండి.','Choose a person and learn about them.')}
-    };
-    let found=pages[page]||{title:L('సూరి, గిరి సహాయం','Suri & Giri Help'),message:L('ఈ పేజీలోని అభ్యాసాన్ని పూర్తి చేయండి. ప్రతి ప్రయత్నంతో కొత్త విషయం నేర్చుకుంటారు!','Complete the activity on this page. Every effort helps you learn something new!')};
-    let msg=found.message,lines=null;
-    if(page==='day'&&c>=3){
-      lines=isTe()?[
-        {who:'సూరి',text:'ముందుగా English, Maths లేదా తెలుగు సబ్జెక్ట్‌లో ఒకదాన్ని ఎంచుకో. 🔊 బటన్ నొక్కితే ప్రశ్న లేదా పదం వినిపిస్తుంది.'},
-        {who:'గిరి',text:'సరైన జవాబు ఎంచుకుంటే ఆకుపచ్చ ✅ గుర్తు వస్తుంది. తప్పు జవాబు ఎంచుకుంటే ఎరుపు రంగులో చూపిస్తుంది; మళ్లీ ప్రయత్నించవచ్చు. మొదటి ప్రయత్నంలోనే సరైన జవాబుకు ⭐ స్కోరు వస్తుంది. ప్రతి ఆట పక్కన 🌊 Stream, ⛰️ Mountain, ☁️ Sky గ్రూపు గుర్తు ఉంటుంది. 🌊 Stream పిల్లలు టీచర్‌తో కలిసి ఆడతారు. ⛰️ Mountain, ☁️ Sky పిల్లలు సొంతంగా ఆడవచ్చు.'}
-      ]:[
-        {who:'Suri',text:'First, choose a subject: English, Maths or Telugu. Press the 🔊 button to hear the question or word.'},
-        {who:'Giri',text:'A correct answer is marked with a green ✅. A wrong answer is marked in red, and you can try again. ⭐ Stars are counted only when you get it right on your first attempt. Each game shows its group marker: 🌊 Stream, ⛰️ Mountain or ☁️ Sky. 🌊 Stream students play with their teacher. ⛰️ Mountain and ☁️ Sky students can play independently.'}
-      ];
-      msg=lines.map(function(x){return x.who+': '+x.text;}).join(' ');
-    }
-    if(c>=3&&['garden','tgarden','letters','smallletters','numbers','letter','small','number'].includes(page)){
-      msg=L('3–5 తరగతుల విద్యార్థుల కోసం ఈ పేజీలోని అభ్యాసాలను పూర్తి చేయండి. పాఠంలోని ప్రశ్నలు, ఆటలు, సవాళ్లను ప్రయత్నించండి.','For Classes 3–5, complete the learning activities on this page. Try the lesson questions, games and challenges.');
-    }
-    
-    return{title:found.title,message:msg,lines:lines};
-  }
-  function render(){
-    const x=pageContext();
-    fab.innerHTML='<span class="avatars" aria-hidden="true">'+(suri?'<img src="'+safe(suri)+'" alt="">':'')+(giri?'<img src="'+safe(giri)+'" alt="">':'')+'</span>';
-    fab.setAttribute('aria-label',L('సూరి, గిరి సహాయం తెరవండి','Open Suri and Giri help'));fab.title=L('సూరి, గిరి సహాయం','Suri & Giri Help');
-    modal.innerHTML='<section class="guide-card" role="dialog" aria-modal="true" aria-labelledby="sg-guide-title" aria-describedby="sg-guide-message"><button class="gotit" type="button" id="sg-guide-close" aria-label="Close" style="position:absolute;right:12px;top:10px;width:32px;min-height:32px;flex:0 0 32px;padding:0;border-radius:50%">×</button><div class="guide-mascots">'+(suri?'<img src="'+safe(suri)+'" alt="సూరి">':'')+(giri?'<img src="'+safe(giri)+'" alt="గిరి">':'')+'</div><h3 id="sg-guide-title">'+x.title+'</h3><p class="guide-message" id="sg-guide-message">'+(x.lines?x.lines.map(function(line){return '<span class="guide-line"><b>'+line.who+':</b> '+line.text+'</span>';}).join(''):x.message)+'</p><div class="guide-actions"><button class="listen" type="button" id="sg-guide-suri">🎙️ '+L('సూరి','Suri')+'</button><button class="listen" type="button" id="sg-guide-giri">🎙️ '+L('గిరి','Giri')+'</button></div></section>';
-    currentMessage=x.title+'. '+x.message;
-    modal.querySelector('#sg-guide-suri').addEventListener('click',()=>speakCharacter('suri'));
-    modal.querySelector('#sg-guide-giri').addEventListener('click',()=>speakCharacter('giri'));
-    modal.querySelector('#sg-guide-close').addEventListener('click',close);
-  }
-  function speakCharacter(who){
-    const x=pageContext(),locale=isTe()?'te-IN':'en-IN';
-    const line=x.lines&&x.lines.find(item=>(who==='suri'?item.who==='సూరి'||item.who==='Suri':item.who==='గిరి'||item.who==='Giri'));
-    const message=line?line.text:(who==='suri'?x.message:L('చాలా బాగుంది మిత్రమా! ధైర్యంగా ముందుకు సాగు. నువ్వు తప్పకుండా నేర్చుకోగలవు!','Well done, friend! Keep going. You can do it!'));
-    if(typeof window.dmbSpeak==='function')window.dmbSpeak(message,locale,null,who);
-    else if(typeof window.say==='function')window.say(message,locale,null,who);
-  }
-  function open(){render();modal.classList.add('open');fab.setAttribute('aria-expanded','true');modal.querySelector('#sg-guide-close').focus();}
-  function close(){modal.classList.remove('open');fab.setAttribute('aria-expanded','false');if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();else if('speechSynthesis'in window)window.speechSynthesis.cancel();fab.focus();}
-  const POSITION_KEY='dmb.sg.floating.position';
-  let dragged=false,pointerStart=null;
-  function clampPosition(left,top){const r=fab.getBoundingClientRect();return{left:Math.max(0,Math.min(innerWidth-r.width,left)),top:Math.max(0,Math.min(innerHeight-r.height,top))};}
-  function savePosition(left,top){const p=clampPosition(left,top);fab.style.left=p.left+'px';fab.style.top=p.top+'px';fab.style.right='auto';fab.style.bottom='auto';try{localStorage.setItem(POSITION_KEY,JSON.stringify(p));}catch(e){}}
-  try{const p=JSON.parse(localStorage.getItem(POSITION_KEY)||'null');if(p&&Number.isFinite(p.left)&&Number.isFinite(p.top)){fab.style.left=p.left+'px';fab.style.top=p.top+'px';fab.style.right='auto';fab.style.bottom='auto';}}catch(e){}
-  fab.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;const r=fab.getBoundingClientRect();pointerStart={x:e.clientX,y:e.clientY,left:r.left,top:r.top,id:e.pointerId};dragged=false;try{fab.setPointerCapture(e.pointerId);}catch(err){}});
-  fab.addEventListener('pointermove',e=>{if(!pointerStart||pointerStart.id!==e.pointerId)return;const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;if(Math.abs(dx)>5||Math.abs(dy)>5){dragged=true;fab.classList.add('sg-dragging');}if(dragged)savePosition(pointerStart.left+dx,pointerStart.top+dy);});
-  function endDrag(e){if(pointerStart&&(!e||pointerStart.id===e.pointerId)){if(dragged){const r=fab.getBoundingClientRect();savePosition(r.left,r.top);}pointerStart=null;fab.classList.remove('sg-dragging');}}
-  fab.addEventListener('pointerup',endDrag);fab.addEventListener('pointercancel',endDrag);
-  fab.addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopImmediatePropagation();dragged=false;return;}open();});
-  window.addEventListener('resize',()=>{if(fab.style.left){const r=fab.getBoundingClientRect();savePosition(r.left,r.top);}});
-  modal.addEventListener('click',e=>{if(e.target===modal)close();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close();});
-  document.body.append(fab,modal);
-  render();
-  window.addEventListener('hashchange',()=>{render();});
-  const langButton=document.getElementById('langBtn');
-  langButton?.addEventListener('click',()=>setTimeout(()=>{render();},80));
-  window.addEventListener('storage',e=>{if(e.key===LANG_KEY)render();});
+/* Unified, page-aware Suri & Giri guide. Read-only: never changes learning records. */
+(()=>{'use strict';
+if(window.DMB_SG_ASSISTANT_READY)return;window.DMB_SG_ASSISTANT_READY=true;
+const lang=()=>String(window.__DMB_LANG||localStorage.getItem('dmb.language')||'te').toLowerCase().startsWith('en')?'en':'te';
+const T=(te,en)=>lang()==='te'?te:en, esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls=()=>{let n=Number(window.SELECTED_CLASS||localStorage.getItem('dmb.selectedClass')||new URLSearchParams(location.search).get('class')||1);return n>=1&&n<=5?n:1};
+const profile=()=>/my-profile\.html?$/i.test(location.pathname);
+const pages={
+home:['మన బడికి స్వాగతం!','Welcome to our school!','హాయ్ మిత్రమా! మన బడిలో అభ్యాసాలు, కథలు, ఆటలు, పతకాల ప్రయాణం ఉన్నాయి.','Hello friend! Our school has lessons, stories, games and achievements.','నీ తరగతిని ఎంచుకుని నీకు నచ్చిన అభ్యాసంతో ప్రారంభించు.','Choose your class and begin with an activity you like.'],
+days:['75 రోజుల అభ్యాస ప్రయాణం','75-day learning journey','ప్రతి రోజూ కొత్త అభ్యాసాలు, ఆటలు, సవాళ్లు నీ కోసం సిద్ధంగా ఉన్నాయి.','Each day brings new activities, games and challenges.','ఒక రోజును ఎంచుకుని అందులోని పనులను ఒక్కొక్కటిగా పూర్తి చేయి.','Choose a day and complete its activities one by one.'],
+day:['ఈ రోజు అభ్యాసం','Today’s learning','ఈ రోజు పాఠంలో ముందుగా సూచనను చదివి సబ్జెక్ట్ లేదా అభ్యాసాన్ని ఎంచుకో.','Read the instructions first, then choose a subject or activity.','ప్రశ్నను జాగ్రత్తగా చదువు. అవసరమైతే వినిపించే గుర్తును నొక్కి మళ్లీ విని సమాధానం ఎంచుకో.','Read each question carefully. Use the listen control if needed, then choose your answer.'],
+daily:['రోజువారీ ప్రశ్నలు','Daily questions','ప్రతి ప్రశ్న నీకు తెలిసిన విషయాన్ని గుర్తు చేసుకునే అవకాశం.','Each question is a chance to use what you have learned.','సమాధానం ఎంచుకునే ముందు ప్రశ్నను పూర్తిగా చదువు. తప్పయితే మళ్లీ ప్రయత్నించవచ్చు.','Read the whole question before answering. You can try again if needed.'],
+garden:['అభ్యాస తోట','Learning garden','ఇక్కడ అక్షరాలు, సంఖ్యలు, ప్రాథమిక నైపుణ్యాలను సాధన చేయవచ్చు.','Here you can practise letters, numbers and foundational skills.','నీకు కావలసిన విభాగాన్ని ఎంచుకుని విను, చూడు, సాధన చేయి.','Choose a section, listen, look and practise.'],
+tgarden:['తెలుగు అభ్యాసం','Telugu practice','తెలుగు అక్షరాలను గుర్తించి వాటి ఉచ్చారణను నేర్చుకుందాం.','Let’s recognise Telugu letters and learn their sounds.','ఒక అక్షరాన్ని ఎంచుకుని విను. తర్వాత దాన్ని గుర్తించి సాధన చేయి.','Choose a letter, listen, then identify and practise it.'],
+letters:['పెద్ద ఆంగ్ల అక్షరాలు','Capital English letters','A నుంచి Z వరకు పెద్ద ఆంగ్ల అక్షరాలను నేర్చుకోవచ్చు.','Learn capital English letters from A to Z.','అక్షరాన్ని నొక్కి దాని శబ్దాన్ని విను. తర్వాత గుర్తించు.','Tap a letter to hear its sound, then identify it.'],
+smallletters:['చిన్న ఆంగ్ల అక్షరాలు','Small English letters','ఇక్కడ చిన్న ఆంగ్ల అక్షరాలను గుర్తించడం నేర్చుకుందాం.','Let’s learn to recognise small English letters.','అక్షరాన్ని విని, దానికి సరిపోయే రూపాన్ని ఎంచుకో.','Listen to the letter and choose its matching form.'],
+numbers:['సంఖ్యల అభ్యాసం','Number practice','సంఖ్యలను గుర్తించడం, క్రమంగా చదవడం ఇక్కడ సాధన చేయవచ్చు.','Practise recognising and reading numbers in order.','ఒక సంఖ్యను ఎంచుకుని దాని పేరు, రూపాన్ని గమనించు.','Choose a number and notice its name and shape.'],
+letter:['అక్షరాలు రాయడం','Writing letters','చూపించిన అక్షరాన్ని గమనించి దాని ఆకారాన్ని నేర్చుకో.','Look at the displayed letter and learn its shape.','చుక్కల గీతను అనుసరించి నెమ్మదిగా రాయడానికి ప్రయత్నించు.','Follow the dotted guide and try writing slowly.'],
+small:['చిన్న అక్షరాలు రాయడం','Writing small letters','చిన్న అక్షరాల ఆకారాన్ని గమనిస్తూ సాధన చేయి.','Practise while observing each small letter.','గీతను అనుసరించి రాయి. పూర్తయ్యాక మళ్లీ సరిచూడు.','Follow the guide, then review what you wrote.'],
+number:['సంఖ్యలు రాయడం','Writing numbers','సంఖ్య ఆకారాన్ని గమనించి ఎలా రాయాలో నేర్చుకో.','Observe the number shape and learn how to write it.','చూపిన దారిని అనుసరించి రాసి, నీ ప్రయత్నాన్ని సరిచూడు.','Follow the guide, write it and check your attempt.'],
+quest:['నైపుణ్యాల ఆటస్థలం','Skill arena','ఆటల ద్వారా పఠనం, గణితం, ఆలోచనా నైపుణ్యాలను సాధన చేయవచ్చు.','Games help you practise reading, maths and thinking skills.','నీకు కావలసిన ఆటను ఎంచుకో. సూచనలు చదివి ప్రయత్నించు.','Choose a game, read its instructions and try it.'],
+rewards:['ప్రోత్సాహం & పతకాలు','Encouragement & medals','నీ అభ్యాస పురోగతి, సాధించిన పతకాలు, మహనీయుల వివరాలు ఇక్కడ ఉంటాయి.','Your learning progress, earned medals and inspiring personalities are shown here.','క్యాలెండర్‌లో ఒక రోజును ఎంచుకుని ఆ రోజుకు సంబంధించిన విజయాలను చూడు.','Choose a day in the calendar to see its achievements.'],
+moralstory:['నీతి కథల ప్రయాణం','Moral story journey','ఇక్కడ 75 నీతి కథలు ఉన్నాయి. ప్రతి కథలో ఒక మంచి ఆలోచన ఉంటుంది.','There are 75 moral stories here, each with a thoughtful lesson.','ఒక రోజును ఎంచుకుని కథ చదువు లేదా విను. తర్వాత ఐదు ప్రశ్నలకు సమాధానాలు చెప్పు.','Choose a day, read or listen to the story, then answer five questions.'],
+profile:['నీ వ్యక్తిగత ప్రదేశం','Your profile space','నీ వివరాలు, అభ్యాస పురోగతి, పతకాలు, సర్టిఫికెట్లు ఇక్కడ చూడవచ్చు.','Your details, learning progress, medals and certificates are here.','కింద ఉన్న విభాగాన్ని ఎంచుకుని వివరాలు చూడు. అవసరమైనప్పుడు మాత్రమే మార్చి భద్రపరచు.','Choose a section below to view it. Edit and save details only when needed.'],
+personal:['నా వివరాలు','My details','నీ పేరు, తరగతి, ఆసక్తులు వంటి వివరాలు ఈ విభాగంలో ఉంటాయి.','Your name, class and interests are kept in this section.','మార్చాలంటే వివరాలను సవరించి భద్రపరచు.','To edit, update the details and save them.'],
+progress:['నా అభ్యాస పురోగతి','My learning progress','నువ్వు పూర్తి చేసిన రోజులు, అభ్యాస పనుల వివరాలు ఇక్కడ కనిపిస్తాయి.','This section shows the days and learning activities you completed.','పురోగతిని చూసి, ఇంకా పూర్తి చేయాల్సిన అభ్యాసాన్ని ఎంచుకో.','Review your progress and choose an activity to complete.'],
+gifts:['నా పతకాలు','My medals','నువ్వు సాధించిన పతకాలు, వాటికి సంబంధించిన మహనీయుల కథలు ఇక్కడ చూడవచ్చు.','See your earned medals and stories of inspiring personalities here.','పతకం కనిపించే రోజును ఎంచుకుని దాని వివరాలు తెరువు.','Choose a day with a medal to open its details.'],
+certificates:['సర్టిఫికెట్లు','Certificates','పూర్తి చేసిన రోజు ఆధారంగా సర్టిఫికెట్ రూపొందించుకోవచ్చు.','Create a certificate based on a day you completed.','క్యాలెండర్ నుంచి సరైన రోజును ఎంచుకో. అర్హత ఉంటే సర్టిఫికెట్ రూపొందించు.','Choose a day from the calendar. If eligible, create your certificate.'],
+myfiles:['నా ఫైళ్లు','My files','నువ్వు రూపొందించిన సర్టిఫికెట్ల వివరాలు ఈ విభాగంలో కనిపిస్తాయి.','This section lists the certificates you created.','సేవ్ చేసిన సర్టిఫికెట్ చిత్రాన్ని నీ పరికరంలోని ఫైళ్లలో కనుగొను.','Find the saved certificate image in your device files.']
+};
+function getContext(){
+ if(profile()){
+  const active=document.querySelector('.section-card:not([hidden])');
+  const id=active&&pages[active.id]?active.id:'profile';return {key:id,sub:''};
+ }
+ const p=String(location.hash||'#home').slice(1).split('/'),route=(p[0]||'home').toLowerCase(),sub=(p[1]||'').toLowerCase();
+ if(route==='tl')return {key:'tgarden',sub};
+ if(route==='moralstory')return {key:'moralstory',sub};
+ return {key:pages[route]?route:'home',sub};
+}
+function dialogue(){
+ const c=getContext(),a=pages[c.key]||pages.home;let s=T(a[2],a[3]),g=T(a[4],a[5]),title=T(a[0],a[1]);
+ if(c.key==='moralstory'&&/^day-/.test(c.sub)){s=T('కథను ప్రశాంతంగా చదువు లేదా విను. కథలోని ముఖ్యమైన విషయాన్ని గుర్తుంచుకో.','Read or listen to the story carefully. Notice its main idea.');g=T('కథ పూర్తయ్యాక ప్రశ్నలకు వెళ్లి నీకు తెలిసిన సమాధానాలను ఎంచుకో.','When you finish the story, go to the questions and choose your answers.');}
+ if(c.key==='moralstory'&&/^q-/.test(c.sub)){s=T('ఇది కథకు సంబంధించిన ప్రశ్న. సమాధానం చెప్పే ముందు కథలోని విషయాన్ని గుర్తు చేసుకో.','This question is about the story. Recall what happened before answering.');g=T('సమాధానం ఎంచుకుని సరిచూడు. ఇంకా ప్రశ్నలు ఉంటే ఒక్కొక్కటిగా పూర్తి చేయి.','Choose an answer and check it. Continue one question at a time.');}
+ if(c.key==='moralstory'&&/^done-/.test(c.sub)){title=T('కథ పూర్తయింది!','Story completed!');s=T('కథకు సంబంధించిన ఐదు ప్రశ్నలూ పూర్తయ్యాయి. నీ ప్రయత్నం అభినందనీయం.','You have completed all five story questions. Well done for your effort.');g=T('ఇప్పుడు కథల జాబితాకు తిరిగి వెళ్లి మరో రోజును ఎంచుకోవచ్చు.','You can now return to the story list and choose another day.');}
+ if(c.key==='day'&&cls()>=3){s=T('ముందుగా English, Maths లేదా తెలుగు సబ్జెక్ట్‌లో ఒకదాన్ని ఎంచుకో.','First choose a subject: English, Maths or Telugu.');g=T('ప్రశ్నను చదువు లేదా విను. సమాధానం ఎంచుకున్నాక వచ్చిన సూచనను గమనించి ముందుకు సాగు.','Read or listen to the question. After answering, notice the feedback and continue.');}
+ if(c.key==='certificates'){
+  const status=document.getElementById('certificateDayStatus')?.textContent||'';
+  if(/ఇంకా పతకం|ఇంకా పూర్తి|not yet/i.test(status))g=T('ఈ రోజుకు ఇంకా అర్హత నమోదు కాలేదు. ముందుగా క్యాలెండర్ పని లేదా నీతి కథ పూర్తి చేయి.','This day is not eligible yet. Complete its calendar activity or moral story first.');
+  else if(/పతకం సాధించారు|రెండు పనులూ పూర్తయ్యాయి|ఒక పని పూర్తయింది/i.test(status))g=T('ఈ రోజు అర్హత ఉంది. ఇప్పుడు సర్టిఫికెట్ రూపొందించు బటన్‌ను నొక్కవచ్చు.','This day is eligible. You can now create your certificate.');
+ }
+ return {title,s,g};
+}
+const css=document.createElement('style');css.id='dmb-unified-sg-style';css.textContent='#sg-help-fab{position:fixed;right:13px;bottom:88px;z-index:180;display:flex;align-items:center;justify-content:center;width:52px;height:52px;min-height:52px;padding:3px;border:1.8px solid #24834d;border-radius:50%;background:linear-gradient(145deg,#fff,#e8f6ed);box-shadow:0 6px 18px #174b3533;cursor:grab;touch-action:none;user-select:none}#sg-help-fab .avatars{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}#sg-help-fab img{width:27px;height:39px;object-fit:contain}#sg-help-fab img+img{margin-left:-8px}#sg-help-modal{position:fixed;inset:0;z-index:190;display:none;align-items:center;justify-content:center;padding:14px;background:#10291d78;backdrop-filter:blur(5px)}#sg-help-modal.open{display:flex}#sg-help-modal .guide-card{position:relative;width:min(100%,400px);max-height:86vh;overflow:auto;border:2px solid #29945a;border-radius:24px;background:#fff;padding:15px;box-shadow:0 18px 48px #06190f45;text-align:center}#sg-help-modal .guide-mascots{height:94px;display:flex;align-items:flex-end;justify-content:center;gap:8px}#sg-help-modal .guide-mascots img{height:88px;max-width:43%;object-fit:contain}#sg-help-modal h3{margin:3px 34px 9px;color:#17633a;font-size:18px;font-weight:900}#sg-help-modal .guide-message{margin:0 auto 13px;max-width:350px;color:#25352b;font-size:13px;font-weight:750;line-height:1.55;text-align:left}#sg-help-modal .guide-line{display:block;padding:9px 10px;margin:7px 0;background:#f3faf5;border:1px solid #d7eade;border-radius:12px}#sg-help-modal .guide-line b{color:#1b6b3a}#sg-help-modal .guide-actions{display:flex;gap:8px}#sg-help-modal .guide-actions button{min-height:43px;flex:1;border-radius:14px;padding:8px 10px;font:inherit;font-size:13px;font-weight:850;cursor:pointer}#sg-help-modal .listen{border:1.5px solid #c5ddcc;background:#fff;color:#17633a}#sg-help-modal .gotit{border:1.5px solid #17633a;background:linear-gradient(135deg,#279657,#17683c);color:#fff}#sg-help-fab:focus-visible,#sg-help-modal button:focus-visible{outline:3px solid #e9b63d;outline-offset:3px}@media(max-width:420px){#sg-help-fab{right:9px;bottom:84px;width:48px;height:48px}#sg-help-fab img{width:24px;height:34px}#sg-help-modal .guide-card{padding:13px 12px}#sg-help-modal .guide-mascots{height:88px}#sg-help-modal .guide-mascots img{height:82px}#sg-help-modal .guide-message{font-size:12.5px}}';document.head.appendChild(css);
+const fab=document.createElement('button');fab.id='sg-help-fab';fab.type='button';fab.setAttribute('aria-haspopup','dialog');fab.setAttribute('aria-expanded','false');
+const modal=document.createElement('div');modal.id='sg-help-modal';
+function imgs(){let x={};try{if(typeof IMG!=='undefined')x=IMG||{}}catch(_){}const g=window.DMB_SG_GUIDE_IMAGES||{};return {s:g.suri||x.suri||document.querySelector('#su')?.src||'',g:g.giri||x.giri||document.querySelector('#gi')?.src||''};}
+function render(){const x=dialogue(),im=imgs();fab.innerHTML='<span class="avatars">'+(im.s?'<img src="'+esc(im.s)+'" alt="">':'')+(im.g?'<img src="'+esc(im.g)+'" alt="">':'')+'</span>';fab.setAttribute('aria-label',T('సూరి, గిరి సహాయం తెరవండి','Open Suri and Giri help'));modal.innerHTML='<section class="guide-card" role="dialog" aria-modal="true" aria-labelledby="sg-guide-title"><button class="gotit" id="sg-close" type="button" aria-label="'+T('మూసివేయి','Close')+'" style="position:absolute;right:11px;top:10px;width:31px;min-height:31px;padding:0;border-radius:50%">×</button><div class="guide-mascots">'+(im.s?'<img src="'+esc(im.s)+'" alt="సూరి">':'')+(im.g?'<img src="'+esc(im.g)+'" alt="గిరి">':'')+'</div><h3 id="sg-guide-title">'+esc(x.title)+'</h3><div class="guide-message"><span class="guide-line"><b>'+T('సూరి:','Suri:')+'</b> '+esc(x.s)+'</span><span class="guide-line"><b>'+T('గిరి:','Giri:')+'</b> '+esc(x.g)+'</span></div><div class="guide-actions"><button class="listen" id="sg-suri" type="button">🎙️ '+T('సూరి వినండి','Hear Suri')+'</button><button class="listen" id="sg-giri" type="button">🎙️ '+T('గిరి వినండి','Hear Giri')+'</button></div></section>';
+modal.querySelector('#sg-suri').onclick=()=>speak('suri');modal.querySelector('#sg-giri').onclick=()=>speak('giri');modal.querySelector('#sg-close').onclick=close;}
+function speak(who){const x=dialogue(),msg=who==='suri'?x.s:x.g,locale=lang()==='te'?'te-IN':'en-IN';if(typeof window.dmbSpeak==='function')window.dmbSpeak(msg,locale,null,who);else if(typeof window.say==='function')window.say(msg,locale,null,who);else if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg);u.lang=locale;speechSynthesis.speak(u);}}
+function open(){render();modal.classList.add('open');fab.setAttribute('aria-expanded','true');modal.querySelector('#sg-close').focus();}
+function close(){modal.classList.remove('open');fab.setAttribute('aria-expanded','false');if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();else if('speechSynthesis'in window)speechSynthesis.cancel();fab.focus();}
+const key='dmb.sg.floating.position';let drag=null,moved=false;
+function place(l,t){const r=fab.getBoundingClientRect(),p={left:Math.max(0,Math.min(innerWidth-r.width,l)),top:Math.max(0,Math.min(innerHeight-r.height,t))};fab.style.left=p.left+'px';fab.style.top=p.top+'px';fab.style.right='auto';fab.style.bottom='auto';try{localStorage.setItem(key,JSON.stringify(p))}catch(_){}}
+try{const p=JSON.parse(localStorage.getItem(key)||'null');if(p&&Number.isFinite(p.left)&&Number.isFinite(p.top)){fab.style.left=p.left+'px';fab.style.top=p.top+'px';fab.style.right='auto';fab.style.bottom='auto'}}catch(_){}
+fab.onpointerdown=e=>{if(e.button!==undefined&&e.button!==0)return;const r=fab.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,l:r.left,t:r.top,id:e.pointerId};moved=false;try{fab.setPointerCapture(e.pointerId)}catch(_){}};
+fab.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)>5||Math.abs(dy)>5)moved=true;if(moved)place(drag.l+dx,drag.t+dy)};
+function end(e){if(drag&&(!e||drag.id===e.pointerId)){if(moved){const r=fab.getBoundingClientRect();place(r.left,r.top)}drag=null}}
+fab.onpointerup=end;fab.onpointercancel=end;fab.onclick=e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false;return}open()};
+modal.onclick=e=>{if(e.target===modal)close()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+window.addEventListener('hashchange',()=>{if(modal.classList.contains('open'))render()});window.addEventListener('storage',e=>{if(e.key==='dmb.language'&&modal.classList.contains('open'))render()});
+document.addEventListener('click',e=>{if(profile()&&e.target.closest('[data-profile-tab]')&&modal.classList.contains('open'))render()});
+window.addEventListener('resize',()=>{if(fab.style.left){const r=fab.getBoundingClientRect();place(r.left,r.top)}});
+document.body.append(fab,modal);
 })();
