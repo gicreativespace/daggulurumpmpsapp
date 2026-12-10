@@ -13,8 +13,11 @@ const profiles=()=>window.DMB_GREAT_PERSONALITIES||[];
 const inspirations=()=>window.DMB_INSPIRATION||[];
 const normalize=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 function metaFor(bio){
- const n=normalize(bio&&bio.name);
- return inspirations().find(p=>normalize(p.name)===n)||null;
+ const n=normalize(bio&&bio.name),list=inspirations();
+ const exact=list.find(p=>normalize(p.name)===n);
+ if(exact)return exact;
+ const close=list.filter(p=>{const q=normalize(p.name);return q&&(n.includes(q)||q.includes(n));});
+ return close.length===1?close[0]:null;
 }
 function dateISO(s){
  const v=String(s||'');
