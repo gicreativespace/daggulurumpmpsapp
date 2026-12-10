@@ -1,12 +1,11 @@
-/* Digital Mana Badi shared voice engine — Suri & Giri male; general narration female. */
+/* Digital Mana Badi shared voice engine — one shared male voice profile across the app. */
 (function(){
   'use strict';
   const synth=window.speechSynthesis||null;
   let sequence=0;
   const maleHints=/\bmale\b|\bman\b|\bboy\b|ravi|prabhat|madhur|aarav|arjun|amit|rahul|veer|daniel|george|david|mark/i;
-  const femaleHints=/\bfemale\b|\bwoman\b|\bgirl\b|priya|neha|aditi|swara|rhea|samantha|susan|zira|heera/i;
   const negativeFemale=/female|woman|girl/i;
-  const negativeMale=/\bmale\b|\bman\b|\bboy\b/i;
+  const selectedVoiceByLocale=new Map();
   function cleanSpeechText(value){
     let text=String(value==null?'':value).normalize('NFC');
     text=text.replace(/https?:\/\/\S+/gi,' ');
@@ -30,23 +29,19 @@
     if(/^en/i.test(raw))return 'en-IN';
     return (window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN';
   }
-  function chooseVoice(voices,locale,character){
+  function chooseVoice(voices,locale){
+    const cached=selectedVoiceByLocale.get(locale);
+    if(cached&&voices.includes(cached))return cached;
     const prefix=locale.slice(0,2).toLowerCase();
     const local=voices.filter(v=>v&&v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(prefix));
     if(!local.length)return null;
     const exact=local.filter(v=>v.lang.replace('_','-').toLowerCase()===locale.toLowerCase());
     const pool=exact.length?exact:local;
-    const mascot=character==='suri'||character==='giri';
-    if(mascot){
-      // Both mascots use one shared voice. Prefer voices whose names identify a male speaker.
-      const explicitMale=pool.find(v=>maleHints.test(v.name||'')&&!negativeFemale.test(v.name||''));
-      if(explicitMale)return explicitMale;
-      // If the platform does not label gender, use a neutral locale voice rather than
-      // explicitly selecting a voice labelled female. Browser voices vary by device.
-      return pool.find(v=>!negativeFemale.test(v.name||''))||null;
-    }
-    return pool.find(v=>femaleHints.test(v.name||'')&&!negativeMale.test(v.name||''))||
-      pool.find(v=>!negativeMale.test(v.name||''))||pool[0];
+    // One male-labelled voice per language is reused by Suri, Giri and narration.
+    const selected=pool.find(v=>maleHints.test(v.name||'')&&!negativeFemale.test(v.name||''))||
+      pool.find(v=>!negativeFemale.test(v.name||''))||null;
+    if(selected)selectedVoiceByLocale.set(locale,selected);
+    return selected;
   }
   function speak(value,requested,callback,character){
     let who=(character==='suri'||character==='giri')?character:'other';
@@ -72,9 +67,9 @@
     const utterance=new SpeechSynthesisUtterance(text);
     utterance.lang=locale;
     utterance.volume=1;
-    utterance.rate=who==='other'?1.0:0.94;
-    // Keep Suri and Giri on the same male voice profile and pitch.
-    utterance.pitch=who==='other'?1.04:0.98;
+    // Same speaking profile for Suri, Giri and all narration.
+    utterance.rate=0.95;
+    utterance.pitch=0.94;
     const timeout=Math.min(60000,Math.max(6000,text.length*300));
     let started=false;
     const finishTimer=setTimeout(done,timeout);
@@ -84,7 +79,7 @@
       if(id!==sequence||started)return;
       const voices=synth.getVoices?synth.getVoices():[];
       if(!voices.length&&attempt<4){setTimeout(()=>start(attempt+1),150);return;}
-      const selected=chooseVoice(voices,locale,who);
+      const selected=chooseVoice(voices,locale);
       if(selected)utterance.voice=selected;
       started=true;
       try{synth.speak(utterance);}catch(e){clearTimeout(finishTimer);done();}
