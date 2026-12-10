@@ -180,6 +180,10 @@ window.dmbShowDailyMedal=function(k,score,kind){
  try{localStorage.setItem(key(),JSON.stringify(st));}catch(e){}
  try{if(typeof S!=='undefined'&&S.dailyMedals)S.dailyMedals[String(k)]=record;}catch(e){}
  renderGifts();
+ // Preserve legacy award/save logic, but prevent its old modal flashing
+ // while the premium celebration content is being prepared.
+ const legacyModal=document.getElementById('dmb-daily-medal-modal');
+ if(legacyModal)legacyModal.style.display='none';
  renderMedalCelebration(String(k),kind,record);
  return true;
 };
