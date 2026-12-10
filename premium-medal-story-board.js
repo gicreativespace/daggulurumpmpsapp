@@ -126,12 +126,13 @@ function wrapAward(){
  if(typeof original!=='function'||original.__premiumWrapped)return false;
  const wrapped=function(k,score){
   const result=original.apply(this,arguments);
-  if(result)setTimeout(()=>{
+  if(result){
    const pair=pairForKey(k);
-   if(pair.items.length!==2)return;
-   persistAssignment(String(k),pair);
-   renderAward(String(k),pair);
-  },90);
+   if(pair.items.length===2){
+    persistAssignment(String(k),pair);
+    renderAward(String(k),pair);
+   }
+  }
   return result;
  };
  wrapped.__premiumWrapped=true;window.dmbShowDailyMedal=wrapped;return true;
