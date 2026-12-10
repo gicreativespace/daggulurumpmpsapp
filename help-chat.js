@@ -57,10 +57,10 @@
     if(page==='day'&&c>=3){
       lines=isTe()?[
         {who:'సూరి',text:'ముందుగా English, Maths లేదా తెలుగు సబ్జెక్ట్‌లో ఒకదాన్ని ఎంచుకో. 🔊 బటన్ నొక్కితే ప్రశ్న లేదా పదం వినిపిస్తుంది.'},
-        {who:'గిరి',text:'సరైన జవాబు ఎంచుకుంటే ఆకుపచ్చ గుర్తు వస్తుంది. తప్పైతే ఎరుపు రంగులో చూపిస్తుంది; మళ్లీ ప్రయత్నించవచ్చు. మొదటి ప్రయత్నంలోనే సరైన జవాబుకు ⭐ స్కోరు వస్తుంది. Stream స్థాయిలో టీచర్ సహాయంతో, Mountain మరియు Sky స్థాయిల్లో నువ్వే స్వయంగా ఆడవచ్చు.'}
+        {who:'గిరి',text:'సరైన జవాబు ఎంచుకుంటే ఆకుపచ్చ ✅ గుర్తు వస్తుంది. తప్పు జవాబు ఎంచుకుంటే ఎరుపు రంగులో చూపిస్తుంది; మళ్లీ ప్రయత్నించవచ్చు. మొదటి ప్రయత్నంలోనే సరైన జవాబుకు ⭐ స్కోరు వస్తుంది. ప్రతి ఆట పక్కన 🌊 Stream, ⛰️ Mountain, ☁️ Sky గ్రూపు గుర్తు ఉంటుంది. 🌊 Stream పిల్లలు టీచర్‌తో కలిసి ఆడతారు. ⛰️ Mountain, ☁️ Sky పిల్లలు సొంతంగా ఆడవచ్చు.'}
       ]:[
         {who:'Suri',text:'First, choose a subject: English, Maths or Telugu. Press the 🔊 button to hear the question or word.'},
-        {who:'Giri',text:'A correct answer is marked in green. If it is wrong, it is marked in red and you can try again. ⭐ Stars are counted only when you get it right on your first attempt. At Stream level, play with your teacher; at Mountain and Sky levels, play independently.'}
+        {who:'Giri',text:'A correct answer is marked with a green ✅. A wrong answer is marked in red, and you can try again. ⭐ Stars are counted only when you get it right on your first attempt. Each game shows its group marker: 🌊 Stream, ⛰️ Mountain or ☁️ Sky. 🌊 Stream students play with their teacher. ⛰️ Mountain and ☁️ Sky students can play independently.'}
       ];
       msg=lines.map(function(x){return x.who+': '+x.text;}).join(' ');
     }
