@@ -976,6 +976,27 @@ function writer(kind,i){
 function days(){const t=today();let m='',x='';DAYS.forEach((d,i)=>{const mo=d.date.slice(3,10);if(mo!==m){if(m)x+='</div>';m=mo;x+=`<h3 class="wk">📅 ${( {'12-2026':'డిసెంబర్ 2026','01-2027':'జనవరి 2027','02-2027':'ఫిబ్రవరి 2027','03-2027':'మార్చి 2027'} )[mo]||mo}</h3><div class="dg">`}x+=`<a href="#day/${d.d}" class="${S.days[d.d]?'ok':''} ${i===t?'now':''}"><span>${d.em}</span>Day ${d.d}<small>${sdate(d.date)}</small></a>`});
 app.innerHTML=`<div class="top"><b>75 రోజుల కార్యాచరణ</b><small style="display:block;font-size:13px;color:var(--muted);margin-top:4px">☀️ ${APP_LANG==='te'?'ఈరోజు':'Today'}: ${new Date().toLocaleDateString(APP_LANG==='te'?'te-IN':'en-IN',{day:'numeric',month:'long',year:'numeric'})}</small></div><input class="srch" type="number" min="1" max="75" placeholder="Day సంఖ్య టైప్ చేయండి (1–75)" onchange="if(this.value>=1&&this.value<=75)location.hash='day/'+this.value">${x}</div>`}
 const SUB={en:['English','12.55–1.30 & 1.35–1.50 pm (50 min)','🔤'],ma:['Maths','1.50–2.10 & 2.20–2.45 pm (45 min)','🔢'],te:['తెలుగు','2.45–3.30 pm (45 min)','అ']},LV=['🌊 Stream','⛰️ Mountain','☁️ Sky'];
+/* Calendar-only speech: mirror the simple native TTS used by moral stories. */
+function calendarSpeechText(value){
+ let text=String(value==null?'':value);
+ if(APP_LANG==='te')text=text.replace(/\bGamification\b/gi,'ఆట');
+ return typeof window.dmbCleanSpeechText==='function'?window.dmbCleanSpeechText(text):text.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF]/gu,' ').replace(/\s+/g,' ').trim();
+}
+function calendarPlanSpeech(row){
+ const labels=APP_LANG==='te'?['ప్రవాహం','పర్వతం','ఆకాశం']:['Stream','Mountain','Sky'];
+ return [calendarSpeechText(row[0]),...row.slice(1).map((part,index)=>((labels[index]||'')+': '+calendarSpeechText(part)))].filter(Boolean).join('. ');
+}
+function sayCalendar(value){
+ const text=calendarSpeechText(value),synth=window.speechSynthesis;
+ if(!text||!synth||window.GI_MUTE||typeof SpeechSynthesisUtterance==='undefined')return;
+ try{
+  synth.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang=APP_LANG==='te'?'te-IN':'en-IN';
+  utterance.rate=.92;
+  synth.speak(utterance);
+ }catch(error){}
+}
 const startG=i=>{window._activeFlow=true;window._activeGameIndex=i;window._activeRewardKey=`${window._activeDay||1}_${window._activeSub||'en'}_${i}`;window._games[i][3]()};
 function advanceTask(){
  clearTimeout(window._dmbAdvanceTimer);
@@ -988,13 +1009,13 @@ function advanceTask(){
  location.hash=`#day/${dayNo}`;
 }
 function day(n,sub){n=Math.min(75,Math.max(1,+n||1));const d=DAYS[n-1];sub=SUB[sub]?sub:'en';document.body.dataset.dmbSubject=sub;window._activeDay=n;window._activeSub=sub;const s=d[sub],gm=gamesFor(d,sub);window._games=gm;
-const ch=(s.chips||[]).map(c=>`<span class="chip" data-t="${esc(c[1])}" onclick="say(this.dataset.t)">${c[0]}</span>`).join('');
+const ch=(s.chips||[]).map(c=>`<span class="chip" data-t="${esc(c[1])}" onclick="sayCalendar(this.dataset.t)">${c[0]}</span>`).join('');
 app.innerHTML=`<div class="top"><a href="#days" aria-label="All days">⬅</a><b>Day ${d.d} ${d.em}<small style="display:block;font-size:13px;color:var(--muted)">${d.wd} · ${sdate(d.date)} (${d.date})</small></b></div>
 <div class="tabs">${Object.keys(SUB).map(k=>`<a class="${k===sub?'on':''}" href="#day/${n}/${k}">${SUB[k][2]} ${SUB[k][0]}</a>`).join('')}</div>
 <p style="margin:0 0 8px;font-size:13px;font-weight:700;color:var(--gd)">⏰ ${SUB[sub][1]}</p>
-<div class="card"><h4><span>📌 నేటి అంశాలు</span><button class="sp" data-t="${esc(s.note)}" onclick="say(this.dataset.t)" aria-label="Listen">🔊</button></h4><div style="font-weight:700">${s.note}</div><div class="chips" style="margin-top:10px">${ch}</div><small style="margin-top:8px">👆 తాకితే వినిపిస్తుంది</small></div>
+<div class="card"><h4><span>📌 నేటి అంశాలు</span><button class="sp" data-t="${esc(s.note)}" onclick="sayCalendar(this.dataset.t)" aria-label="Listen">🔊</button></h4><div style="font-weight:700">${s.note}</div><div class="chips" style="margin-top:10px">${ch}</div><small style="margin-top:8px">👆 తాకితే వినిపిస్తుంది</small></div>
 <div class="card"><h4><span>🎮 ఆటలు &amp; కృత్యాలు</span></h4><div class="games">${gm.map((g,i)=>`<button id="dmb-activity-${i}" class="gbtn" onclick="startG(${i})">${S.taskRewards[`${d.d}_${sub}_${i}`]?'<span class="dmb-activity-check" aria-label="Completed">✓</span>':''}<span class="e">${g[0]}</span><b>${g[1]}</b><small>${g[2]}</small></button>`).join('')}</div></div>
-${(s.plan||[]).map(r=>`<div class="card"><h4><span>${r[0]}</span><button class="sp" data-t="${esc(r[0]+'. '+r.slice(1).map((t,i)=>LV[i]+': '+t).join(' '))}" onclick="say(this.dataset.t)" aria-label="Listen">🔊</button></h4>${r.slice(1).map((t,i)=>`<p class="l${i}"><b>${r.length===4?LV[i]:''}</b> ${t}</p>`).join('')}</div>`).join('')}
+${(s.plan||[]).map(r=>`<div class="card"><h4><span>${r[0]}</span><button class="sp" data-t="${esc(calendarPlanSpeech(r))}" onclick="sayCalendar(this.dataset.t)" aria-label="Listen">🔊</button></h4>${r.slice(1).map((t,i)=>`<p class="l${i}"><b>${r.length===4?LV[i]:''}</b> ${t}</p>`).join('')}</div>`).join('')}
 <div class="row" style="margin-top:14px"><button class="btn${S.days[d.d]?' btn2':''}" id="fn">${S.days[d.d]?'✔ Day completed':'Mark day complete (+3 ⭐)'}</button></div>
 <div class="row" style="margin-top:12px">${n>1?`<a class="btn2" href="#day/${n-1}/${sub}">⬅ Day ${n-1}</a>`:''}${n<75?`<a class="btn2" href="#day/${n+1}/${sub}">Day ${n+1} ➡</a>`:''}</div>`;
 $('#fn').onclick=()=>{if(!S.days[d.d]){S.days[d.d]=1;S.stars+=3;if(!S.dayRewards[d.d]){S.dayRewards[d.d]=1;S.coins=(S.coins||0)+10;}touch();save();if(window.dmbShowDailyMedal)window.dmbShowDailyMedal('day-'+d.d,3);day(n,sub);sgDayPraise();}}}
