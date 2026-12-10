@@ -20,7 +20,7 @@
     '#sg-help-modal{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:14px;background:#10291d78;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}#sg-help-modal.open{display:flex}',
     '#sg-help-modal .guide-card{width:min(100%,400px);border:2px solid #29945a;border-radius:25px;background:#fff;padding:17px 17px 16px;box-shadow:0 18px 48px #06190f45;text-align:center;animation:sg-pop .2s ease-out}',
     '#sg-help-modal .guide-mascots{height:125px;display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:0 auto 3px}#sg-help-modal .guide-mascots img{height:116px;max-width:43%;object-fit:contain;filter:drop-shadow(0 4px 5px #173e2820)}',
-    '#sg-help-modal h3{margin:3px 0 8px;color:#17633a;font-size:18px;font-weight:900;line-height:1.25}#sg-help-modal .guide-message{margin:0 auto 15px;max-width:340px;color:#25352b;font-size:14px;font-weight:750;line-height:1.55;min-height:43px}',
+    '#sg-help-modal h3{margin:3px 0 8px;color:#17633a;font-size:18px;font-weight:900;line-height:1.25}#sg-help-modal .guide-message{margin:0 auto 15px;max-width:340px;color:#25352b;font-size:14px;font-weight:750;line-height:1.55;min-height:43px;text-align:left}#sg-help-modal .guide-line{display:block;padding:8px 10px;margin:7px 0;background:#f3faf5;border:1px solid #d7eade;border-radius:12px}#sg-help-modal .guide-line b{color:#1b6b3a}',
     '#sg-help-modal .guide-actions{display:flex;justify-content:center;gap:8px}#sg-help-modal .guide-actions button{min-height:44px;flex:1;border-radius:15px;padding:8px 10px;font-family:inherit;font-size:14px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:0 3px 8px #163c2517}',
     '#sg-help-modal .listen{border:1.5px solid #c5ddcc;background:#fff;color:#17633a}#sg-help-modal .gotit{border:1.5px solid #17633a;background:linear-gradient(135deg,#279657,#17683c);color:#fff}',
     '#sg-help-modal button:focus-visible,#sg-help-fab:focus-visible{outline:3px solid #e9b63d;outline-offset:3px}',
@@ -53,25 +53,40 @@
       gifts:{title:L('ప్రేరణ గుర్తులు 🌟','Inspiration Badges 🌟'),message:L('ఒక వ్యక్తిని ఎంచుకుని వారి గురించి తెలుసుకోండి.','Choose a person and learn about them.')}
     };
     let found=pages[page]||{title:L('సూరి, గిరి సహాయం','Suri & Giri Help'),message:L('ఈ పేజీలోని అభ్యాసాన్ని పూర్తి చేయండి. ప్రతి ప్రయత్నంతో కొత్త విషయం నేర్చుకుంటారు!','Complete the activity on this page. Every effort helps you learn something new!')};
-    let msg=found.message;
+    let msg=found.message,lines=null;
+    if(page==='day'&&c>=3){
+      lines=isTe()?[
+        {who:'సూరి',text:'ముందుగా English, Maths లేదా తెలుగు సబ్జెక్ట్‌లో ఒకదాన్ని ఎంచుకో. 🔊 బటన్ నొక్కితే ప్రశ్న లేదా పదం వినిపిస్తుంది.'},
+        {who:'గిరి',text:'సరైన జవాబు ఎంచుకుంటే ఆకుపచ్చ గుర్తు వస్తుంది. తప్పైతే ఎరుపు రంగులో చూపిస్తుంది; మళ్లీ ప్రయత్నించవచ్చు. మొదటి ప్రయత్నంలోనే సరైన జవాబుకు ⭐ స్కోరు వస్తుంది. Stream స్థాయిలో టీచర్ సహాయంతో, Mountain మరియు Sky స్థాయిల్లో నువ్వే స్వయంగా ఆడవచ్చు.'}
+      ]:[
+        {who:'Suri',text:'First, choose a subject: English, Maths or Telugu. Press the 🔊 button to hear the question or word.'},
+        {who:'Giri',text:'A correct answer is marked in green. If it is wrong, it is marked in red and you can try again. ⭐ Stars are counted only when you get it right on your first attempt. At Stream level, play with your teacher; at Mountain and Sky levels, play independently.'}
+      ];
+      msg=lines.map(function(x){return x.who+': '+x.text;}).join(' ');
+    }
     if(c>=3&&['garden','tgarden','letters','smallletters','numbers','letter','small','number'].includes(page)){
       msg=L('3–5 తరగతుల విద్యార్థుల కోసం ఈ పేజీలోని అభ్యాసాలను పూర్తి చేయండి. పాఠంలోని ప్రశ్నలు, ఆటలు, సవాళ్లను ప్రయత్నించండి.','For Classes 3–5, complete the learning activities on this page. Try the lesson questions, games and challenges.');
     }
     if(c)msg+=L(' నువ్వు '+c+'వ తరగతిలో చదువుతున్నావు. శుభాకాంక్షలు!',' You are studying in Class '+c+'. All the best!');
-    return{title:found.title,message:msg};
+    return{title:found.title,message:msg,lines:lines};
   }
   function render(){
     const x=pageContext();
     fab.innerHTML='<span class="avatars" aria-hidden="true">'+(suri?'<img src="'+safe(suri)+'" alt="">':'')+(giri?'<img src="'+safe(giri)+'" alt="">':'')+'</span>';
     fab.setAttribute('aria-label',L('సూరి, గిరి సహాయం తెరవండి','Open Suri and Giri help'));fab.title=L('సూరి, గిరి సహాయం','Suri & Giri Help');
-    modal.innerHTML='<section class="guide-card" role="dialog" aria-modal="true" aria-labelledby="sg-guide-title" aria-describedby="sg-guide-message"><div class="guide-mascots">'+(suri?'<img src="'+safe(suri)+'" alt="Suri">':'')+(giri?'<img src="'+safe(giri)+'" alt="Giri">':'')+'</div><h3 id="sg-guide-title">'+x.title+'</h3><p class="guide-message" id="sg-guide-message">'+x.message+'</p><div class="guide-actions"><button class="listen" type="button" id="sg-guide-listen">'+L('🔊 వినండి','🔊 Listen')+'</button><button class="gotit" type="button" id="sg-guide-close">'+L('సరే ✓','Got it ✓')+'</button></div></section>';
+    modal.innerHTML='<section class="guide-card" role="dialog" aria-modal="true" aria-labelledby="sg-guide-title" aria-describedby="sg-guide-message"><div class="guide-mascots">'+(suri?'<img src="'+safe(suri)+'" alt="Suri">':'')+(giri?'<img src="'+safe(giri)+'" alt="Giri">':'')+'</div><h3 id="sg-guide-title">'+x.title+'</h3><p class="guide-message" id="sg-guide-message">'+(x.lines?x.lines.map(function(line){return '<span class="guide-line"><b>'+line.who+':</b> '+line.text+'</span>';}).join(''):x.message)+'</p><div class="guide-actions"><button class="listen" type="button" id="sg-guide-listen">'+L('🔊 వినండి','🔊 Listen')+'</button><button class="gotit" type="button" id="sg-guide-close">'+L('సరే ✓','Got it ✓')+'</button></div></section>';
     currentMessage=x.title+'. '+x.message;
     modal.querySelector('#sg-guide-listen').addEventListener('click',speakMessage);
     modal.querySelector('#sg-guide-close').addEventListener('click',close);
   }
   function speakMessage(){
-    if(typeof window.dmbSpeak==='function')window.dmbSpeak(currentMessage,isTe()?'te-IN':'en-IN',null,'giri');
-    else if(typeof window.say==='function')window.say(currentMessage,isTe()?'te-IN':'en-IN',null,'giri');
+    const x=pageContext(),locale=isTe()?'te-IN':'en-IN';
+    if(x.lines&&x.lines.length){
+      const speak=function(index){if(index>=x.lines.length)return;const line=x.lines[index],who=index===0?'suri':'giri';const next=function(){speak(index+1);};if(typeof window.dmbSpeak==='function')window.dmbSpeak(line.text,locale,next,who);else if(typeof window.say==='function')window.say(line.text,locale,next,who);else next();};
+      speak(0);return;
+    }
+    if(typeof window.dmbSpeak==='function')window.dmbSpeak(currentMessage,locale,null,'giri');
+    else if(typeof window.say==='function')window.say(currentMessage,locale,null,'giri');
   }
   function open(){render();modal.classList.add('open');fab.setAttribute('aria-expanded','true');modal.querySelector('#sg-guide-close').focus();}
   function close(){modal.classList.remove('open');fab.setAttribute('aria-expanded','false');if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();else if('speechSynthesis'in window)window.speechSynthesis.cancel();fab.focus();}
