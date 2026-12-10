@@ -33,7 +33,10 @@
       svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M13.6 22v-9.1h3.06l.46-3.55H13.6V7.08c0-1.03.29-1.73 1.76-1.73h1.88V2.17c-.33-.04-1.48-.14-2.82-.14-2.79 0-4.7 1.7-4.7 4.82v2.5H6.56v3.55h3.16V22h3.88Z"/></svg>'
     }
   ];
+  var ribbonMounted = false;
   function mountRibbon() {
+    if (ribbonMounted) return;
+    ribbonMounted = true;
     var style = document.createElement('style');
     style.id = 'dmb-social-ribbon-style';
     style.textContent = [
@@ -89,10 +92,16 @@
       var observer = new MutationObserver(renderHosts);
       observer.observe(document.body, { childList: true, subtree: true });
     }
+    window.addEventListener('pageshow', renderHosts);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) renderHosts();
+    });
+    renderHosts();
   }
   function start() {
     var path = location.pathname;
-    var isHomePage = path === '/' || path === 'index.html' || path.endsWith('/index.html');
+    /* GitHub Pages project sites open at /repository-name/, not only /index.html. */
+    var isHomePage = /(?:^|\\/)(?:index\\.html)?$/.test(path);
     var splash = document.getElementById('wel');
     if (isHomePage && splash && !splash.classList.contains('off')) {
       var splashObserver = new MutationObserver(function () {
