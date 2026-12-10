@@ -15,7 +15,7 @@
   css.id='sg-help-card-css';
   css.textContent=[
     '#sg-help-fab{position:fixed;right:13px;bottom:88px;z-index:80;display:flex;align-items:center;justify-content:center;width:52px;height:52px;min-height:52px;padding:3px;border:1.8px solid #24834d;border-radius:50%;background:linear-gradient(145deg,#fff 0%,#e8f6ed 100%);box-shadow:0 6px 18px #174b3533;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:box-shadow .18s}#sg-help-fab.sg-dragging{cursor:grabbing;transition:none}',
-    '#sg-help-fab:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 9px 22px #174b3540}#sg-help-fab .avatars{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}#sg-help-fab img{width:27px;height:39px;object-fit:contain}#sg-help-fab img+img{margin-left:-8px}',
+    '#sg-help-fab:hover{box-shadow:0 9px 22px #174b3540}#sg-help-fab .avatars{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}#sg-help-fab img{width:27px;height:39px;object-fit:contain}#sg-help-fab img+img{margin-left:-8px}',
     '#sg-help-fab:focus-visible{outline:3px solid #e9b63d;outline-offset:3px}',
     '#sg-help-modal{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:14px;background:#10291d78;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}#sg-help-modal.open{display:flex}',
     '#sg-help-modal .guide-card{width:min(100%,400px);border:2px solid #29945a;border-radius:25px;background:#fff;padding:17px 17px 16px;box-shadow:0 18px 48px #06190f45;text-align:center;animation:sg-pop .2s ease-out}',
