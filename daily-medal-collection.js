@@ -11,7 +11,7 @@ function scheduleDate(day){const d=(window.DAYS||[]).find(x=>Number(x.d)===Numbe
 function dayFromDate(k){const days=window.DAYS||[];const s=String(k||'').slice(0,10);const d=days.find(x=>x.date===s||x.date===s.split('-').reverse().join('-'));return d?Number(d.d):null}
 function entries(){
  const st=read(stateKey(),{}),daily=st.dailyMedals||{},moral=read('dmb_moral_story_progress_v1',{classes:{}}),md=((moral.classes||{})[String(cls())]||{}).days||{},map=new Map();
- Object.keys(daily).forEach(k=>{const v=daily[k];if(!/^day-\\d+$/.test(k)||!v||v.earned===false)return;const day=Number(v.scheduleDay)||Number(k.slice(4));if(!day)return;const e=map.get(day)||{day,calendar:false,moral:false};e.calendar=true;map.set(day,e)});
+ Object.keys(daily).forEach(k=>{const v=daily[k];if(!/^day-\d+$/.test(k)||!v||v.earned===false)return;const day=Number(v.scheduleDay)||Number(k.slice(4));if(!day)return;const e=map.get(day)||{day,calendar:false,moral:false};e.calendar=true;map.set(day,e)});
  Object.keys(md).forEach(k=>{const v=md[k];if(!v||!v.completed)return;const day=Number(k);if(!day||day>75)return;const e=map.get(day)||{day,calendar:false,moral:false};e.moral=true;map.set(day,e)});
  return [...map.values()].sort((a,b)=>a.day-b.day);
 }
