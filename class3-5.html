@@ -1242,6 +1242,7 @@ window.addEventListener('message',function(event){
 function days(){
   if(!journeyInfo.length){app.innerHTML='<div class="card">75 రోజుల డేటా లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</div>';return;}
   const monthNames={'12-2026':'డిసెంబర్ 2026','01-2027':'జనవరి 2027','02-2027':'ఫిబ్రవరి 2027','03-2027':'మార్చి 2027'};
+  const todayDay=(DAYS[today()]||{}).d||today()+1;
   let currentMonth='',html='';
   journeyInfo.forEach(function(row){
     const n=Number(row[0]),exam=journeyExams.has(n);
@@ -1252,11 +1253,11 @@ function days(){
       currentMonth=monthKey;
       html+='<h3 class="wk">📅 '+(monthNames[monthKey]||monthKey)+'</h3><div class="dg">';
     }
-    html+='<a href="#day/'+n+'" class="'+(S.days[n]?'ok ':'')+(exam?'test':'')+'"><span>'+(exam?'📝':'📚')+'</span>Day '+n+
+    html+='<a href="#day/'+n+'" class="'+(S.days[n]?'ok ':'')+(exam?'test ':'')+(n===todayDay?'now':'')+'"><span>'+(exam?'📝':'📚')+'</span>Day '+n+
       '<small>'+row[1]+'</small></a>';
   });
   if(currentMonth)html+='</div>';
-  app.innerHTML='<div class="top"><b>75 రోజుల కార్యాచరణ (3–5)</b></div>'+html;
+  app.innerHTML='<div class="top"><b>75 రోజుల కార్యాచరణ (3–5)</b><small style="display:block;font-size:13px;color:var(--muted);margin-top:4px">☀️ '+(APP_LANG==='te'?'ఈరోజు':'Today')+': '+new Date().toLocaleDateString(APP_LANG==='te'?'te-IN':'en-IN',{day:'numeric',month:'long',year:'numeric'})+'</small></div>'+html;
 }
 
 async function day(n){
