@@ -936,7 +936,7 @@ function home(){
     ?(APP_LANG==='te'?'నమస్తే పిల్లలు, నా పేరు గిరి.':'Hello children, my name is Giri.')
     :(APP_LANG==='te'?'స్వాగతం పిల్లలు, నా పేరు సూరి.':'Welcome children, my name is Suri.');
 
-  const j=journeyInfo[today()], t=j?{d:j[0],date:j[1],wd:j[2],em:journeyExams.has(j[0])?'📝':'🧭',en:{note:j[3]},ma:{note:j[4]},te:{note:j[4]},test:journeyExams.has(j[0])?1:0}:DAYS[today()], dc=Object.keys(S.days).length, tc=Object.keys(S.tests).length, rk=getRank();const dp=S.dailyProgress[dk()]||{},dailyPct=S.daily[dk()]?100:Math.round((dp.q||0)/5*100);
+  const j=journeyInfo[today()], t=j?{d:j[0],date:j[1],wd:j[2],em:journeyExams.has(j[0])?'📝':'🧭',en:{note:j[3]},ma:{note:j[4]},te:{note:j[4]},test:journeyExams.has(j[0])?1:0}:DAYS[today()], dc=Object.keys(S.days).length, tc=Object.keys(S.tests).length, rk=getRank();
   app.innerHTML=`
   <div class="card school">
     <div class="sch-wrap">
@@ -972,7 +972,7 @@ function home(){
   <div class="grid2">
     <a class="card" href="#day/${t.d}"><small>ఈరోజు · ${sdate(t.date)}</small><b>Day ${t.d} ${t.em}</b><span style="font-size:13.5px;color:var(--muted)">${t.en.note}</span></a>
     <a class="card" href="#quest"><small>🏔️ ప్రయాణం &amp; Skill Arena</small><b>${rk.name}</b><span style="font-size:13.5px;color:var(--muted)">60s ORF · Tables · Currency Shop · Stories</span></a>
-    <a class="card" href="#rewards"><small>Progress</small><b>${dc}/75 days · 📝 ${tc}/14</b><span style="font-size:13.5px;color:var(--muted)">🌱 ${S.streak} day streak</span></a><a class="card" href="#daily"><small>${APP_LANG==='te'?'నేటి Daily Progress':'Today’s Daily Progress'}</small><b>${dailyPct}%</b><div class="bar"><i style="width:${dailyPct}%"></i></div></a>
+    <a class="card" href="#rewards"><small>Progress</small><b>${dc}/75 days · 📝 ${tc}/14</b><span style="font-size:13.5px;color:var(--muted)">🌱 ${S.streak} day streak</span></a>
   </div>`;
   const talk=(el,who)=>{if(!el)return;const go=()=>{document.querySelectorAll('.char-col').forEach(c=>c.classList.remove('talking'));el.classList.add('talking');const lang=APP_LANG==='te'?'te-IN':'en-IN';say(fixedHomeIntro(who),lang,()=>say(dailyHomeSpoken(who),lang,()=>el.classList.remove('talking'),who),who)};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}};
   talk($('#su-col'),'suri');
@@ -1095,45 +1095,6 @@ function day(n,sub){
   };
 }
 
-/* ---- DAILY 5-QUESTION CHALLENGE (Grades 3–5) ---- */
-function mul(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function daily(){
-  const k=dk(), r=mul([...k].reduce((a,c)=>a*31+c.charCodeAt(0)|0,11)), ri=(a,b)=>a+Math.floor(r()*(b-a+1)), sh=a=>a.map(v=>[r(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-  const a1=ri(24,78), b1=ri(15,49), ans1=String(a1+b1);
-  const a2=ri(55,98), b2=ri(14,45), ans2=String(a2-b2);
-  const m1=ri(3,9), m2=ri(3,9), ans3=String(m1*m2);
-  const ts=TEST_SETS[String((ri(1,5)))];
-  const enq=ts.en_story.qs[0], teq=ts.te_story.qs[0];
-  const qs=[
-    {p:`<b>${a1} + ${b1} = ?</b>`, say:`${a1} plus ${b1}`, a:ans1, o:sh([ans1,String(+ans1+10),String(+ans1-2)]), l:'en-IN'},
-    {p:`<b>${a2} − ${b2} = ?</b>`, say:`${a2} minus ${b2}`, a:ans2, o:sh([ans2,String(+ans2+5),String(Math.max(1,+ans2-4))]), l:'en-IN'},
-    {p:`<b>${m1} × ${m2} = ?</b>`, say:`${m1} times ${m2}`, a:ans3, o:sh([ans3,String(+ans3+m1),String(Math.max(2,+ans3-m1))]), l:'en-IN'},
-    {p:`📖 ${ts.en_story.t}<br><small>${enq[0]}</small>`, say:enq[0], a:enq[1], o:sh(enq[2]), l:'en-IN', sm:1},
-    {p:`📖 ${ts.te_story.t}<br><small>${teq[0]}</small>`, say:teq[0], a:teq[1], o:sh(teq[2]), l:'te-IN', sm:1}
-  ];
-  let saved=S.dailyProgress[k]||{},q=Math.max(0,Math.min(5,Number(saved.q)||0)),sc=Math.max(0,Number(saved.sc)||0),had=S.daily[k];
-if(had){if(!S.dailyProgress[k]){S.dailyProgress[k]={q:5,sc:Number(had.sc)||0,completed:true};save();}const te=(window.__DMB_LANG||'te')==='te';app.innerHTML='<div class="card" style="text-align:center"><div class="big">🏅</div><h3>'+(te?'ఈరోజు టాస్క్ పూర్తయింది!':"Today's Task Completed!")+'</h3><p>'+(te?'రేపు మళ్లీ వచ్చి పాల్గొనండి.':'Come back tomorrow and join again.')+'</p><div class="bar"><i style="width:100%"></i></div><b>100%</b><p id="daily-medal-status">'+(S.dailyMedals[k]?(te?'ఈరోజు విజయ పతకం పొందారు!':'Today’s medal earned!'):'')+'</p><button class="btn" id="daily-retry">'+(te?'ఈరోజు మళ్లీ ప్రయత్నించండి':'Try Again Today')+'</button></div>';const retry=document.getElementById('daily-retry');if(retry)retry.onclick=()=>{q=0;sc=0;ask();};/* Daily exercise does not award the calendar medal. */return;}
-  function ask(){
-    if(q>=5){
-      const fresh=!S.daily[k];if(fresh){S.daily[k]={sc,completedAt:Date.now()};S.dailyProgress[k]={q:5,sc,completed:true,completedAt:Date.now()};S.stars+=sc;touch();save();}
-      const p=sgRandomPraise(),inspiration=window.dmbPickInspiration?window.dmbPickInspiration():null,wish=inspiration?((window.__DMB_LANG||'te')==='te'?inspiration.wish.te:inspiration.wish.en):'',imgs=[document.getElementById('su'),document.getElementById('gi')],shot=imgs[p.who==='giri'?1:0]?.src||'';
- app.innerHTML=`<div class="card" style="text-align:center"><div class="big">🏆</div><img src="${shot}" alt="${p.who}" style="width:138px;height:auto;margin:auto;display:block;filter:drop-shadow(0 6px 10px rgba(27,107,58,.15))"><div class="bar"><i style="width:100%"></i></div><b>100%</b><div class="q">Score ${sc}/5 ${sc>=4?'🎉':'👍'}</div><b>${p.line}</b><p>${fresh?'+'+sc+' ⭐ added':'Practice round, stars already earned today'}</p>${inspiration?`<div class="inspiration-note"><b>${inspiration.person.name}</b><p>${wish}</p></div>`:''}<button class="btn" onclick="location.hash='#day/'+DAYS[today()].d">${(window.__DMB_LANG||'te')==='te'?'తర్వాతి అభ్యాసానికి వెళ్దాం':'Continue learning'} ➡</button></div>`;
- say(p.line,(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN',null,p.who);/* Daily exercise does not award the calendar medal. */
- window._dailyAdvanceTimer=setTimeout(()=>{if(location.hash==='#daily')location.hash='#day/'+DAYS[today()].d},6500);return
-    }
-    const pct=had?100:Math.round(q/5*100),z=qs[q];
-    app.innerHTML=`<div class="top"><b>${had?'Retry':'డైలీ సవాల్'} ${q+1}/5</b><span class="pill">${pct}%</span></div>
-    <div class="card"><div class="bar"><i style="width:${pct}%"></i></div><div class="q">${z.p}</div><div class="opts" ${z.sm?'style="grid-template-columns:1fr"':''}>${z.o.map(o=>`<button data-l="${esc(o)}" ${z.sm?'style="font-size:19px;padding:12px"':''}>${o}</button>`).join('')}</div></div>`;
-    say(z.say,z.l);
-    document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
-      const ok=b.dataset.l===z.a; b.classList.add(ok?'ok':'no');
-      if(ok)sc++; else document.querySelectorAll('.opts button').forEach(x=>{if(x.dataset.l===z.a)x.classList.add('ok')});q++;if(!had){S.dailyProgress[k]={q,sc,updatedAt:Date.now()};save();}say(ok?'Correct!':'Try next one','en-IN');document.querySelectorAll('.opts button').forEach(x=>x.onclick=null);setTimeout(ask,1200);
-    });
-  }
-  ask();
-}
-
-/* ---- REWARDS & BADGES ---- */
 function inspirationPanel(){
  const people=window.DMB_INSPIRATION||[],wishes=window.DMB_INSPIRATION_WISHES||[];
  if(!people.length||!wishes.length)return '';
@@ -1151,7 +1112,7 @@ function inspirationPanel(){
 }
 
 function rewards(){
- const dc=Object.keys(S.days).length,tc=Object.keys(S.tests).length,dd=Object.keys(S.daily).length,rk=getRank();
+ const dc=Object.keys(S.days).length,tc=Object.keys(S.tests).length,rk=getRank();
  const badges=[
   ['🌊','సెలయేరు యోధుడు','10+ ⭐ సంపాదించారు',S.stars>=10],
   ['⛰️','పర్వత ఆరోహకుడు','50+ ⭐ సంపాదించారు',S.stars>=50],
@@ -1166,7 +1127,7 @@ function rewards(){
   <div class="card"><small>Stars & Level</small><b>⭐ ${S.stars}</b><span style="font-size:13px;color:var(--gd);font-weight:800">${rk.name}</span></div>
   <div class="card"><small>Reward Coins</small><b>🪙 ${S.coins||0}</b><span style="font-size:13px;color:var(--muted)">Earned from completed activities</span></div>
   <div class="card"><small>${rk.i<2?'Next Level':'Next Sky Milestone'}</small><b>${rk.remaining} ⭐ to go</b><div class="bar"><i style="width:${rk.pct}%"></i></div><span style="font-size:13px;color:var(--gd);font-weight:800">${rk.i===0?'Stream → Mountain':rk.i===1?'Mountain → Sky':'Sky · '+rk.next+' ⭐ milestone'}</span></div>
-  <div class="card"><small>Learning Streak</small><b>🌱 ${S.streak} days</b><span style="font-size:13px;color:var(--muted)">Daily challenges: ${dd}</span></div>
+  <div class="card"><small>Learning Streak</small><b>🌱 ${S.streak} days</b></div>
   <div class="card"><small>75 Days Completed</small><b>${dc}/75</b><div class="bar"><i style="width:${dc/75*100}%"></i></div></div>
   <div class="card"><small>Practice Tests (📝)</small><b>${tc}/14</b><div class="bar"><i style="width:${tc/14*100}%"></i></div></div>
  </div>
@@ -1296,7 +1257,7 @@ async function day(n){
 }
 /* ===== End 75-day Journey source ===== */
 
-const R={home,quest,days,day,daily,rewards,moralstory:window.dmbMoralStoryRender};
+const R={home,quest,days,day,rewards,moralstory:window.dmbMoralStoryRender};
 function route(){
   const[h,a,b]=(location.hash.slice(1)||'home').split('/');
   if(h!=='day')window._activeFlow=false;
@@ -1310,7 +1271,7 @@ addEventListener('hashchange',route);
 window.onpopstate=()=>{if($('#ov').style.display==='block')closeG()};
 route();
 
-const TIPS={home:['🏠 హోమ్','సూరి, గిరితో స్వాగతం'],quest:['🏔️ ప్రయాణం','Stream → Mountain → Sky & Skill Arena'],days:['📅 75 రోజులు','3–5 తరగతుల 75 రోజుల ఆటలు'],daily:['✏️ డైలీ','రోజుకు 5 ప్రశ్నలు'],rewards:['🏅 ప్రోత్సాహం & పతకాలు','స్టార్లు, బ్యాడ్జీలు, ప్రోగ్రెస్']};
+const TIPS={home:['🏠 హోమ్','సూరి, గిరితో స్వాగతం'],quest:['🏔️ ప్రయాణం','Stream → Mountain → Sky & Skill Arena'],days:['📅 75 రోజులు','3–5 తరగతుల 75 రోజుల ఆటలు'],daily:['📖 నీతి కథ','కథ చదివి జ్ఞానం పొందుదాం'],rewards:['🏅 ప్రోత్సాహం & పతకాలు','స్టార్లు, బ్యాడ్జీలు, ప్రోగ్రెస్']};
 let lp=0,tt=0;
 const tip=(k,lg)=>{const t=TIPS[k],e=$('#tip');if(!t)return;e.innerHTML=lg?`<b>${t[0]}</b><br>${t[1]}`:`<b>${t[0]}</b>`;e.className='on'+(lg?' lg':'');clearTimeout(tt);tt=setTimeout(()=>e.className='',lg?1800:1400)};
 document.querySelectorAll('#nav a').forEach(a=>{let T=0;a.onpointerdown=()=>{lp=0;T=setTimeout(()=>{lp=1;tip(a.dataset.k,1)},450)};a.onpointerup=a.onpointerleave=a.onpointercancel=()=>clearTimeout(T);a.onclick=e=>{if(lp){e.preventDefault();lp=0;return}tip(a.dataset.k,0)};a.oncontextmenu=e=>e.preventDefault()});
