@@ -27,8 +27,8 @@ const css=[
 if(!document.getElementById('dmb-ms-css')){const st=document.createElement('style');st.id='dmb-ms-css';st.textContent=css;document.head.appendChild(st)}
 if(!document.getElementById('dmb-ms-variants')){const vs=document.createElement('style');vs.id='dmb-ms-variants';vs.textContent='.dmb-ms-garden .dmb-ms-day{border-radius:18px;background:linear-gradient(160deg,#fff,#f1faf4)}.dmb-ms-garden .dmb-ms-hero{background:linear-gradient(135deg,#e2f7e9,#fff8e8)}.dmb-ms-journey .dmb-ms-day{border-radius:10px;border-left:4px solid #c7a85c}.dmb-ms-journey .dmb-ms-hero{background:linear-gradient(135deg,#edf3e9,#fdf2dc)}';document.head.appendChild(vs)}
 function shell(html){const root=document.querySelector('#app');if(root)root.innerHTML='<section class="dmb-ms '+(junior()?'dmb-ms-garden':'dmb-ms-journey')+'">'+html+'</section>';nav()}
-const icons=['🐦','🦁','🪓','🐢','🐑','🐜','🪵','🥚','🍇','🕊️','🐸','🌹','🐘','🐒','🦊','🧠','🦝','🐵','🕷️','🍲','🐕','🌾','🦀','🐦','🌳','🦚','⛰️','🤝','🐒','🌉','🐿️','🙏','🏹','🐘','🏹','🐦','💪','🛡️','⭐','🪔','👑','❓','🏔️','🕊️','🌊','🌊','🍚','📏','🍆','🧺','🕊️','✏️','🚩','⚔️','🏰','🐎','🧱','📚','🌅','🐍','🎶','🔥','🌳','🇮🇳','✊','🇮🇳','📚','🚀','🔬','🚀','🌌','🏑','🕊️','📜'];
-function art(d){return icons[(d-1)%icons.length]||'📖'}
+const icons=['🐦','🦁','🪓','🐢','🐑','🐜','🪵','🥚','🍇','🕊️','🐸','🌹','🐘','🐊','🦊','🤝','🦝','🐒','🕷️','🍲','🐕','🌾','🦀','🐦','🌳','🧈','🏔️','🤝','☀️','🐒','🐿️','🙏','🏹','🐘','🎯','🏹','🛡️','🛡️','⭐','🪔','🕊️','❓','⛰️','🕊️','🌊','🌊','🍚','📏','🍆','🧺','🕊️','✏️','🇮🇳','👑','📚','🏰','🐎','🧱','📚','🌅','🐍','🎶','🔥','🌳','🇮🇳','✊','📚','🚀','🔬','⚛️','🚀','🌌','🏑','🕊️','📜'];
+function art(d){return icons[d-1]||'📖'}
 function status(p){return p.completed?T('Completed','పూర్తయింది'):p.started?T('In progress','కొనసాగుతోంది'):T('Not started','ప్రారంభించలేదు')}
 function dateNumber(s){const p=String(s||'').split('-');return p.length===3?(+p[2])*10000+(+p[1])*100+(+p[0]):0}
 function calendarRows(){const src=Array.isArray(window.DAYS)?window.DAYS:(window.DMB_JOURNEY_INFO&&window.DMB_JOURNEY_INFO.info)||[];return src.map((x,i)=>({day:Number(x.d||x[0]||i+1),date:x.date||x[1]||'',em:x.em||'📖'})).filter(x=>x.day>0)}
@@ -46,7 +46,7 @@ function home(){
   }
   const isToday=x.day===todayDay;
   cards+='<button class="dmb-ms-day '+(p.completed?'done ':p.started?'progress ':'')+(isToday?'today':'')+'" data-day="'+x.day+'" aria-label="'+T('Day','రోజు')+' '+x.day+', '+esc(dateLabel(date))+'">'+
-   '<span class="ico">'+(row.em||'📖')+'</span><b>'+T('DAY','రోజు')+' '+String(x.day).padStart(2,'0')+'</b>'+
+   '<span class="ico">'+art(x.day)+'</span><b>'+T('DAY','రోజు')+' '+String(x.day).padStart(2,'0')+'</b>'+
    '<small class="date">'+esc(dateLabel(date))+'</small>'+
    (isToday?'<span class="today-tag">'+T('TODAY','ఈరోజు')+'</span>':'')+
    (p.completed?'<span class="state">✓ '+T('Done','పూర్తి')+'</span>':p.started?'<span class="state">'+T('In progress','కొనసాగుతోంది')+'</span>':'')+
