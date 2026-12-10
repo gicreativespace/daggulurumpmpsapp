@@ -596,18 +596,22 @@ function celebrate(msg,pts){
   $('#cele').classList.add('on');
   setTimeout(()=>$('#cele').classList.remove('on'),1500);
 }
-function finish(sc,n,arenaKey){
+function finish(sc,n,arenaKey,activityName){
  const bonus=sc>=Math.ceil(n*0.6)?2:1;
- if(arenaKey)S.arena[arenaKey]=(S.arena[arenaKey]||0)+1;
- const key=window._activeRewardKey||('game_'+(window._activeDay||1)+'_'+(window._activeSub||'en'));
- if(!S.taskRewards[key]){S.taskRewards[key]=1;S.coins=(S.coins||0)+2;}
- S.stars+=bonus;touch();save();
+ const slug=String(arenaKey||activityName||'game').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'game';
+ const key=window._activeFlow&&window._activeRewardKey?window._activeRewardKey:'arena_'+slug+'_'+dk();
+ const first=!S.taskRewards[key];
+ if(first){
+   S.taskRewards[key]=1;S.coins=(S.coins||0)+2;S.stars+=bonus;
+   if(arenaKey)S.arena[arenaKey]=(S.arena[arenaKey]||0)+1;
+   touch();save();
+ }
  const p=sgRandomPraise(),inspiration=window.dmbPickInspiration?window.dmbPickInspiration():null;
  const wish=inspiration?((window.__DMB_LANG||'te')==='te'?inspiration.wish.te:inspiration.wish.en):'';
  const imgs=[document.getElementById('su'),document.getElementById('gi')],suri=imgs[0]?.src||'',giri=imgs[1]?.src||'';
  window._dmbTaskAdvanced=false;clearTimeout(window._dmbAdvanceTimer);
  const mascotMarkup='<div class="dmb-task-mascots">'+(suri?'<img src="'+suri+'" alt="Suri">':'')+(giri?'<img src="'+giri+'" alt="Giri">':'')+'</div>';
- gb.innerHTML=`<div class="big">🏆</div>${mascotMarkup}<div class="done">${p.who==='giri'?'🐘 గిరి':'🌟 సూరి'} · ${p.line}</div><div class="prompt">⭐ ${sc} / ${n} (+${bonus} ⭐) · 🪙 +2 coins</div>
+ gb.innerHTML=`<div class="big">🏆</div>${mascotMarkup}<div class="done">${p.who==='giri'?'🐘 గిరి':'🌟 సూరి'} · ${p.line}</div><div class="prompt">⭐ ${sc} / ${n} · ${first?'+'+bonus+' ⭐':'స్టార్లు ఇప్పటికే పొందారు'} · 🪙 ${first?'+2':'0'} coins</div>
  ${inspiration?`<div class="inspiration-note"><small>🌟 ${(window.__DMB_LANG||'te')==='te'?'ఈరోజు ప్రేరణ':'A little inspiration'}</small><b>${inspiration.person.name} · ${inspiration.person.field}</b><p>${wish}</p></div>`:''}
  <p style="font-weight:800;color:#287348">${(window.__DMB_LANG||'te')==='te'?'ప్రశంస విన్న తర్వాత తదుపరి పనికి వెళ్తాం.':'We will move to the next activity after the praise.'}</p>
  <button class="btn" style="background:#2fae4f;color:#fff" onclick="advanceTask()">➡ ${(window.__DMB_LANG||'te')==='te'?'తర్వాతి పని':'Next activity'}</button> <button class="btn back" onclick="replay()">🔁 ${(window.__DMB_LANG||'te')==='te'?'మళ్లీ ఆడు':'Play again'}</button>`;
@@ -621,7 +625,7 @@ function mcq(title,qsFn,o={}){
     let i=0, sc=0, locked=false;
     const Q=o.noshuf?qsFn():shuf(qsFn());
     function show(){
-      if(i>=Q.length)return finish(sc,Q.length,o.arenaKey);
+      if(i>=Q.length)return finish(sc,Q.length,o.arenaKey,title);
       const q=Q[i],ql=window.__DMB_LANG||'te',qp=q[ql==='te'?'pTe':'pEn']||q[ql==='te'?'qTe':'qEn']||q.p,qo=q[ql==='te'?'oTe':'oEn']||q.o,qa=q[ql==='te'?'aTe':'aEn']||q.a; locked=false;
       gb.innerHTML=`<div class="score">⭐ ${sc} / ${Q.length}</div>
       <div class="prog"><div style="width:${i/Q.length*100}%"></div></div>
@@ -631,7 +635,7 @@ function mcq(title,qsFn,o={}){
       <div class="opts" ${q.col1?'style="grid-template-columns:1fr"':''}>
         ${qo.map((x,k)=>`<button class="opt" data-k="${k}" style="font-size:${q.ofs||22}px">${x}</button>`).join('')}
       </div>`;
-      if(window.dmbReadQuestion)window.dmbReadQuestion(qp,qo,q.big);else if(q.say)setTimeout(()=>{if(!locked)say(q.say,q.lang)},220);
+      if(window.dmbReadQuestion)window.dmbReadQuestion(qp,qo,q.big,null,q.say);else if(q.say)setTimeout(()=>{if(!locked)say(q.say,q.lang)},220);
       gb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
         if(locked)return;
         const v=String(qo[b.dataset.k]);
@@ -683,9 +687,9 @@ function orfGame(title, text, lang, arenaKey){
         clearInterval(timerInt); running=false;
         const sec=Math.max(5,spent||30);
         const wcpm=Math.round((words/sec)*60);
-        if(arenaKey){S.arena[arenaKey]=(S.arena[arenaKey]||0)+1;}
-        S.stars+=2; touch(); save();
-        $('#tres').innerHTML=`🎉 శభాష్! ${words} పదాలు · ~${wcpm} WCPM (+2 ⭐ added)`;
+        const rewardKey='arena_orf_'+String(lang||'en').slice(0,2)+'_'+dk(),firstReward=!S.taskRewards[rewardKey];
+        if(firstReward){S.taskRewards[rewardKey]=1;S.stars+=2;S.coins=(S.coins||0)+1;if(arenaKey)S.arena[arenaKey]=(S.arena[arenaKey]||0)+1;touch();save();}
+        $('#tres').innerHTML=`🎉 శభాష్! ${words} పదాలు · ~${wcpm} WCPM (${firstReward?'+2 ⭐ · +1 🪙':'ఈరోజు రివార్డ్ ఇప్పటికే పొందారు'})`;
         say('శభాష్! చాలా బాగా చదివావు','te-IN');
       };
     }
@@ -781,7 +785,7 @@ function chartGame(title, arr){
         <button class="btn2" onclick="window._cm('rnd')">🎲 అక్కడక్కడ</button>
       </div>
       <div class="az">${list.map(c=>`<a href="javascript:void(0)" onclick="say('${c}','te-IN')">${c}</a>`).join('')}</div>
-      <div class="row" style="margin-top:14px"><button class="btn" onclick="finish(5,5)">✔ చార్ట్ పూర్తి (+2 ⭐)</button></div>`;
+      <div class="row" style="margin-top:14px"><button class="btn" onclick="finish(5,5,'chart')">✔ చార్ట్ పూర్తి (+2 ⭐)</button></div>`;
     }
     window._cm=m=>{mode=m;render();};
     render();
@@ -901,9 +905,13 @@ function gamesFor(d, sub){
 
 /* ---- Level Helper ---- */
 function getRank(){
-  if(S.stars>=150) return {i:2,name:'☁️ ఆకాశం (Sky)',next:300,pct:100};
-  if(S.stars>=50) return {i:1,name:'⛰️ పర్వతం (Mountain)',next:150,pct:Math.round((S.stars-50)/100*100)};
-  return {i:0,name:'🌊 సెలయేరు (Stream)',next:50,pct:Math.round(S.stars/50*100)};
+  const stars=Math.max(0,Number(S.stars)||0);
+  if(stars>=150){
+    const next=150+(Math.floor((stars-150)/50)+1)*50;
+    return {i:2,name:'☁️ ఆకాశం (Sky)',next,pct:Math.max(0,Math.min(100,Math.round((stars-(next-50))/50*100))),remaining:next-stars,milestone:true};
+  }
+  if(stars>=50)return {i:1,name:'⛰️ పర్వతం (Mountain)',next:150,pct:Math.max(0,Math.min(100,Math.round((stars-50)/100*100))),remaining:150-stars};
+  return {i:0,name:'🌊 సెలయేరు (Stream)',next:50,pct:Math.max(0,Math.min(100,Math.round(stars/50*100))),remaining:50-stars};
 }
 
 /* ---- SCREENS ---- */
@@ -984,7 +992,7 @@ function quest(){
       <div class="q-step ${rk.i===2?'act':''}"><span>☁️</span><b>ఆకాశం</b><small>Sky (150+ ⭐)</small></div>
     </div>
     <div class="bar"><i style="width:${rk.pct}%"></i></div>
-    <small style="display:block;margin-top:6px;color:var(--muted);font-weight:700">${rk.i<2?`తర్వాతి స్థాయికి ఇంకా ${Math.max(0,rk.next-S.stars)} ⭐ కావాలి!`:'🎉 మీరు అత్యున్నత ఆకాశం స్థాయికి చేరుకున్నారు!'}</small>
+    <small style="display:block;margin-top:6px;color:var(--muted);font-weight:700">${rk.i<2?`తర్వాతి స్థాయికి ఇంకా ${rk.remaining} ⭐ కావాలి!`:`ఆకాశ స్థాయిలో తదుపరి మైలురాయికి ఇంకా ${rk.remaining} ⭐ కావాలి!`}</small>
   </div>
   <div class="card">
     <h4><span>⚡ Skill Arena – ఎప్పుడైనా ఆడండి</span></h4>
@@ -1151,6 +1159,7 @@ function rewards(){
  <div class="grid2">
   <div class="card"><small>Stars & Level</small><b>⭐ ${S.stars}</b><span style="font-size:13px;color:var(--gd);font-weight:800">${rk.name}</span></div>
   <div class="card"><small>Reward Coins</small><b>🪙 ${S.coins||0}</b><span style="font-size:13px;color:var(--muted)">Earned from completed activities</span></div>
+  <div class="card"><small>${rk.i<2?'Next Level':'Next Sky Milestone'}</small><b>${rk.remaining} ⭐ to go</b><div class="bar"><i style="width:${rk.pct}%"></i></div><span style="font-size:13px;color:var(--gd);font-weight:800">${rk.i===0?'Stream → Mountain':rk.i===1?'Mountain → Sky':'Sky · '+rk.next+' ⭐ milestone'}</span></div>
   <div class="card"><small>Learning Streak</small><b>🌱 ${S.streak} days</b><span style="font-size:13px;color:var(--muted)">Daily challenges: ${dd}</span></div>
   <div class="card"><small>75 Days Completed</small><b>${dc}/75</b><div class="bar"><i style="width:${dc/75*100}%"></i></div></div>
   <div class="card"><small>Practice Tests (📝)</small><b>${tc}/14</b><div class="bar"><i style="width:${tc/14*100}%"></i></div></div>
