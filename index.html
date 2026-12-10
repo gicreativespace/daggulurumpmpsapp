@@ -458,6 +458,9 @@ function speak(text,who){
   }catch(e){}
 }
 function renderHome(){
+ const homeDialogue=(who)=>typeof window.dmbPickHomeDialogue==='function'
+   ?window.dmbPickHomeDialogue(who,lang==='te'?'te-IN':'en-IN')
+   :(who==='giri'?T('నా పేరు గిరి! నిన్ను నువ్వు నమ్ము!','My name is Giri! Believe in yourself!'):T('నా పేరు సూరి! నిన్ను నువ్వు నమ్ము!','My name is Suri! Believe in yourself!'));
  const app=$('#app');
  app.innerHTML=`
   <div class="card school">
@@ -477,11 +480,11 @@ function renderHome(){
   <section class="hero">
     <div class="char-stage">
       <div class="char-col" id="su-col" role="button" tabindex="0" aria-label="Suri">
-        <div class="dlg"><span class="dlg-txt">${T('స్వాగతం పిల్లలూ,<br>నేను సూరిని','Welcome, children!<br>I am Suri')}</span><span class="dlg-ic">🔊</span></div>
+        <div class="dlg"><span class="dlg-txt">${homeDialogue('suri')}</span><span class="dlg-ic">🔊</span></div>
         <div class="char-img-wrap"><img id="su" src="${IMG.suri}" alt="Suri"></div>
       </div>
       <div class="char-col" id="gi-col" role="button" tabindex="0" aria-label="Giri">
-        <div class="dlg"><span class="dlg-txt">${T('నమస్తే పిల్లలూ,<br>నేను గిరిని','Hello, children!<br>I am Giri')}</span><span class="dlg-ic">🔊</span></div>
+        <div class="dlg"><span class="dlg-txt">${homeDialogue('giri')}</span><span class="dlg-ic">🔊</span></div>
         <div class="char-img-wrap"><img id="gi" src="${IMG.giri}" alt="Giri"></div>
       </div>
     </div>
@@ -498,12 +501,19 @@ function renderHome(){
     <button class="btn xl" id="startLearning" ${selectedClass>=1&&selectedClass<=5?'':'disabled'}>▶ ${T('నేర్చుకోవడం ప్రారంభించు','Start Learning')}</button>
     <p class="class-help">${T('మీరు ఎంచుకున్న తరగతి ఈ పరికరంలో భద్రపరచబడుతుంది. అవసరమైతే తర్వాత మార్చుకోవచ్చు.','Your selected class is saved on this device. You can switch it later.')}</p>
   </section>`;
- const attach=(el,text,who)=>{
-   const go=()=>{document.querySelectorAll('.char-col').forEach(x=>x.classList.remove('talking'));el.classList.add('talking');const locale=APP_LANG==='te'?'te-IN':'en-IN';const phrase=typeof window.dmbPickHomeDialogue==='function'?window.dmbPickHomeDialogue(who,locale):text;speak(phrase,who);setTimeout(()=>el.classList.remove('talking'),Math.max(900,phrase.length*75));};
-   el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};
+ const attach=(el,who)=>{
+   const go=()=>{
+     document.querySelectorAll('.char-col').forEach(x=>x.classList.remove('talking'));
+     el.classList.add('talking');
+     const phrase=homeDialogue(who);
+     speak(phrase,who);
+     setTimeout(()=>el.classList.remove('talking'),Math.max(900,phrase.length*75));
+   };
+   el.onclick=go;
+   el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};
  };
- attach($('#su-col'),T('హాయ్ పిల్లలూ! నేను సూరిని. మీ తరగతి ఎంచుకుని నాతో కలిసి నేర్చుకుందాం!','Hello children! I am Suri. Choose your class and let us learn together!'),'suri');
- attach($('#gi-col'),T('నమస్తే పిల్లలూ! నేను గిరిని. మీ తరగతిని ఎంచుకుని “నేర్చుకోవడం ప్రారంభించండి” నొక్కండి. మనం కలిసి సరదాగా నేర్చుకుందాం!','Hello friends! I am Giri. Choose your class and tap Start Learning. Let us learn together!'),'giri');
+ attach($('#su-col'),'suri');
+ attach($('#gi-col'),'giri');
  document.querySelectorAll('.class-option').forEach(btn=>btn.onclick=()=>{
    selectedClass=Number(btn.dataset.class);
    document.querySelectorAll('.class-option').forEach(x=>{const on=x===btn;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on));});
