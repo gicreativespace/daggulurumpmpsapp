@@ -98,7 +98,7 @@ window.dmbOpenMedalStory=openStory;
 function persistAssignment(k,pair){
  const st=state();st.dailyMedals=st.dailyMedals||{};
  const old=st.dailyMedals[k]||{};
- const record=Object.assign({},old,{personIndex:pair.items[0]?.index||0,personIndexes:pair.items.map(x=>x.index),scheduleDay:pair.day});
+ const record=Object.assign({},old,{personIndexes:pair.items.map(x=>x.index),scheduleDay:pair.day});
  st.dailyMedals[k]=record;
  try{localStorage.setItem(key(),JSON.stringify(st));}catch(e){}
  try{if(typeof S!=='undefined'&&S.dailyMedals)S.dailyMedals[k]=record;}catch(e){}
