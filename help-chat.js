@@ -14,7 +14,7 @@
   const css=document.createElement('style');
   css.id='sg-help-card-css';
   css.textContent=[
-    '#sg-help-fab{position:fixed;right:13px;bottom:88px;z-index:80;display:flex;align-items:center;justify-content:center;width:52px;height:52px;min-height:52px;padding:3px;border:1.8px solid #24834d;border-radius:50%;background:linear-gradient(145deg,#fff 0%,#e8f6ed 100%);box-shadow:0 6px 18px #174b3533;cursor:pointer;transition:transform .18s,box-shadow .18s}',
+    '#sg-help-fab{position:fixed;right:13px;bottom:88px;z-index:80;display:flex;align-items:center;justify-content:center;width:52px;height:52px;min-height:52px;padding:3px;border:1.8px solid #24834d;border-radius:50%;background:linear-gradient(145deg,#fff 0%,#e8f6ed 100%);box-shadow:0 6px 18px #174b3533;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:box-shadow .18s}#sg-help-fab.sg-dragging{cursor:grabbing;transition:none}',
     '#sg-help-fab:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 9px 22px #174b3540}#sg-help-fab .avatars{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}#sg-help-fab img{width:27px;height:39px;object-fit:contain}#sg-help-fab img+img{margin-left:-8px}',
     '#sg-help-fab:focus-visible{outline:3px solid #e9b63d;outline-offset:3px}',
     '#sg-help-modal{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:14px;background:#10291d78;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}#sg-help-modal.open{display:flex}',
@@ -100,7 +100,17 @@
   }
   function open(){render();modal.classList.add('open');fab.setAttribute('aria-expanded','true');modal.querySelector('#sg-guide-close').focus();}
   function close(){modal.classList.remove('open');fab.setAttribute('aria-expanded','false');if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();else if('speechSynthesis'in window)window.speechSynthesis.cancel();fab.focus();}
-  fab.addEventListener('click',open);
+  const POSITION_KEY='dmb.sg.floating.position';
+  let dragged=false,pointerStart=null;
+  function clampPosition(left,top){const r=fab.getBoundingClientRect();return{left:Math.max(0,Math.min(innerWidth-r.width,left)),top:Math.max(0,Math.min(innerHeight-r.height,top))};}
+  function savePosition(left,top){const p=clampPosition(left,top);fab.style.left=p.left+'px';fab.style.top=p.top+'px';fab.style.right='auto';fab.style.bottom='auto';try{localStorage.setItem(POSITION_KEY,JSON.stringify(p));}catch(e){}}
+  try{const p=JSON.parse(localStorage.getItem(POSITION_KEY)||'null');if(p&&Number.isFinite(p.left)&&Number.isFinite(p.top)){fab.style.left=p.left+'px';fab.style.top=p.top+'px';fab.style.right='auto';fab.style.bottom='auto';}}catch(e){}
+  fab.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;const r=fab.getBoundingClientRect();pointerStart={x:e.clientX,y:e.clientY,left:r.left,top:r.top,id:e.pointerId};dragged=false;try{fab.setPointerCapture(e.pointerId);}catch(err){}});
+  fab.addEventListener('pointermove',e=>{if(!pointerStart||pointerStart.id!==e.pointerId)return;const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;if(Math.abs(dx)>5||Math.abs(dy)>5){dragged=true;fab.classList.add('sg-dragging');}if(dragged)savePosition(pointerStart.left+dx,pointerStart.top+dy);});
+  function endDrag(e){if(pointerStart&&(!e||pointerStart.id===e.pointerId)){if(dragged){const r=fab.getBoundingClientRect();savePosition(r.left,r.top);}pointerStart=null;fab.classList.remove('sg-dragging');}}
+  fab.addEventListener('pointerup',endDrag);fab.addEventListener('pointercancel',endDrag);
+  fab.addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopImmediatePropagation();dragged=false;return;}openGuidePage();});
+  window.addEventListener('resize',()=>{if(fab.style.left){const r=fab.getBoundingClientRect();savePosition(r.left,r.top);}});
   modal.addEventListener('click',e=>{if(e.target===modal)close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close();});
   document.body.append(fab,modal);
