@@ -1,10 +1,7 @@
-/* Digital Mana Badi — shared floating social ribbon.
-   Isolated component: all visual styles and SVG brand marks live here. */
+/* Digital Mana Badi — shared horizontal school social ribbon. */
 (function () {
   'use strict';
-  if (document.getElementById('dmb-social-ribbon')) return;
-
-  var items = [
+    var items = [
     {
       name: 'WhatsApp',
       href: 'https://wa.me/919666766688',
@@ -36,40 +33,82 @@
       svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M13.6 22v-9.1h3.06l.46-3.55H13.6V7.08c0-1.03.29-1.73 1.76-1.73h1.88V2.17c-.33-.04-1.48-.14-2.82-.14-2.79 0-4.7 1.7-4.7 4.82v2.5H6.56v3.55h3.16V22h3.88Z"/></svg>'
     }
   ];
-
-  var style = document.createElement('style');
-  style.id = 'dmb-social-ribbon-style';
-  style.textContent = [
-    '#dmb-social-ribbon{position:fixed;right:max(9px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:10020;display:flex;flex-direction:column;gap:9px;padding:8px;background:rgba(255,255,255,.94);border:1px solid #dce9dc;border-radius:22px;box-shadow:0 5px 20px rgba(31,78,43,.13);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);pointer-events:auto}',
-    '#dmb-social-ribbon .dmb-social-item{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid #edf2ed;border-radius:13px;background:#fff;box-shadow:0 1px 3px rgba(25,55,31,.06);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease}',
-    '#dmb-social-ribbon .dmb-social-item:focus-visible{outline:3px solid #8fc99a;outline-offset:2px}',
-    '#dmb-social-ribbon .dmb-social-item:active{transform:scale(.94)}',
-    '#dmb-social-ribbon .dmb-social-item svg{width:24px;height:24px;display:block}',
-    '#dmb-social-ribbon .dmb-social-item[aria-disabled="true"]{cursor:default;opacity:.9}',
-    '@media(hover:hover){#dmb-social-ribbon a:hover{transform:translateX(-2px);box-shadow:0 3px 9px rgba(25,55,31,.12)}}',
-    '@media(max-width:600px){#dmb-social-ribbon{right:max(5px,env(safe-area-inset-right));gap:7px;padding:6px;border-radius:19px}#dmb-social-ribbon .dmb-social-item{width:36px;height:36px;border-radius:11px}#dmb-social-ribbon .dmb-social-item svg{width:21px;height:21px}}',
-    '@media(prefers-reduced-motion:reduce){#dmb-social-ribbon .dmb-social-item{transition:none}}'
-  ].join('');
-  document.head.appendChild(style);
-
-  var ribbon = document.createElement('nav');
-  ribbon.id = 'dmb-social-ribbon';
-  ribbon.setAttribute('aria-label', 'పాఠశాల సామాజిక మాధ్యమాలు');
-  items.forEach(function (item) {
-    var node = document.createElement(item.href ? 'a' : 'span');
-    node.className = 'dmb-social-item';
-    node.setAttribute('aria-label', item.label);
-    node.setAttribute('title', item.label);
-    if (item.href) {
-      node.href = item.href;
-      node.target = '_blank';
-      node.rel = 'noopener noreferrer';
-    } else {
-      node.setAttribute('aria-disabled', 'true');
-      node.setAttribute('tabindex', '-1');
+  function mountRibbon() {
+    var style = document.createElement('style');
+    style.id = 'dmb-social-ribbon-style';
+    style.textContent = [
+      '.dmb-social-ribbon-card{width:100%;margin:10px 0 12px;padding:10px 12px;background:rgba(255,255,255,.97);border:1px solid #dce9dc;border-radius:16px;box-shadow:0 3px 12px rgba(31,78,43,.08)}',
+      '.dmb-social-ribbon-heading{margin:0 0 8px;text-align:center;color:#245b37;font:800 13px/1.4 "Noto Sans Telugu","Nunito",sans-serif}',
+      '.dmb-social-ribbon{display:flex;flex-direction:row;align-items:center;justify-content:space-around;gap:8px;width:100%;margin:0;padding:0;list-style:none}',
+      '.dmb-social-ribbon .dmb-social-item{width:38px;height:38px;flex:0 1 38px;display:flex;align-items:center;justify-content:center;border:1px solid #edf2ed;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(25,55,31,.06);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease}',
+      '.dmb-social-ribbon .dmb-social-item:focus-visible{outline:3px solid #8fc99a;outline-offset:2px}',
+      '.dmb-social-ribbon .dmb-social-item:active{transform:scale(.94)}',
+      '.dmb-social-ribbon .dmb-social-item svg{width:22px;height:22px;display:block}',
+      '.dmb-social-ribbon .dmb-social-item[aria-disabled="true"]{cursor:default;opacity:.78}',
+      '@media(hover:hover){.dmb-social-ribbon a:hover{transform:translateY(-2px);box-shadow:0 3px 9px rgba(25,55,31,.12)}}',
+      '@media(max-width:380px){.dmb-social-ribbon-card{padding:8px 9px}.dmb-social-ribbon{gap:5px}.dmb-social-ribbon .dmb-social-item{width:34px;height:34px;flex-basis:34px;border-radius:10px}.dmb-social-ribbon .dmb-social-item svg{width:20px;height:20px}}',
+      '@media(prefers-reduced-motion:reduce){.dmb-social-ribbon .dmb-social-item{transition:none}}'
+    ].join('');
+    if (!document.getElementById(style.id)) document.head.appendChild(style);
+    function renderInto(host) {
+      if (!host || host.querySelector('.dmb-social-ribbon-card')) return;
+      var card = document.createElement('div');
+      card.className = 'dmb-social-ribbon-card';
+      var heading = document.createElement('div');
+      heading.className = 'dmb-social-ribbon-heading';
+      heading.textContent = 'మన స్కూల్‌తో అనుసంధానం అవ్వండి';
+      var ribbon = document.createElement('nav');
+      ribbon.className = 'dmb-social-ribbon';
+      ribbon.setAttribute('aria-label', 'పాఠశాల సామాజిక మాధ్యమాలు');
+      items.forEach(function (item) {
+        var node = document.createElement(item.href ? 'a' : 'span');
+        node.className = 'dmb-social-item';
+        node.setAttribute('aria-label', item.label);
+        node.setAttribute('title', item.label);
+        if (item.href) {
+          node.href = item.href;
+          node.target = '_blank';
+          node.rel = 'noopener noreferrer';
+        } else {
+          node.setAttribute('aria-disabled', 'true');
+          node.setAttribute('tabindex', '-1');
+        }
+        node.innerHTML = item.svg;
+        ribbon.appendChild(node);
+      });
+      card.appendChild(heading);
+      card.appendChild(ribbon);
+      host.appendChild(card);
     }
-    node.innerHTML = item.svg;
-    ribbon.appendChild(node);
-  });
-  document.body.appendChild(ribbon);
+    function renderHosts() {
+      renderInto(document.getElementById('dmb-social-ribbon-home'));
+      renderInto(document.getElementById('dmb-social-ribbon-profile'));
+    }
+    renderHosts();
+    if (document.body && window.MutationObserver) {
+      var observer = new MutationObserver(renderHosts);
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+  function start() {
+    var path = location.pathname;
+    var isHomePage = path === '/' || path === 'index.html' || path.endsWith('/index.html');
+    var splash = document.getElementById('wel');
+    if (isHomePage && splash && !splash.classList.contains('off')) {
+      var splashObserver = new MutationObserver(function () {
+        if (splash.classList.contains('off')) {
+          splashObserver.disconnect();
+          mountRibbon();
+        }
+      });
+      splashObserver.observe(splash, { attributes: true, attributeFilter: ['class'] });
+      return;
+    }
+    mountRibbon();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
 })();
