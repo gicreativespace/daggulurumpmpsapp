@@ -28,7 +28,7 @@ function progress(){
  const phaseGroup=cls>=3?'3-5':'1-2';
  const phase=read('dmb.phase2.progress.v1.'+phaseGroup+'.'+cls);
  const phaseDay=(phase.days||{})['day-'+day]||{};
- return{calendar,moral:!!(moralDay.completed||medal.moralEarnedAt),done:Number(phaseDay.done)||0,total:Number(phaseDay.total)||Number(phaseDay.journey&&phaseDay.journey.total)||0};
+ return{calendar,moral:!!(moralDay.completed||medal.moralEarnedAt),done:Number(phaseDay.done)||Number(phaseDay.journey&&phaseDay.journey.done)||0,total:Number(phaseDay.total)||Number(phaseDay.journey&&phaseDay.journey.total)||0};
 }
 function medalTotal(){
  const group=cls>=3?'gi35.v1.class':'gi.v1.class',state=read(group+cls),days=state.dailyMedals||{};
@@ -84,7 +84,7 @@ function messages(){
  if(page==='day'&&dayInfo)suri+=T(' ఈ రోజు పాఠం: '+String(dayInfo[3]||'')+'. అందుబాటులో ఉన్న పనులను ఒక్కొక్కటిగా పూర్తి చేయి.',' Today’s lesson: '+String(dayInfo[3]||'')+'. Work through the available activities one at a time.');
  if(page==='day'&&p.total)suri+=T(' ఇప్పటివరకు '+p.done+' / '+p.total+' పనులు పూర్తయ్యాయి.',' '+p.done+' of '+p.total+' activities are recorded as complete.');
  if(page==='rewards')giri+=T(' ఇప్పటివరకు నమోదైన పతకాలు: '+medalTotal()+'.',' Medals recorded so far: '+medalTotal()+'.');
- if(page==='certificates'&&day)suri+=T(' நாள் '+day+' స్థితి: '+(p.calendar?'క్యాలెండర్ పతకం సాధించావు. ':'క్యాలెండర్ పతకం ఇంకా నమోదు కాలేదు. ')+(p.moral?'నీతి కథ పతకం సాధించావు.':'నీతి కథ పతకం ఇంకా నమోదు కాలేదు.'),' Day '+day+' status: '+(p.calendar?'Calendar medal recorded. ':'Calendar medal not recorded yet. ')+(p.moral?'Moral-story medal recorded.':'Moral-story medal not recorded yet.'));
+ if(page==='certificates'&&day)suri+=T(' రోజు '+day+' స్థితి: '+(p.calendar?'క్యాలెండర్ పతకం సాధించావు. ':'క్యాలెండర్ పతకం ఇంకా నమోదు కాలేదు. ')+(p.moral?'నీతి కథ పతకం సాధించావు.':'నీతి కథ పతకం ఇంకా నమోదు కాలేదు.'),' Day '+day+' status: '+(p.calendar?'Calendar medal recorded. ':'Calendar medal not recorded yet. ')+(p.moral?'Moral-story medal recorded.':'Moral-story medal not recorded yet.'));
  return[suri,giri];
 }
 function render(){
