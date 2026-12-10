@@ -37,9 +37,12 @@
     if(!local.length)return null;
     const exact=local.filter(v=>v.lang.replace('_','-').toLowerCase()===locale.toLowerCase());
     const pool=exact.length?exact:local;
-    // One male-labelled voice per language is reused by Suri, Giri and narration.
-    const selected=pool.find(v=>maleHints.test(v.name||'')&&!negativeFemale.test(v.name||''))||
-      pool.find(v=>!negativeFemale.test(v.name||''))||null;
+    const qualityHints=/natural|neural|enhanced|google|microsoft/i;
+    const ranked=pool.filter(v=>!negativeFemale.test(v.name||'')).sort((a,b)=>{
+      const score=v=>(maleHints.test(v.name||'')?4:0)+(qualityHints.test(v.name||'')?2:0)+(v.default?1:0);
+      return score(b)-score(a);
+    });
+    const selected=ranked[0]||pool[0]||null;
     if(selected)selectedVoiceByLocale.set(locale,selected);
     return selected;
   }
@@ -68,8 +71,8 @@
     utterance.lang=locale;
     utterance.volume=1;
     // Same speaking profile for Suri, Giri and all narration.
-    utterance.rate=0.95;
-    utterance.pitch=0.94;
+    utterance.rate=locale==='te-IN'?0.88:0.90;
+    utterance.pitch=1.0;
     const timeout=Math.min(60000,Math.max(6000,text.length*300));
     let started=false;
     const finishTimer=setTimeout(done,timeout);
@@ -78,7 +81,7 @@
     function start(attempt){
       if(id!==sequence||started)return;
       const voices=synth.getVoices?synth.getVoices():[];
-      if(!voices.length&&attempt<4){setTimeout(()=>start(attempt+1),150);return;}
+      if(!voices.length&&attempt<12){setTimeout(()=>start(attempt+1),180);return;}
       const selected=chooseVoice(voices,locale);
       if(selected)utterance.voice=selected;
       started=true;
@@ -97,20 +100,21 @@
   window.dmbCancelSpeech=function(){sequence++;try{synth&&synth.cancel();}catch(e){}};
 
   let lastQuestionText='';
+  let lastPraiseIndex=-1,lastPraiseWho='';
   function questionLocale(){return (window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN';}
-  window.dmbReadQuestion=function(prompt,options,big,root){
-    const parts=[prompt,big].filter(Boolean).map(x=>String(x).replace(/<[^>]*>/g,' ').trim());
-    if(Array.isArray(options)&&options.length){
-      parts.push((window.__DMB_LANG||'te')==='te'?'ఎంపికలు:':'Answer options:');
-      options.forEach((x,i)=>parts.push(((window.__DMB_LANG||'te')==='te'?'ఎంపిక ':'Option ')+(i+1)+'. '+String(x).replace(/<[^>]*>/g,' ').trim()));
-    }
-    lastQuestionText=parts.filter(Boolean).join('. ');
+  window.dmbReadQuestion=function(prompt,options,big,root,spokenExtra){
+    const strip=x=>String(x==null?'':x).replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim();
+    const parts=[prompt,big].map(strip).filter(Boolean);
+    const extra=strip(spokenExtra),base=parts.join(' ').toLocaleLowerCase();
+    if(extra&&!base.includes(extra.toLocaleLowerCase()))parts.push(extra);
+    // Options remain visible on screen and are deliberately excluded from speech.
+    lastQuestionText=parts.join('. ');
     root=root||document.querySelector('#gb')||document.querySelector('#app');
     const promptEl=root&&root.querySelector('.prompt,.q');
     if(promptEl)promptEl.dataset.dmbReadKey=String(promptEl.textContent||'').trim()+'|'+(Array.isArray(options)?options.join('|'):'');
     if(promptEl&&!promptEl.querySelector('#dmb-question-audio')){
       const controls=document.createElement('div');controls.id='dmb-question-audio';controls.style.cssText='display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:9px auto 12px';
-      const replay=document.createElement('button');replay.type='button';replay.textContent=(window.__DMB_LANG||'te')==='te'?'🔊 మళ్లీ వినండి':'🔊 Replay';
+      const replay=document.createElement('button');replay.type='button';replay.textContent=(window.__DMB_LANG||'te')==='te'?'🔊 మళ్లీ వినండి':'🔊 Replay';replay.setAttribute('aria-label',(window.__DMB_LANG||'te')==='te'?'ప్రశ్న మళ్లీ వినండి':'Replay question');
       replay.style.cssText='border:1px solid #9bc9aa;background:#f1faf3;color:#175b36;border-radius:18px;padding:7px 13px;font:inherit;font-size:13px;font-weight:800';
       replay.onclick=()=>{if(lastQuestionText)speak(lastQuestionText,questionLocale(),null,'suri');};
       const mute=document.createElement('button');mute.type='button';mute.style.cssText=replay.style.cssText;
@@ -121,18 +125,27 @@
     if(!window.GI_MUTE&&lastQuestionText)speak(lastQuestionText,questionLocale(),null,'suri');
   };
   window.dmbQuestionCelebration=function(next){
-    const lang=(window.__DMB_LANG||'te')==='te'?'te':'en',who=Math.random()<0.5?'suri':'giri';
-    const line=window.dmbPickMascotDialogue?window.dmbPickMascotDialogue('correct',lang,who):(lang==='te'?'భలే చేశావు! చాలా బాగుంది!':'Wow! You did great!');
-    const suri=document.getElementById('su'),giri=document.getElementById('gi'),wrap=document.createElement('div');
-    wrap.id='dmb-question-celebration';wrap.style.cssText='position:fixed;inset:0;z-index:2500;background:#123b2dcc;display:flex;align-items:center;justify-content:center;padding:18px';
-    const card=document.createElement('div');card.style.cssText='width:min(390px,100%);background:#fff;border:2px solid #b6d9bf;border-radius:24px;padding:18px 14px;text-align:center;box-shadow:0 18px 50px #0004;color:#174b35';
-    const images=document.createElement('div');images.style.cssText='display:flex;justify-content:center;align-items:flex-end;gap:16px;min-height:125px';
-    [suri,giri].forEach((img,i)=>{if(img&&img.src){const copy=document.createElement('img');copy.src=img.src;copy.alt=i===0?'SURI':'GIRI';copy.style.cssText='height:118px;max-width:44%;object-fit:contain';images.appendChild(copy);}});
-    const whoEl=document.createElement('div');whoEl.textContent=who==='suri'?'🌟 SURI':'🐘 GIRI';whoEl.style.cssText='font-weight:900;font-size:16px;margin:6px 0';
-    const message=document.createElement('div');message.textContent=line;message.style.cssText='font-size:20px;font-weight:900;line-height:1.45;margin:7px 0 12px';
-    card.append(images,whoEl,message);wrap.appendChild(card);document.body.appendChild(wrap);
-    let done=false;const go=()=>{if(done)return;done=true;wrap.remove();if(typeof next==='function')next();};
-    if(!window.GI_MUTE&&typeof window.dmbSpeak==='function'){window.__DMB_CELEBRATION_BYPASS=true;window.dmbSpeak(line,lang==='te'?'te-IN':'en-IN',()=>{window.__DMB_CELEBRATION_BYPASS=false;setTimeout(go,350);},who);}else{window.__DMB_CELEBRATION_BYPASS=false;setTimeout(go,850);}
+    const lang=(window.__DMB_LANG||'te')==='te'?'te':'en';
+    let who=Math.random()<0.5?'suri':'giri';
+    if(who===lastPraiseWho)who=who==='suri'?'giri':'suri';
+    const teLines=['చాలా బాగా చెప్పావు!','అద్భుతం! నీ సమాధానం సరైనది!','భలే గుర్తుపెట్టుకున్నావు!','నీ ఆలోచన చాలా బాగుంది!','శభాష్! ఇలాగే నేర్చుకో!','వావ్! మరో మంచి సమాధానం!','చక్కగా ఆలోచించి చెప్పావు!','నీ ప్రయత్నం అద్భుతం!','యురేకా! సరైన సమాధానం!','సూపర్! ముందుకు సాగిపో!'];
+    const enLines=['Very well done!','Excellent! Your answer is correct!','You remembered it well!','Your thinking is wonderful!','Well done! Keep learning!','Wow! Another great answer!','You thought carefully and answered!','Your effort is excellent!','Eureka! That is correct!','Super! Keep moving forward!'];
+    const lines=lang==='te'?teLines:enLines;
+    let index=Math.floor(Math.random()*lines.length);
+    if(index===lastPraiseIndex)index=(index+1+Math.floor(Math.random()*(lines.length-1)))%lines.length;
+    lastPraiseIndex=index;lastPraiseWho=who;
+    const line=lines[index],source=document.getElementById(who==='suri'?'su':'gi'),wrap=document.createElement('div');
+    wrap.id='dmb-question-celebration';
+    wrap.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2500;width:min(320px,calc(100% - 28px));pointer-events:none;animation:dmb-praise-in .2s ease-out both';
+    const card=document.createElement('div');
+    card.style.cssText='background:#fff;border:2px solid #b6d9bf;border-radius:20px;padding:10px 14px;text-align:center;box-shadow:0 8px 24px #174b3530;color:#174b35';
+    if(source&&source.src){const copy=document.createElement('img');copy.src=source.src;copy.alt=who==='suri'?'Suri':'Giri';copy.style.cssText='height:88px;max-width:100%;object-fit:contain;display:block;margin:0 auto 2px';card.appendChild(copy);}
+    const whoEl=document.createElement('div');whoEl.textContent=who==='suri'?'🌟 SURI':'🐘 GIRI';whoEl.style.cssText='font-weight:900;font-size:13px;margin:2px 0';
+    const message=document.createElement('div');message.textContent=line;message.style.cssText='font-size:17px;font-weight:900;line-height:1.35;margin:3px 0 5px';
+    card.append(whoEl,message);wrap.appendChild(card);document.body.appendChild(wrap);
+    let done=false;const go=()=>{if(done)return;done=true;wrap.remove();window.__DMB_CELEBRATION_BYPASS=false;if(typeof next==='function')next();};
+    if(!window.GI_MUTE&&typeof window.dmbSpeak==='function'){window.__DMB_CELEBRATION_BYPASS=true;window.dmbSpeak(line,lang==='te'?'te-IN':'en-IN',()=>setTimeout(go,220),who);}
+    else setTimeout(go,650);
     window._dmbCloseQuestionCelebration=go;
   };
 
@@ -166,6 +179,7 @@
   const style=document.createElement('style');
   style.id='dmb-premium-controls';
   style.textContent=
+    '@keyframes dmb-praise-in{from{opacity:0;transform:translate(-50%,8px) scale(.98)}to{opacity:1;transform:translate(-50%,0) scale(1)}}'+
     '@keyframes dmb-install-drop{0%{opacity:0;transform:translateY(-13px) scale(.94)}70%{opacity:1;transform:translateY(2px) scale(1.02)}100%{opacity:1;transform:translateY(0) scale(1)}}'+
     '#inst:not(.install-ready){display:none!important}#inst.install-ready{display:inline-flex!important;align-items:center;justify-content:center;gap:5px;padding:7px 11px;border:1px solid #b6dfc4;border-radius:18px;background:linear-gradient(135deg,#23864c,#155d35);color:#fff;font-family:inherit;font-size:11px;font-weight:800;line-height:1.1;white-space:nowrap;box-shadow:0 4px 12px #174b3533;animation:dmb-install-drop .42s cubic-bezier(.2,.8,.25,1) both}#inst.install-ready:active{transform:translateY(1px)}'+
     '.dmb-task-mascots{display:flex;align-items:flex-end;justify-content:center;gap:18px;margin:10px auto 14px;min-height:112px}.dmb-task-mascots img{height:112px;max-width:43%;object-fit:contain;filter:drop-shadow(0 7px 10px #174b3528);animation:dmb-mascot-bob 2.8s ease-in-out infinite}.dmb-task-mascots img+img{animation-delay:.45s}@keyframes dmb-mascot-bob{50%{transform:translateY(-5px)}}'+
