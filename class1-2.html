@@ -453,7 +453,7 @@ body[data-dmb-subject="te"] #app .gbtn:active{outline:3px solid #138808!importan
     <a href="#days" data-k="days" aria-label="75 days"><span class="nav-calendar-icon" aria-hidden="true"><span class="cal-binding"><span class="cal-month" id="footer-today-month"></span></span><span class="cal-date" id="footer-today-date"></span></span><small>75 రోజులు</small></a>
     <a href="#moralstory" data-k="daily" aria-label="Daily Moral Story">📖<small>నీతి కథ</small></a>
     <a href="#rewards" data-k="rewards" aria-label="Rewards">⭐<small>స్టార్లు</small></a>
-    <a href="./my-profile.html" aria-label="My Profile">👤<small>నా ప్రొఫైల్</small></a>
+    <a href="./my-profile.html?class=1" data-profile-link aria-label="My Profile">👤<small>నా ప్రొఫైల్</small></a>
   </nav>
   <button id="sig">A work by Godavari Creative Space</button>
 </footer>
@@ -1082,5 +1082,6 @@ header h1{font-size:19px!important;line-height:1.18!important}header small{font-
 <script src="./help-chat.js"></script>
 <script src="./phase2-task-progress.js"></script>
 <script src="./completion-experience.js"></script>
+<script>(function(){var link=document.querySelector('[data-profile-link]');if(!link)return;link.addEventListener('click',function(){var p=new URLSearchParams(location.search);var c=p.get('class')||'1';var m=(location.hash||'').match(/#day\/(\d+)/);var d=m?'day-'+m[1]:new Date().toISOString().slice(0,10);link.href='./my-profile.html?class='+encodeURIComponent(c)+'&day='+encodeURIComponent(d);});})();</script>
 </body>
 </html>
