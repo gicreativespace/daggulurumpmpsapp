@@ -188,4 +188,5 @@ $('printCert').addEventListener('click',()=>{const image=$('certificateCanvasPre
 <script src="./social-media-ribbon.js" defer></script>
 <script src="./suri-giri-guide-assets.js"></script>
 <script src="./help-chat.js"></script>
+<script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));</script>
 </body></html>
