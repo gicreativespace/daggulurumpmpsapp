@@ -535,7 +535,7 @@ function finish(sc,n,activityName){
  const imgs=[document.getElementById('su'),document.getElementById('gi')],suri=imgs[0]?.src||'',giri=imgs[1]?.src||'';
  window._dmbTaskAdvanced=false;clearTimeout(window._dmbAdvanceTimer);
  const mascotMarkup='<div class="dmb-task-mascots">'+(suri?'<img src="'+suri+'" alt="Suri">':'')+(giri?'<img src="'+giri+'" alt="Giri">':'')+'</div>';
- gb.innerHTML=`<div class="big">🏆</div>${mascotMarkup}<div class="done">${p.who==='giri'?'🐘 గిరి':'🌟 సూరి'} · ${p.line}</div><div class="prompt">⭐ ${sc} / ${n} · ${first?'+'+bonus+' ⭐':'స్టార్లు ఇప్పటికే పొందారు'} · 🪙 ${first?'+2':'0'} coins</div>
+ gb.innerHTML=`<div class="big">🏆</div>${mascotMarkup}<div class="done">${p.who==='giri'?'🐘 గిరి':'🌟 సూరి'} · ${p.line}</div><div class="prompt">⭐ ${sc} / ${n} · ${first?'+'+bonus+' ⭐':((window.__DMB_LANG||'te')==='te'?'స్టార్లు ఇప్పటికే పొందారు':'Stars already earned')} · 🪙 ${first?'+2':'0'} coins</div>
  ${inspiration?`<div class="inspiration-note"><small>🌟 ${(window.__DMB_LANG||'te')==='te'?'ఈరోజు ప్రేరణ':'A little inspiration'}</small><b>${inspiration.person.name} · ${inspiration.person.field}</b><p>${wish}</p></div>`:''}
  <p style="font-weight:800;color:#287348">${(window.__DMB_LANG||'te')==='te'?'ప్రశంస విన్న తర్వాత తదుపరి పనికి వెళ్తాం.':'We will move to the next activity after the praise.'}</p>
  <button class="btn" style="background:#2fae4f;color:#fff" onclick="advanceTask()">➡ ${(window.__DMB_LANG||'te')==='te'?'తర్వాతి పని':'Next activity'}</button> <button class="btn back" onclick="replay()">🔁 ${(window.__DMB_LANG||'te')==='te'?'మళ్లీ ఆడు':'Play again'}</button>`;
