@@ -56,12 +56,9 @@ async function getMascots(){
  const s=document.getElementById('su'),g=document.getElementById('gi');
  if(s&&g)return{s:s.currentSrc||s.src,g:g.currentSrc||g.src};
  if(mascots)return mascots;
- try{
-  const r=await fetch('https://raw.githubusercontent.com/gicreativespace/mpmpsdaggulurudigital-manabadi/main/index.html');
-  if(!r.ok)throw 0;
-  const d=new DOMParser().parseFromString(await r.text(),'text/html');
-  mascots={s:d.querySelector('#wel-suri')?.getAttribute('src')||'',g:d.querySelector('#wel-giri')?.getAttribute('src')||''};
- }catch(e){mascots={s:'',g:''};}
+ // Use the bundled local artwork; never fetch the home page from GitHub.
+ const bundled=window.DMB_SG_GUIDE_IMAGES||{};
+ mascots={s:bundled.suri||'',g:bundled.giri||''};
  return mascots;
 }
 function field(p,keys){for(const k of keys)if(p&&p[k])return p[k];return'';}
