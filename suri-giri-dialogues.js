@@ -7,7 +7,7 @@
       suri: {
         welcome: ['హాయ్ పిల్లలూ! ఈరోజు కొత్త విషయాలు నేర్చుకుందామా?', 'మన అభ్యాస సమయం మొదలైంది. ఉత్సాహంగా సిద్ధమా?', 'నమస్కారం చిన్నారులూ! ఈరోజు కలిసి నేర్చుకుందాం.'],
         start: ['సరే! మన మొదటి పనిని ప్రారంభిద్దాం.', 'శ్రద్ధగా చూడు. ఆలోచించి సమాధానం చెప్పు.', 'నెమ్మదిగా, ఒక్కో అడుగు ముందుకు వెళ్దాం.'],
-        correct: ['చాలా బాగుంది! నీ సమాధానం సరైనది.', 'అద్భుతం! నువ్వు బాగా ఆలోచించావు.', 'శభాష్! నీ ప్రయత్నం మంచి ఫలితాన్ని ఇచ్చింది.', 'చక్కగా చేశావు. ఇలాగే కొనసాగించు.'],
+        correct: ['భలే చేశావు! చాలా బాగుంది!','సూపర్! ఇలాగే నేర్చుకుంటూ ఉండు!','అద్భుతం! నీకు నువ్వే చప్పట్లు కొట్టుకో!','చాలా మంచి సమాధానం ఇచ్చావు!','వావ్! నువ్వు చాలా తెలివిగా ఆలోచించావు!','హుర్రే! మరో విజయం సాధించావు!','నీ ప్రయత్నం నాకు చాలా నచ్చింది!','అదిరిపోయింది! ఇలాగే ముందుకు వెళ్దాం!','చాలా బాగా నేర్చుకుంటున్నావు!','యే! మరో ప్రశ్నకు సిద్ధమా?'],
         retry: ['పర్లేదు. మరోసారి ప్రయత్నిద్దాం.', 'తప్పు వచ్చినా బాధపడకు. మళ్లీ ఆలోచించు.', 'నెమ్మదిగా చూడు. నీకు సమాధానం దొరుకుతుంది.', 'ప్రయత్నం ఆపకు. మనం కలిసి నేర్చుకుందాం.'],
         hint: ['ఒక్కసారి ప్రశ్నను జాగ్రత్తగా చూడు.', 'చిన్న సూచన: ముందుగా తెలిసిన విషయాన్ని గుర్తు చేసుకో.', 'తొందరపడకు. ఆలోచించడానికి సమయం తీసుకో.'],
         completion: ['శభాష్! ఈ పని చాలా చక్కగా పూర్తి చేశావు.', 'అభినందనలు! నీ కృషి కనిపిస్తోంది.', 'చాలా మంచి ప్రయత్నం. మరో కొత్త విషయం నేర్చుకుందాం.'],
@@ -21,7 +21,7 @@
       giri: {
         welcome: ['యే! నేనూ రెడీ! మనం కలిసి నేర్చుకుందాం!', 'హాయ్! ఈరోజు ఏ కొత్త విషయం తెలుసుకుంటామో చూద్దాం!', 'నేను కూడా వచ్చేశా! సరదాగా నేర్చుకుందాం!'],
         start: ['నేను సిద్ధం! నువ్వు కూడా మొదలుపెడదామా?', 'వావ్! ఈ ఆట చాలా ఆసక్తిగా ఉంది. మొదలెడదాం!', 'చూద్దాం చూద్దాం! నీ సమాధానం ఏమిటో చెప్పు.'],
-        correct: ['వావ్! నువ్వు సరిగ్గా చెప్పావు!', 'భలే చేశావు! నాకు చాలా ఆనందంగా ఉంది.', 'సూపర్! నీ సమాధానం కరెక్ట్!', 'యే! మరో మంచి సమాధానం!'],
+        correct: ['భలే భలే! అదరగొట్టావు!','వావ్! నీ సమాధానం చాలా బాగుంది!','యురేకా! మనం సాధించాం!','చక్కగా చెప్పావు! నాకు చాలా సంతోషంగా ఉంది!','నీ తెలివికి ఒక పెద్ద హుర్రే!','అబ్బా! నువ్వు చాలా బాగా చేస్తున్నావు!','ఇలాగే ప్రయత్నిస్తే ఇంకా ఎన్నో నేర్చుకోవచ్చు!','సూపర్! మరో ప్రశ్నకు వెళ్దామా?','నీ కృషి చూస్తుంటే నాకు చాలా ఆనందంగా ఉంది!','అదిరిపోయింది! మన ప్రయాణం కొనసాగిద్దాం!'],
         retry: ['అయ్యో, పర్లేదు! ఇంకోసారి ప్రయత్నిద్దాం.', 'నేను నీతోనే ఉన్నాను. మళ్లీ చూద్దాం!', 'చిన్నగా ఆలోచించు. నీకు వచ్చేస్తుంది!', 'ఓటమి కాదు ఇది. నేర్చుకునే మరో అవకాశం!'],
         hint: ['ఒక చిన్న క్లూ కావాలా? ప్రశ్నను మళ్లీ చూడు!', 'హింట్: బొమ్మలోని ముఖ్యమైన విషయాన్ని గమనించు.', 'మనసులో లెక్కించు. తొందరేం లేదు!'],
         completion: ['యే! పని పూర్తయింది. నువ్వు చాలా బాగా చేశావు!', 'భలే భలే! నీకు ఒక పెద్ద చప్పట్లు!', 'సూపర్! ఇంకో ఆట ఆడటానికి సిద్ధమా?'],
@@ -37,7 +37,7 @@
       suri: {
         welcome: ['Hello, children! Shall we learn something new today?', 'Our learning time is here. Are you ready?', 'Welcome back! Let us learn together today.'],
         start: ['All right! Let us begin our first activity.', 'Look carefully and think before you answer.', 'Take your time. We will go one step at a time.'],
-        correct: ['Very good! Your answer is correct.', 'Excellent thinking! You worked that out well.', 'Well done! Your effort paid off.', 'That is right. Keep up the good work.'],
+        correct: ['Wow! You did great!','Super! Keep learning!','Excellent! Give yourself a clap!','What a great answer!','You thought so well!','Hurray! Another success!','I love your effort!','Amazing! Let’s keep going!','You are learning so well!','Yay! Ready for the next question?'],
         retry: ['That is okay. Let us try once more.', 'Do not worry about a mistake. Think again.', 'Take your time. You can find the answer.', 'Keep trying. We are learning together.'],
         hint: ['Look at the question carefully once again.', 'Here is a small hint. Remember what you already know.', 'No need to hurry. Take a moment to think.'],
         completion: ['Well done! You completed this activity nicely.', 'Congratulations! Your effort is showing.', 'That was a good try. Let us learn something new.'],
@@ -51,7 +51,7 @@
       giri: {
         welcome: ['Yay! I am ready too. Let us learn together!', 'Hello! I wonder what new things we will discover today!', 'I am here! Let us make learning fun!'],
         start: ['I am ready! Shall we get started?', 'Wow! This activity looks exciting. Let us begin!', 'Let us see. What answer can you find?'],
-        correct: ['Wow! You got it right!', 'That was brilliant! I am so happy for you.', 'Super! Your answer is correct!', 'Yay! Another great answer!'],
+        correct: ['Wow! That was fantastic!','Your answer is wonderful!','Eureka! We did it!','Well done! I am so happy!','A big hooray for your smart thinking!','You are doing really well!','Keep trying and you will learn more!','Super! Shall we try the next question?','I am so happy with your effort!','Amazing! Let’s continue our journey!'],
         retry: ['That is all right! Let us give it another try.', 'I am right here with you. Let us try again!', 'Think about it for a moment. You can do it!', 'This is another chance to learn. Keep going!'],
         hint: ['Would you like a little clue? Look at the question again!', 'Here is a hint. Notice the important part of the picture.', 'Try counting in your mind. There is no hurry!'],
         completion: ['Yay! You finished the activity. Great job!', 'Wonderful! You deserve a big cheer!', 'Super! Are you ready for another activity?'],
@@ -101,5 +101,21 @@
     if (typeof window.say === 'function') window.say(first, locale, function () {
       window.say(second, locale, null, 'giri');
     }, 'suri');
+  };
+
+  const homeLines = {
+    suri: {
+      te: ['మనం నేర్చుకునే ప్రతి కొత్త విషయం మనకు ఒక కొత్త శక్తిని ఇస్తుంది!','నీ చుట్టూ ఉన్న ప్రపంచంలో ఎన్నో వింతలు, విశేషాలు ఉన్నాయి తెలుసా?','ఒక మంచి ప్రశ్న అడిగితే ఎన్నో కొత్త విషయాలు తెలుస్తాయి!','తప్పులు వచ్చినా పర్లేదు… వాటి నుంచే మనం కొత్తగా నేర్చుకుంటాం!','పుస్తకాల్లోనే కాదు… మన చుట్టూ కూడా ఎన్నో పాఠాలు ఉన్నాయి!','నీ ఆలోచనలకు రెక్కలు ఇస్తే కొత్త ప్రపంచాలు కనిపిస్తాయి!','ఈరోజు నువ్వు నేర్చుకునే చిన్న విషయం రేపు నీకు ఎంతో ఉపయోగపడుతుంది!'],
+      en: ['Every new thing we learn gives us a new strength!','Did you know there are so many amazing things around you?','One good question can help us discover many new things!','It is okay to make mistakes. We learn new things from them!','We can learn many lessons not just from books, but from the world around us!','Let your imagination fly, and you will discover new worlds!','Something small you learn today may help you a lot tomorrow!']
+    },
+    giri: {
+      te: ['అబ్బా! మన మెదడు ఎంత అద్భుతంగా పనిచేస్తుందో తెలుసా?','ఒక చిన్న విత్తనం పెద్ద చెట్టుగా ఎలా మారుతుందో తెలుసుకుందామా?','ఆకాశంలో నక్షత్రాలు ఎందుకు మెరుస్తాయో ఎప్పుడైనా ఆలోచించావా?','లెక్కలు నేర్చుకుంటే రోజువారీ జీవితంలో ఎన్ని పనులు సులభమవుతాయో తెలుసా?','మనం చూసే ప్రతి రంగు వెనుక ఒక అందమైన ప్రపంచం ఉంది!','ప్రకృతిని గమనిస్తే మనకు ఎన్నో కొత్త విషయాలు తెలుస్తాయి!','ఆడుతూ నేర్చుకుంటే విషయాలు ఇంకా బాగా గుర్తుంటాయి కదా!'],
+      en: ['Wow! Did you know how amazing our brain is?','Shall we find out how a tiny seed grows into a big tree?','Have you ever wondered why stars sparkle in the sky?','Did you know learning maths makes many everyday tasks easier?','Every colour we see has a beautiful world behind it!','When we observe nature, we discover so many new things!','Learning through play helps us remember things better, does it not?']
+    }
+  };
+  window.dmbPickHomeDialogue=function(character,language){
+    const who=character==='giri'?'giri':'suri';
+    const lang=String(language||window.__DMB_LANG||'te').toLowerCase().startsWith('en')?'en':'te';
+    return homeLines[who][lang][new Date().getDay()];
   };
 })();

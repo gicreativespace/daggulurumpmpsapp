@@ -524,11 +524,11 @@ function finish(sc,n){
 }
 
 function mcq(title,qs,o={}){run(()=>{openG(title);let i=0,sc=0,locked=false;const Q=o.noshuf?qs():shuf(qs());
- function show(){if(i>=Q.length)return finish(sc,Q.length);const q=Q[i];locked=false;
-  gb.innerHTML=`<div class="score">⭐ ${sc} / ${Q.length}</div><div class="prog"><div style="width:${i/Q.length*100}%"></div></div><div class="prompt">${q.p}</div>${q.html||''}${q.big?`<div class="big">${q.big}</div>`:''}<div class="opts ${o.floor?'floor':''}" ${q.small?'style="font-size:18px"':''}>${q.o.map((x,k)=>`<button class="opt" data-k="${k}" ${q.small?'style="font-size:20px"':''}>${x}</button>`).join('')}</div>`;
-  if(q.say)setTimeout(()=>{if(!locked)say(q.say)},250);
-  gb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;const v=q.o[b.dataset.k];
-   if(v===q.a){locked=true;b.classList.add('ok');sc++;gb.querySelectorAll('.opt').forEach(x=>x.disabled=true);const ok=q.ok||String(q.a);const who=Math.random()<0.5?'suri':'giri';say(ok+good(ok),q.okl,()=>{i++;show()},who)}
+ function show(){if(i>=Q.length)return finish(sc,Q.length);const q=Q[i],ql=window.__DMB_LANG||'te',qp=q[ql==='te'?'pTe':'pEn']||q[ql==='te'?'qTe':'qEn']||q.p,qo=q[ql==='te'?'oTe':'oEn']||q.o,qa=q[ql==='te'?'aTe':'aEn']||q[ql==='te'?'a':'a'];locked=false;
+  gb.innerHTML=`<div class="score">⭐ ${sc} / ${Q.length}</div><div class="prog"><div style="width:${i/Q.length*100}%"></div></div><div class="prompt">${qp}</div>${q.html||''}${q.big?`<div class="big">${q.big}</div>`:''}<div class="opts ${o.floor?'floor':''}" ${q.small?'style="font-size:18px"':''}>${qo.map((x,k)=>`<button class="opt" data-k="${k}" ${q.small?'style="font-size:20px"':''}>${x}</button>`).join('')}</div>`;
+  if(window.dmbReadQuestion)window.dmbReadQuestion(qp,qo,q.big);else if(q.say)setTimeout(()=>{if(!locked)say(q.say)},250);
+  gb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;const v=qo[b.dataset.k];
+   if(v===qa){locked=true;b.classList.add('ok');sc++;gb.querySelectorAll('.opt').forEach(x=>x.disabled=true);const ok=q.ok||String(qa);const who=Math.random()<0.5?'suri':'giri';if(window.dmbQuestionCelebration)window.dmbQuestionCelebration(()=>{i++;show()});else say(ok+good(ok),q.okl,()=>{i++;show()},who)}
    else{b.classList.add('no');if(window.dmbSayMascot)window.dmbSayMascot('retry');else say(q.no||'Try again','en-IN');setTimeout(()=>b.classList.remove('no'),500)}})}
  show()})}
 function flash(title,items){run(()=>{openG(title);let i=0;function s(){const it=items[i];gb.innerHTML=`<div class="score">${i+1} / ${items.length}</div><div class="flash"><div class="big">${it.e}</div><div class="w">${it.w}</div>${it.sub?`<div style="font-size:20px;margin-top:6px">${it.sub}</div>`:''}<br><button class="btn" style="background:#ffd84d" id="fs">🔊 విందాం</button></div><br><button class="btn back" onclick="flN(-1)">⬅</button> <button class="btn" style="background:#2fae4f;color:#fff" onclick="flN(1)">తరువాత ➡</button>`;document.getElementById('fs').onclick=()=>say(it.s||it.w);say(it.s||it.w)}window.flN=d=>{i=(i+d+items.length)%items.length;s()};s()})}

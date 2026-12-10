@@ -605,25 +605,25 @@ function mcq(title,qsFn,o={}){
     const Q=o.noshuf?qsFn():shuf(qsFn());
     function show(){
       if(i>=Q.length)return finish(sc,Q.length,o.arenaKey);
-      const q=Q[i]; locked=false;
+      const q=Q[i],ql=window.__DMB_LANG||'te',qp=q[ql==='te'?'pTe':'pEn']||q[ql==='te'?'qTe':'qEn']||q.p,qo=q[ql==='te'?'oTe':'oEn']||q.o,qa=q[ql==='te'?'aTe':'aEn']||q.a; locked=false;
       gb.innerHTML=`<div class="score">⭐ ${sc} / ${Q.length}</div>
       <div class="prog"><div style="width:${i/Q.length*100}%"></div></div>
-      <div class="prompt">${q.p}</div>
+      <div class="prompt">${qp}</div>
       ${q.html||''}
       ${q.big?`<div class="big" style="font-size:${q.fs||64}px">${q.big}</div>`:''}
       <div class="opts" ${q.col1?'style="grid-template-columns:1fr"':''}>
-        ${q.o.map((x,k)=>`<button class="opt" data-k="${k}" style="font-size:${q.ofs||22}px">${x}</button>`).join('')}
+        ${qo.map((x,k)=>`<button class="opt" data-k="${k}" style="font-size:${q.ofs||22}px">${x}</button>`).join('')}
       </div>`;
-      if(q.say)setTimeout(()=>{if(!locked)say(q.say,q.lang)},220);
+      if(window.dmbReadQuestion)window.dmbReadQuestion(qp,qo,q.big);else if(q.say)setTimeout(()=>{if(!locked)say(q.say,q.lang)},220);
       gb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
         if(locked)return;
-        const v=String(q.o[b.dataset.k]);
-        if(v===String(q.a)){
+        const v=String(qo[b.dataset.k]);
+        if(v===String(qa)){
           locked=true; b.classList.add('ok'); sc++;
           gb.querySelectorAll('.opt').forEach(x=>x.disabled=true);
           const ok=q.ok||String(q.a);
           const who=Math.random()<0.5?'suri':'giri';
-          say(ok+good(ok),q.lang,()=>{i++;show()},who);
+          if(window.dmbQuestionCelebration)window.dmbQuestionCelebration(()=>{i++;show()});else say(ok+good(ok),q.lang,()=>{i++;show()},who);
         }else{
           b.classList.add('no'); if(window.dmbSayMascot)window.dmbSayMascot('retry');else say(q.no||'Try again','en-IN');
           setTimeout(()=>b.classList.remove('no'),500);
