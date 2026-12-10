@@ -97,4 +97,7 @@ $('generateCertificate').addEventListener('click',async()=>{let profile={};try{p
 $('printCert').addEventListener('click',()=>{const image=$('certificateCanvasPreview');if(!image.src)return;const profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}');const safeName=(profile.studentName||'student').trim().replace(/[^a-z0-9-]+/gi,'-').replace(/^-|-$/g,'')||'student';const link=document.createElement('a');link.href=image.src;link.download='Digital-Mana-Badi-Certificate-'+safeName+'.jpg';document.body.appendChild(link);link.click();link.remove();});
 (async()=>{loadProfile();renderProfileSections();try{const saved=JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')||{};if(saved.photoData)showPhoto(saved.photoData);}catch(e){}})();
 })();
-</script></body></html>
+</script>
+<script src="./inspiration.js"></script>
+<script src="./premium-medal-story-board.js"></script>
+</body></html>
