@@ -1,10 +1,10 @@
-const CACHE_NAME = 'digital-mana-badi-learning-v30';
+const CACHE_NAME = 'digital-mana-badi-learning-v31';
 const ASSETS = [
   './', './index.html', './class1-2.html', './class3-5.html',
   './manifest.json', './icon-192.png', './icon-512.png',
   './inspiration.js', './completion-experience.js', './help-chat.js', './voice-engine.js', './suri-giri-dialogues.js',
   './journey-75-index.js', './journey-pages-01.js', './journey-pages-02.js', './journey-pages-03.js',
-  './daily-moral-data.js', './daily-moral-story.js'
+  './daily-moral-story.js'
 ];
 
 self.addEventListener('install', event => {
