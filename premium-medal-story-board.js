@@ -98,6 +98,7 @@ async function openStory(i,label){
  m.classList.add('on');
 }
 window.dmbOpenMedalStory=openStory;
+window.dmbOpenMedalDay=function(day){const pair=pairForDay(day);pair.items.forEach((item,n)=>{if(n===0)openStory(item.index,T('రోజు '+pair.day+' · మహనీయుల కథ','Day '+pair.day+' · Personality story'));});return pair.items.length;};
 function persistAssignment(k,pair){
  const st=state();st.dailyMedals=st.dailyMedals||{};
  const old=st.dailyMedals[k]||{};
