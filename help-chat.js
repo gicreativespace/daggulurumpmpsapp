@@ -75,20 +75,19 @@
     const x=pageContext();
     fab.innerHTML='<span class="avatars" aria-hidden="true">'+(suri?'<img src="'+safe(suri)+'" alt="">':'')+(giri?'<img src="'+safe(giri)+'" alt="">':'')+'</span>';
     fab.setAttribute('aria-label',L('సూరి, గిరి సహాయం తెరవండి','Open Suri and Giri help'));fab.title=L('సూరి, గిరి సహాయం','Suri & Giri Help');
-    modal.innerHTML='<section class="guide-card" role="dialog" aria-modal="true" aria-labelledby="sg-guide-title" aria-describedby="sg-guide-message"><div class="guide-mascots">'+(suri?'<img src="'+safe(suri)+'" alt="Suri">':'')+(giri?'<img src="'+safe(giri)+'" alt="Giri">':'')+'</div><h3 id="sg-guide-title">'+x.title+'</h3><p class="guide-message" id="sg-guide-message">'+(x.lines?x.lines.map(function(line){return '<span class="guide-line"><b>'+line.who+':</b> '+line.text+'</span>';}).join(''):x.message)+'</p><div class="guide-actions"><button class="listen" type="button" id="sg-guide-listen">'+L('🔊 వినండి','🔊 Listen')+'</button><button class="gotit" type="button" id="sg-guide-close">'+L('సరే ✓','Got it ✓')+'</button></div><button class="guide-full" type="button" id="sg-guide-full">'+L('పూర్తి మార్గదర్శకం చూడండి','Open full guide')+'</button></section>';
+    modal.innerHTML='<section class="guide-card" role="dialog" aria-modal="true" aria-labelledby="sg-guide-title" aria-describedby="sg-guide-message"><div class="guide-mascots">'+(suri?'<img src="'+safe(suri)+'" alt="Suri">':'')+(giri?'<img src="'+safe(giri)+'" alt="Giri">':'')+'</div><h3 id="sg-guide-title">'+x.title+'</h3><p class="guide-message" id="sg-guide-message">'+(x.lines?x.lines.map(function(line){return '<span class="guide-line"><b>'+line.who+':</b> '+line.text+'</span>';}).join(''):x.message)+'</p><div class="guide-actions"><button class="listen" type="button" id="sg-guide-suri">'+L('🔊 సూరి','🔊 Suri')+'</button><button class="listen" type="button" id="sg-guide-giri">'+L('🔊 గిరి','🔊 Giri')+'</button><button class="gotit" type="button" id="sg-guide-close">'+L('సరే ✓','Got it ✓')+'</button></div><button class="guide-full" type="button" id="sg-guide-full">'+L('పూర్తి మార్గదర్శకం చూడండి','Open full guide')+'</button></section>';
     currentMessage=x.title+'. '+x.message;
-    modal.querySelector('#sg-guide-listen').addEventListener('click',speakMessage);
+    modal.querySelector('#sg-guide-suri').addEventListener('click',()=>speakCharacter('suri'));
+    modal.querySelector('#sg-guide-giri').addEventListener('click',()=>speakCharacter('giri'));
     modal.querySelector('#sg-guide-close').addEventListener('click',close);
     modal.querySelector('#sg-guide-full').addEventListener('click',openGuidePage);
   }
-  function speakMessage(){
+  function speakCharacter(who){
     const x=pageContext(),locale=isTe()?'te-IN':'en-IN';
-    if(x.lines&&x.lines.length){
-      const speak=function(index){if(index>=x.lines.length)return;const line=x.lines[index],who=index===0?'suri':'giri';const next=function(){speak(index+1);};if(typeof window.dmbSpeak==='function')window.dmbSpeak(line.text,locale,next,who);else if(typeof window.say==='function')window.say(line.text,locale,next,who);else next();};
-      speak(0);return;
-    }
-    if(typeof window.dmbSpeak==='function')window.dmbSpeak(currentMessage,locale,null,'giri');
-    else if(typeof window.say==='function')window.say(currentMessage,locale,null,'giri');
+    const line=x.lines&&x.lines.find(item=>(who==='suri'?item.who==='సూరి'||item.who==='Suri':item.who==='గిరి'||item.who==='Giri'));
+    const message=line?line.text:(who==='suri'?x.message:L('చాలా బాగుంది మిత్రమా! ధైర్యంగా ముందుకు సాగు. నువ్వు తప్పకుండా నేర్చుకోగలవు!','Well done, friend! Keep going. You can do it!'));
+    if(typeof window.dmbSpeak==='function')window.dmbSpeak(message,locale,null,who);
+    else if(typeof window.say==='function')window.say(message,locale,null,who);
   }
   function openGuidePage(){
     const x=pageContext(),parts=(location.hash.replace(/^#/,'')||'home').split('/').filter(Boolean);
@@ -109,7 +108,7 @@
   fab.addEventListener('pointermove',e=>{if(!pointerStart||pointerStart.id!==e.pointerId)return;const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;if(Math.abs(dx)>5||Math.abs(dy)>5){dragged=true;fab.classList.add('sg-dragging');}if(dragged)savePosition(pointerStart.left+dx,pointerStart.top+dy);});
   function endDrag(e){if(pointerStart&&(!e||pointerStart.id===e.pointerId)){if(dragged){const r=fab.getBoundingClientRect();savePosition(r.left,r.top);}pointerStart=null;fab.classList.remove('sg-dragging');}}
   fab.addEventListener('pointerup',endDrag);fab.addEventListener('pointercancel',endDrag);
-  fab.addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopImmediatePropagation();dragged=false;return;}openGuidePage();});
+  fab.addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopImmediatePropagation();dragged=false;return;}open();});
   window.addEventListener('resize',()=>{if(fab.style.left){const r=fab.getBoundingClientRect();savePosition(r.left,r.top);}});
   modal.addEventListener('click',e=>{if(e.target===modal)close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close();});
