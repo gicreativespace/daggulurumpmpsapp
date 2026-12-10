@@ -75,11 +75,12 @@ function modal(){
  m=document.createElement('div');m.id='dmb-premium-story';
  m.innerHTML='<div class="dmb-story-card" role="dialog" aria-modal="true"><button class="dmb-story-close" type="button">×</button><div class="dmb-story-body"></div></div>';
  document.body.appendChild(m);
- m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.dmb-story-close'))m.classList.remove('on')});
+ m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.dmb-story-close')){if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();m.classList.remove('on')}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.remove('on')});
  return m;
 }
 async function openStory(i,label){
+ if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();
  const bio=profiles()[Number(i)];
  if(!bio){if(window.dmbPersonProfile)window.dmbPersonProfile(Number(i));return;}
  const meta=metaFor(bio),m=modal(),b=m.querySelector('.dmb-story-body');
@@ -92,9 +93,11 @@ async function openStory(i,label){
  const quote=localized(bio,['quoteTe'],['quote']);
  const credit=(meta&&(meta.quoteSource||meta.quoteCredit||meta.quoteAttribution))||'';
  const imgs=await getMascots();
- b.innerHTML='<div class="dmb-story-mascots">'+(imgs.s?'<img src="'+esc(imgs.s)+'" alt="Suri">':'')+(imgs.g?'<img src="'+esc(imgs.g)+'" alt="Giri">':'')+'</div><div class="dmb-story-kicker">'+esc(label||T('ఈరోజు మహనీయుడు','Today’s personality'))+'</div>'+(meta&&meta.image?'<img class="dmb-story-portrait" src="'+esc(meta.image)+'" alt="'+esc(name)+'" loading="lazy">':'<div class="dmb-story-portrait-fallback">🏅</div>')+'<h2>'+esc(name)+'</h2>'+(category?'<div class="dmb-story-field">'+esc(category)+'</div>':'')+(story?'<section><h3>'+esc(T('జీవిత కథ','Life Story'))+'</h3><p>'+esc(story)+'</p></section>':'')+(achievements?'<section><h3>'+esc(T('ముఖ్య విజయాలు, సేవలు','Achievements & Contributions'))+'</h3><p>'+esc(achievements)+'</p></section>':'')+(lesson?'<section class="dmb-story-highlight"><h3>'+esc(T('మనకు నేర్పే పాఠం','Life Lesson'))+'</h3><p>'+esc(lesson)+'</p></section>':'')+(quote?'<blockquote>“'+esc(quote)+'”'+(credit?'<small>— '+esc(credit)+'</small>':'')+'</blockquote>':'')+'<p class="dmb-story-note">'+esc(quote?T('ఈ సూక్తి అందించిన మూల జాబితా నుంచి తీసుకోబడింది; ప్రచురణకు ముందు మూలాన్ని ధృవీకరించాలి.','This quotation is from the supplied source list and should be independently verified before publication.'):T('ధృవీకరించిన సూక్తి అందుబాటులో లేకపోవడంతో ఇక్కడ చూపించలేదు.','No verified quotation is available to display.'))+'</p><div class="dmb-story-actions"><button type="button" class="dmb-story-share">'+esc(T('WhatsApp ద్వారా పంచుకోండి','Share on WhatsApp'))+'</button><button type="button" class="dmb-story-done">'+esc(T('మూసివేయండి','Close'))+'</button></div>';
+  const fullDetails=[name,category,story,achievements,lesson,quote].filter(Boolean).join('. ');
+ b.innerHTML='<div class="dmb-story-mascots">'+(imgs.s?'<img src="'+esc(imgs.s)+'" alt="Suri">':'')+(imgs.g?'<img src="'+esc(imgs.g)+'" alt="Giri">':'')+'</div><div class="dmb-story-kicker">'+esc(label||T('ఈరోజు మహనీయుడు','Today’s personality'))+'</div>'+(meta&&meta.image?'<img class="dmb-story-portrait" src="'+esc(meta.image)+'" alt="'+esc(name)+'" loading="lazy">':'<div class="dmb-story-portrait-fallback">🏅</div>')+'<h2>'+esc(name)+'</h2>'+(category?'<div class="dmb-story-field">'+esc(category)+'</div>':'')+(story?'<section><h3>'+esc(T('జీవిత కథ','Life Story'))+'</h3><p>'+esc(story)+'</p></section>':'')+(achievements?'<section><h3>'+esc(T('ముఖ్య విజయాలు, సేవలు','Achievements & Contributions'))+'</h3><p>'+esc(achievements)+'</p></section>':'')+(lesson?'<section class="dmb-story-highlight"><h3>'+esc(T('మనకు నేర్పే పాఠం','Life Lesson'))+'</h3><p>'+esc(lesson)+'</p></section>':'')+(quote?'<blockquote>“'+esc(quote)+'”'+(credit?'<small>— '+esc(credit)+'</small>':'')+'</blockquote>':'')+'<p class="dmb-story-note">'+esc(quote?T('ఈ సూక్తి అందించిన మూల జాబితా నుంచి తీసుకోబడింది; ప్రచురణకు ముందు మూలాన్ని ధృవీకరించాలి.','This quotation is from the supplied source list and should be independently verified before publication.'):T('ధృవీకరించిన సూక్తి అందుబాటులో లేకపోవడంతో ఇక్కడ చూపించలేదు.','No verified quotation is available to display.'))+'</p><div class="dmb-story-actions"><button type="button" class="dmb-story-listen">🔊 '+esc(T('పూర్తి వివరాలు వినండి','Listen to full details'))+'</button><button type="button" class="dmb-story-share">'+esc(T('WhatsApp ద్వారా పంచుకోండి','Share on WhatsApp'))+'</button><button type="button" class="dmb-story-done">'+esc(T('మూసివేయండి','Close'))+'</button></div>';
+  b.querySelector('.dmb-story-listen').onclick=()=>{if(typeof window.dmbSpeak==='function')window.dmbSpeak(fullDetails,(window.__DMB_LANG||'te')==='te'?'te-IN':'en-IN');};
  b.querySelector('.dmb-story-share').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent([name,category,story,achievements,lesson,quote].filter(Boolean).join('\n\n')),'_blank','noopener');
- b.querySelector('.dmb-story-done').onclick=()=>m.classList.remove('on');
+  b.querySelector('.dmb-story-done').onclick=()=>{if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();m.classList.remove('on');};
  m.classList.add('on');
 }
 window.dmbOpenMedalStory=openStory;
@@ -113,6 +116,7 @@ function awardCard(item,n){
  return '<button type="button" class="dmb-award-person" data-premium-index="'+item.index+'">'+(meta&&meta.image?'<img src="'+esc(meta.image)+'" alt="" loading="lazy">':'<span class="dmb-award-person-icon">🏅</span>')+'<span class="dmb-award-person-copy"><small>'+esc(T('మహనీయుడు','PERSONALITY'))+' '+n+'</small><strong>'+esc(name)+'</strong>'+(fieldName?'<em>'+esc(fieldName)+'</em>':'')+'<b>'+esc(T('పూర్తి కథ చదవండి','Read full story'))+' →</b></span></button>';
 }
 async function renderAward(k,pair){
+ if(typeof window.dmbCancelSpeech==='function')window.dmbCancelSpeech();
  const m=document.getElementById('dmb-daily-medal-modal'),box=m&&m.querySelector('section');
  if(!box)return;
  box.style.position='relative';
