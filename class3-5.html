@@ -1122,17 +1122,17 @@ function rewards(){
   ['📝','పరీక్ష విజేత','కనీసం 1 పరీక్ష పూర్తి',tc>=1]
  ];
  app.innerHTML=`<div class="top"><b>${(window.__DMB_LANG||'te')==='te'?'ప్రోత్సాహం & పతకాలు':'Encouragement & Medals'}</b></div>
- <div class="reward-mascots" style="display:flex;justify-content:center;align-items:flex-end;gap:18px;margin:4px auto 12px"><img src="${IMG.suri}" alt="Suri" style="height:150px;max-width:42%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(27,107,58,.16))"><img src="${IMG.giri}" alt="Giri" style="height:150px;max-width:42%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(27,107,58,.16))"></div>
- <div class="grid2">
+ <section class="dmb-rewards-medal-panel" id="dmb-rewards-medal-panel"><h2>🏅 ${(window.__DMB_LANG||'te')==='te'?'75 రోజుల పతకాల ప్రయాణం':'75-Day Medal Journey'}</h2><p class="note" id="profileMedalNote">${(window.__DMB_LANG||'te')==='te'?'ప్రతి రోజుకు రెండు పతకాలు. ఏ రోజునైనా నొక్కి మహనీయుల కథలు చదవండి.':'Two medals every day. Select any day to read the great personalities’ stories.'}</p></section>
+ <section class="dmb-rewards-progress-panel"><h3>${(window.__DMB_LANG||'te')==='te'?'నా అభ్యాస పురోగతి':'My Learning Progress'}</h3><div class="grid2">
   <div class="card"><small>Stars & Level</small><b>⭐ ${S.stars}</b><span style="font-size:13px;color:var(--gd);font-weight:800">${rk.name}</span></div>
   <div class="card"><small>Reward Coins</small><b>🪙 ${S.coins||0}</b><span style="font-size:13px;color:var(--muted)">Earned from completed activities</span></div>
   <div class="card"><small>${rk.i<2?'Next Level':'Next Sky Milestone'}</small><b>${rk.remaining} ⭐ to go</b><div class="bar"><i style="width:${rk.pct}%"></i></div><span style="font-size:13px;color:var(--gd);font-weight:800">${rk.i===0?'Stream → Mountain':rk.i===1?'Mountain → Sky':'Sky · '+rk.next+' ⭐ milestone'}</span></div>
   <div class="card"><small>Learning Streak</small><b>🌱 ${S.streak} days</b></div>
   <div class="card"><small>75 Days Completed</small><b>${dc}/75</b><div class="bar"><i style="width:${dc/75*100}%"></i></div></div>
   <div class="card"><small>Practice Tests (📝)</small><b>${tc}/14</b><div class="bar"><i style="width:${tc/14*100}%"></i></div></div>
- </div>
- <div class="card"><h4><span>🏅 నా నైపుణ్య బ్యాడ్జీలు</span></h4><div class="badge-grid">${badges.map(b=>`<div class="bdg ${b[3]?'on':''}"><span>${b[0]}</span><b>${b[1]}</b><small>${b[2]}</small></div>`).join('')}</div></div>
- ${inspirationPanel()}`;
+ </div></section>
+ <section class="dmb-rewards-progress-panel"><h3>🏅 నా నైపుణ్య బ్యాడ్జీలు</h3><div class="card"><div class="badge-grid">${badges.map(b=>`<div class="bdg ${b[3]?'on':''}"><span>${b[0]}</span><b>${b[1]}</b><small>${b[2]}</small></div>`).join('')}</div></div></section>
+ ${inspirationPanel?inspirationPanel():''}`;
 }
 
 /* ---- ROUTER & BOOT ---- *//* ---- ROUTER & BOOT ---- */
