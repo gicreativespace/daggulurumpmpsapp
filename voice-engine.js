@@ -139,10 +139,11 @@
   // Read prompt-and-option screens in custom games through the same controls.
   if(typeof MutationObserver!=='undefined'&&document.body){
     const questionObserver=new MutationObserver(()=>{
-      const prompt=document.querySelector('#gb .prompt, #app .q');
+      const overlay=document.getElementById('ov');
+      const gameVisible=overlay&&getComputedStyle(overlay).display!=='none';
+      const root=gameVisible?document.getElementById('gb'):document.getElementById('app');
+      const prompt=root&&root.querySelector(gameVisible?'.prompt':'.q');
       if(!prompt||!window.dmbReadQuestion)return;
-      const root=prompt.closest('#gb')||prompt.closest('#app');
-      if(!root)return;
       const options=[...root.querySelectorAll('.opt,.opts button')].map(x=>x.textContent.trim()).filter(Boolean);
       const clone=prompt.cloneNode(true);
       const audio=clone.querySelector('#dmb-question-audio');if(audio)audio.remove();
