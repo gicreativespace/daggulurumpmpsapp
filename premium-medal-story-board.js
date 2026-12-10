@@ -98,6 +98,7 @@ async function openStory(i,label){
  m.classList.add('on');
 }
 window.dmbOpenMedalStory=openStory;
+window.dmbOpenMedalDay=async function(day){const pair=pairForDay(day);let m=document.getElementById('dmb-daily-medal-modal');if(!m){m=document.createElement('div');m.id='dmb-daily-medal-modal';m.style.cssText='position:fixed;inset:0;z-index:1100;background:#143c2ddd;display:none;align-items:center;justify-content:center;padding:14px';document.body.appendChild(m);}if(!m.querySelector('section'))m.innerHTML='<section style="position:relative;width:min(440px,100%);max-height:88vh;overflow:auto;background:#fff;border:2px solid #d8bd66;border-radius:24px;padding:18px;color:#234b32"></section>';await renderAward('day-'+pair.day,pair);m.style.display='flex';return pair.items.length;};
 function persistAssignment(k,pair){
  const st=state();st.dailyMedals=st.dailyMedals||{};
  const old=st.dailyMedals[k]||{};
