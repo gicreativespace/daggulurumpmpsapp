@@ -9,7 +9,7 @@
 :root{--g:#1b6b3a;--g2:#279654;--soft:#edf7ef;--ink:#203329;--muted:#617268;--gold:#c59a45}
 *{box-sizing:border-box}body{margin:0;background:#f3f8f3;color:var(--ink);font-family:"Noto Sans Telugu","Nunito",system-ui,sans-serif;line-height:1.55}
 header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #dce9df;box-shadow:0 3px 14px #174b3510;padding:10px 14px;display:flex;align-items:center;gap:10px}
-.back{border:0;border-radius:12px;background:var(--soft);color:var(--g);font:inherit;font-weight:900;padding:9px 12px;cursor:pointer}
+.back,.lang{border:0;border-radius:12px;background:var(--soft);color:var(--g);font:inherit;font-weight:900;padding:9px 12px;cursor:pointer}.lang{margin-left:auto;background:#fff;border:1px solid #d8e8dc;font-size:12px}
 .brand{font-weight:900;color:var(--g);font-size:16px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:700}
 main{max-width:760px;margin:auto;padding:14px 13px 35px}
 .hero{padding:17px 15px;border:1px solid #d5e8d8;border-radius:22px;background:linear-gradient(135deg,#e8f5eb,#fff);text-align:center}
@@ -29,7 +29,7 @@ h1{margin:7px 0 2px;color:var(--g);font-size:22px}.sub{margin:0;color:var(--mute
 </style>
 </head>
 <body>
-<header><button class="back" id="backBtn" type="button">← వెనక్కి</button><div class="brand">సూరి – గిరి<small>విద్యార్థి మార్గదర్శకులు</small></div></header>
+<header><button class="back" id="backBtn" type="button">← వెనక్కి</button><div class="brand" id="guideBrand">సూరి – గిరి<small>విద్యార్థి మార్గదర్శకులు</small></div><button class="lang" id="guideLangBtn" type="button">English</button></header>
 <main id="guideApp" aria-live="polite"></main>
 <script src="./suri-giri-guide-assets.js"></script>
 <script src="./voice-engine.js"></script>
